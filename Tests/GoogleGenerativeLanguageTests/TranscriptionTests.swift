@@ -7,13 +7,13 @@ import Testing
 
 private let transcriptionResponse = #"""
     {
-      "id": "interactions/example", "status": "completed", "model": "gemini-3.5-transcribe",
+      "id": "interactions/example", "status": "completed", "model": "gemini-transcribe-1",
       "created": "2026-10-31T12:00:00Z", "updated": "2026-10-31T12:00:01Z",
       "steps": [
         {"type":"user_input","content":[{"type":"audio","uri":"https://example.com/audio"}]},
         {"type":"model_output","content":[{"type":"text","text":"Hello world","annotations":[
-          {"type":"word_info","text":"Hello","speaker":"spk_1","start_offset":"0.100s","end_offset":"0.400s"},
-          {"type":"word_info","text":"world","speaker":"spk_1","start_offset":"0.500s","end_offset":"0.800s"}
+          {"type":"word_info","text":"Hello","speaker":"spk_1","language_code":"en","start_offset":"0.100s","end_offset":"0.400s"},
+          {"type":"word_info","text":"world","speaker":"spk_1","language_code":"en","start_offset":"0.500s","end_offset":"0.800s"}
         ]}]},
         {"type":"model_output","content":[{"type":"text","text":"!"}]}
       ]
@@ -90,7 +90,7 @@ struct TranscriptionTests {
             #expect(request.headerFields[.authorization] == nil)
             #expect(request.headerFields[.accept] == "application/json")
             let json = try await requestJSON(body)
-            #expect(json["model"] as? String == "gemini-3.5-transcribe")
+            #expect(json["model"] as? String == "gemini-transcribe-1")
             #expect(json["stream"] as? Bool == false)
             let input = try #require(json["input"] as? [[String: Any]])
             #expect(input.first?["type"] as? String == "audio")
@@ -111,8 +111,145 @@ struct TranscriptionTests {
         #expect(result.outputText == "Hello world!")
         #expect(result.wordAnnotations.map(\.text) == ["Hello", "world"])
         #expect(result.wordAnnotations.first?.speaker == "spk_1")
+        #expect(result.wordAnnotations.first?.languageCode == "en")
         #expect(result.wordAnnotations.first?.startOffset == "0.100s")
         #expect(result.wordAnnotations.last?.endOffset == "0.800s")
+    }
+
+    @Test func smartModeSupportsSourceTextAndBackgroundOptions() async throws {
+        let transport = TranscriptionTransport(check: { _, body in
+            let json = try await requestJSON(body)
+            #expect(json["model"] as? String == "gemini-transcribe-1")
+            #expect(json["background"] as? Bool == true)
+            #expect(json["store"] as? Bool == true)
+            let generation = try #require(json["generation_config"] as? [String: Any])
+            let config = try #require(generation["transcription_config"] as? [String: Any])
+            let mode = try #require(config["mode"] as? [String: Any])
+            #expect(mode["type"] as? String == "smart")
+            #expect(mode["source_text"] as? String == "Original draft text.")
+        })
+        let client = Client(serverURL: serverURL, transport: transport, authentication: .apiKey("test"))
+        _ = try await client.transcribeAudio(
+            fileURI: "https://example.com/audio",
+            configuration: .init(
+                mode: .InteractionsTranscriptionMode(
+                    .InteractionsSmartTranscriptionMode(
+                        .init(sourceText: "Original draft text.", _type: .smart)
+                    )
+                )
+            ),
+            background: true,
+            store: true
+        )
+    }
+
+    @Test func generateContentSupportsGeminiTranscribe1ConfigAndOutput() async throws {
+        let generateResponse = #"""
+            {
+              "candidates": [
+                {
+                  "content": {
+                    "role": "model",
+                    "parts": [
+                      {
+                        "audioTranscription": {
+                          "text": "Hello world",
+                          "languageCode": "en",
+                          "speakerLabel": "spk_1",
+                          "words": [
+                            {"word": "Hello", "startOffset": "0.100s", "endOffset": "0.400s"},
+                            {"word": "world", "startOffset": "0.500s", "endOffset": "0.800s"}
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+            """#
+        let transport = GenerateContentTranscriptionTransport(
+            check: { request, body in
+                #expect(request.path == "/v1beta/models/gemini-transcribe-1:generateContent")
+                let json = try await requestJSON(body)
+                let generationConfig = try #require(json["generationConfig"] as? [String: Any])
+                let transcriptionConfig = try #require(generationConfig["audioTranscriptionConfig"] as? [String: Any])
+                #expect(transcriptionConfig["mode"] as? String == "VERBATIM")
+                #expect(transcriptionConfig["diarization"] as? Bool == true)
+                #expect(transcriptionConfig["wordTimestamp"] as? Bool == true)
+                #expect(transcriptionConfig["customVocabulary"] as? [String] == ["Gemini"])
+                #expect(transcriptionConfig["languageCodes"] as? [String] == ["en-US"])
+            },
+            response: generateResponse
+        )
+        let client = Client(serverURL: serverURL, transport: transport, authentication: .apiKey("test"))
+        let response = try await client.generateContent(
+            path: .init(model: "gemini-transcribe-1"),
+            body: .json(
+                .init(
+                    contents: [
+                        .init(
+                            parts: [.init(fileData: .init(value1: .init(fileUri: "https://example.com/audio", mimeType: "audio/mpeg")))],
+                            role: .user
+                        )
+                    ],
+                    generationConfig: .init(
+                        value1: .init(
+                            audioTranscriptionConfig: .init(
+                                value1: .init(
+                                    customVocabulary: ["Gemini"],
+                                    diarization: true,
+                                    languageCodes: ["en-US"],
+                                    mode: .verbatim,
+                                    wordTimestamp: true
+                                )
+                            )
+                        )
+                    ),
+                    model: "gemini-transcribe-1"
+                )
+            )
+        )
+        let transcription = try #require(response.default.body.json.candidates?.first?.content?.value1.parts?.first?.audioTranscription?.value1)
+        #expect(transcription.text == "Hello world")
+        #expect(transcription.languageCode == "en")
+        #expect(transcription.speakerLabel == "spk_1")
+        #expect(transcription.words?.map(\.word) == ["Hello", "world"])
+    }
+
+    @Test func liveTranscriptionBidiWireModelsRoundTrip() throws {
+        let setupMessage = Components.Schemas.BidiGenerateContentClientMessage(
+            setup: .init(
+                value1: .init(
+                    inputAudioTranscription: .init(
+                        value1: .init(
+                            customVocabulary: ["Swift", "Gemini"],
+                            languageCodes: ["en-US"]
+                        )
+                    ),
+                    model: "models/gemini-transcribe-live-1"
+                )
+            )
+        )
+        let encodedSetup = try JSONEncoder().encode(setupMessage)
+        let setupJSON = try #require(JSONSerialization.jsonObject(with: encodedSetup) as? [String: Any])
+        let setup = try #require(setupJSON["setup"] as? [String: Any])
+        #expect(setup["model"] as? String == "models/gemini-transcribe-live-1")
+        let inputConfig = try #require(setup["inputAudioTranscription"] as? [String: Any])
+        #expect(inputConfig["customVocabulary"] as? [String] == ["Swift", "Gemini"])
+
+        let serverPayload = #"""
+            {
+              "serverContent": {
+                "interimInputTranscription": {"text": "Hel", "languageCode": "en"},
+                "inputTranscription": {"text": "Hello world", "languageCode": "en", "startOffset": "0.100s", "endOffset": "0.800s"}
+              }
+            }
+            """#
+        let serverMessage = try JSONDecoder().decode(Components.Schemas.BidiGenerateContentServerMessage.self, from: Data(serverPayload.utf8))
+        #expect(serverMessage.serverContent?.value1.interimInputTranscription?.value1.text == "Hel")
+        #expect(serverMessage.serverContent?.value1.inputTranscription?.value1.text == "Hello world")
+        #expect(serverMessage.serverContent?.value1.inputTranscription?.value1.languageCode == "en")
     }
 
     @Test func verbatimSupportsDiarizationAndWordTimestamps() async throws {
@@ -150,7 +287,7 @@ struct TranscriptionTests {
                 let json = try await requestJSON(body)
                 #expect(json["model"] as? String == "future-transcription-model")
             },
-            response: transcriptionResponse.replacingOccurrences(of: "gemini-3.5-transcribe", with: "future-transcription-model")
+            response: transcriptionResponse.replacingOccurrences(of: "gemini-transcribe-1", with: "future-transcription-model")
         )
         let client = Client(serverURL: serverURL, transport: transport, authentication: .bearer("test-token"))
         let result = try await client.transcribeAudio(fileURI: "https://example.com/audio", model: "future-transcription-model")
@@ -239,4 +376,15 @@ struct TranscriptionTests {
 
 private enum TranscriptionDiagnosticKey: String, CodingKey {
     case id
+}
+
+private struct GenerateContentTranscriptionTransport: ClientTransport {
+    var check: @Sendable (HTTPRequest, HTTPBody?) async throws -> Void
+    var response: String
+
+    func send(_ request: HTTPRequest, body: HTTPBody?, baseURL: URL, operationID: String) async throws -> (HTTPResponse, HTTPBody?) {
+        #expect(operationID == "GenerateContent")
+        try await check(request, body)
+        return (HTTPResponse(status: .ok, headerFields: [.contentType: "application/json"]), HTTPBody(response))
+    }
 }

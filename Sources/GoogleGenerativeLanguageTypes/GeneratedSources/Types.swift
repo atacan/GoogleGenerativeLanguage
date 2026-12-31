@@ -340,6 +340,16 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `GET /v1beta/generatedFiles/{generatedFile}/operations/{operation}`.
     /// - Remark: Generated from `#/paths//v1beta/generatedFiles/{generatedFile}/operations/{operation}/get(GetOperationByGeneratedFileAndOperation)`.
     func getOperationByGeneratedFileAndOperation(_ input: Operations.GetOperationByGeneratedFileAndOperation.Input) async throws -> Operations.GetOperationByGeneratedFileAndOperation.Output
+    /// Creates a short-lived auth token for client-side authentication (HTTP).
+    ///
+    /// - Remark: HTTP `POST /v1beta/interactions/{interactionsId}/auth_tokens`.
+    /// - Remark: Generated from `#/paths//v1beta/interactions/{interactionsId}/auth_tokens/post(CreateInteractionAuthTokenHttp)`.
+    func createInteractionAuthTokenHttp(_ input: Operations.CreateInteractionAuthTokenHttp.Input) async throws -> Operations.CreateInteractionAuthTokenHttp.Output
+    /// Deletes (revokes) an interaction auth token (HTTP).
+    ///
+    /// - Remark: HTTP `DELETE /v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}`.
+    /// - Remark: Generated from `#/paths//v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}/delete(DeleteInteractionAuthTokenHttp)`.
+    func deleteInteractionAuthTokenHttp(_ input: Operations.DeleteInteractionAuthTokenHttp.Input) async throws -> Operations.DeleteInteractionAuthTokenHttp.Output
     /// Lists the [`Model`s](https://aistudio.google.com/docs/models)
     /// available through the Gemini API.
     ///
@@ -394,11 +404,6 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /v1beta/models/{model}:batchGenerateContent`.
     /// - Remark: Generated from `#/paths//v1beta/models/{model}:batchGenerateContent/post(BatchGenerateContent)`.
     func batchGenerateContent(_ input: Operations.BatchGenerateContent.Input) async throws -> Operations.BatchGenerateContent.Output
-    /// Runs a model's tokenizer on a string and returns the token count.
-    ///
-    /// - Remark: HTTP `POST /v1beta/models/{model}:countMessageTokens`.
-    /// - Remark: Generated from `#/paths//v1beta/models/{model}:countMessageTokens/post(CountMessageTokens)`.
-    func countMessageTokens(_ input: Operations.CountMessageTokens.Input) async throws -> Operations.CountMessageTokens.Output
     /// Runs a model's tokenizer on a text and returns the token count.
     ///
     /// - Remark: HTTP `POST /v1beta/models/{model}:countTextTokens`.
@@ -440,22 +445,19 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /v1beta/models/{model}:generateContent`.
     /// - Remark: Generated from `#/paths//v1beta/models/{model}:generateContent/post(GenerateContent)`.
     func generateContent(_ input: Operations.GenerateContent.Input) async throws -> Operations.GenerateContent.Output
-    /// Generates a response from the model given an input `MessagePrompt`.
-    ///
-    /// - Remark: HTTP `POST /v1beta/models/{model}:generateMessage`.
-    /// - Remark: Generated from `#/paths//v1beta/models/{model}:generateMessage/post(GenerateMessage)`.
-    func generateMessage(_ input: Operations.GenerateMessage.Input) async throws -> Operations.GenerateMessage.Output
     /// Generates a response from the model given an input message.
     ///
     /// - Remark: HTTP `POST /v1beta/models/{model}:generateText`.
     /// - Remark: Generated from `#/paths//v1beta/models/{model}:generateText/post(GenerateText)`.
     func generateText(_ input: Operations.GenerateText.Input) async throws -> Operations.GenerateText.Output
-    /// Performs a prediction request.
+    /// Deprecated: Performs a prediction request. Use
+    /// `GenerativeService.GenerateContent` instead.
     ///
     /// - Remark: HTTP `POST /v1beta/models/{model}:predict`.
     /// - Remark: Generated from `#/paths//v1beta/models/{model}:predict/post(Predict)`.
     func predict(_ input: Operations.Predict.Input) async throws -> Operations.Predict.Output
-    /// Same as Predict but returns an LRO.
+    /// Deprecated: Same as Predict but returns an LRO. Use the Interactions API
+    /// instead.
     ///
     /// - Remark: HTTP `POST /v1beta/models/{model}:predictLongRunning`.
     /// - Remark: Generated from `#/paths//v1beta/models/{model}:predictLongRunning/post(PredictLongRunning)`.
@@ -603,11 +605,41 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /{api_version}/agents`.
     /// - Remark: Generated from `#/paths//{api_version}/agents/post(CreateAgent)`.
     func createAgent(_ input: Operations.CreateAgent.Input) async throws -> Operations.CreateAgent.Output
+    /// Lists all AgentTemplates.
+    ///
+    /// - Remark: HTTP `GET /{api_version}/agents/templates`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/get(ListAgentTemplates)`.
+    func listAgentTemplates(_ input: Operations.ListAgentTemplates.Input) async throws -> Operations.ListAgentTemplates.Output
+    /// Creates a new AgentTemplate.
+    ///
+    /// - Remark: HTTP `POST /{api_version}/agents/templates`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/post(CreateAgentTemplate)`.
+    func createAgentTemplate(_ input: Operations.CreateAgentTemplate.Input) async throws -> Operations.CreateAgentTemplate.Output
+    /// Gets a specific AgentTemplate.
+    ///
+    /// - Remark: HTTP `GET /{api_version}/agents/templates/{templatesId}`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/{templatesId}/get(GetAgentTemplate)`.
+    func getAgentTemplate(_ input: Operations.GetAgentTemplate.Input) async throws -> Operations.GetAgentTemplate.Output
+    /// Updates an existing AgentTemplate by creating a new immutable version.
+    ///
+    /// - Remark: HTTP `PATCH /{api_version}/agents/templates/{templatesId}`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/{templatesId}/patch(UpdateAgentTemplate)`.
+    func updateAgentTemplate(_ input: Operations.UpdateAgentTemplate.Input) async throws -> Operations.UpdateAgentTemplate.Output
+    /// Deletes an AgentTemplate and all its versions.
+    ///
+    /// - Remark: HTTP `DELETE /{api_version}/agents/templates/{templatesId}`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/{templatesId}/delete(DeleteAgentTemplate)`.
+    func deleteAgentTemplate(_ input: Operations.DeleteAgentTemplate.Input) async throws -> Operations.DeleteAgentTemplate.Output
     /// Gets a specific Agent.
     ///
     /// - Remark: HTTP `GET /{api_version}/agents/{agentsId}`.
     /// - Remark: Generated from `#/paths//{api_version}/agents/{agentsId}/get(GetAgent)`.
     func getAgent(_ input: Operations.GetAgent.Input) async throws -> Operations.GetAgent.Output
+    /// Updates an existing Agent.
+    ///
+    /// - Remark: HTTP `PATCH /{api_version}/agents/{agentsId}`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/{agentsId}/patch(UpdateAgent)`.
+    func updateAgent(_ input: Operations.UpdateAgent.Input) async throws -> Operations.UpdateAgent.Output
     /// Deletes an Agent.
     ///
     /// - Remark: HTTP `DELETE /{api_version}/agents/{agentsId}`.
@@ -638,6 +670,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `DELETE /{api_version}/credentials/{id}`.
     /// - Remark: Generated from `#/paths//{api_version}/credentials/{id}/delete(DeleteCredential)`.
     func deleteCredential(_ input: Operations.DeleteCredential.Input) async throws -> Operations.DeleteCredential.Output
+    /// Evaluates a batch of structured decision questions against a shared input.
+    ///
+    /// Each question is answered independently, and the response contains one calibrated answer per question, keyed by the question IDs from the request.
+    ///
+    /// - Remark: HTTP `POST /{api_version}/decisions`.
+    /// - Remark: Generated from `#/paths//{api_version}/decisions/post(CreateDecision)`.
+    func createDecision(_ input: Operations.CreateDecision.Input) async throws -> Operations.CreateDecision.Output
     /// Lists environments.
     ///
     /// - Remark: HTTP `GET /{api_version}/environments`.
@@ -741,8 +780,8 @@ public protocol APIProtocol: Sendable {
     /// - Remark: Generated from `#/paths//{api_version}/voices/post(CreateVoice)`.
     func createVoice(_ input: Operations.CreateVoice.Input) async throws -> Operations.CreateVoice.Output
     /// Gets a custom stored voice (`store = true`) by resource name.
-    /// Prebuilt catalog voices (`VOICE_TYPE_PREBUILT`) cannot be retrieved via
-    /// `GetVoice`; use `ListVoices` instead.
+    /// Prebuilt catalog voices (`VOICE_TYPE_PREBUILT`) can't be retrieved this
+    /// way; list voices instead.
     ///
     /// - Remark: HTTP `GET /{api_version}/voices/{voicesId}`.
     /// - Remark: Generated from `#/paths//{api_version}/voices/{voicesId}/get(GetVoice)`.
@@ -1679,6 +1718,38 @@ extension APIProtocol {
             headers: headers
         ))
     }
+    /// Creates a short-lived auth token for client-side authentication (HTTP).
+    ///
+    /// - Remark: HTTP `POST /v1beta/interactions/{interactionsId}/auth_tokens`.
+    /// - Remark: Generated from `#/paths//v1beta/interactions/{interactionsId}/auth_tokens/post(CreateInteractionAuthTokenHttp)`.
+    public func createInteractionAuthTokenHttp(
+        path: Operations.CreateInteractionAuthTokenHttp.Input.Path,
+        query: Operations.CreateInteractionAuthTokenHttp.Input.Query = .init(),
+        headers: Operations.CreateInteractionAuthTokenHttp.Input.Headers = .init(),
+        body: Operations.CreateInteractionAuthTokenHttp.Input.Body? = nil
+    ) async throws -> Operations.CreateInteractionAuthTokenHttp.Output {
+        try await createInteractionAuthTokenHttp(Operations.CreateInteractionAuthTokenHttp.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Deletes (revokes) an interaction auth token (HTTP).
+    ///
+    /// - Remark: HTTP `DELETE /v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}`.
+    /// - Remark: Generated from `#/paths//v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}/delete(DeleteInteractionAuthTokenHttp)`.
+    public func deleteInteractionAuthTokenHttp(
+        path: Operations.DeleteInteractionAuthTokenHttp.Input.Path,
+        query: Operations.DeleteInteractionAuthTokenHttp.Input.Query = .init(),
+        headers: Operations.DeleteInteractionAuthTokenHttp.Input.Headers = .init()
+    ) async throws -> Operations.DeleteInteractionAuthTokenHttp.Output {
+        try await deleteInteractionAuthTokenHttp(Operations.DeleteInteractionAuthTokenHttp.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
     /// Lists the [`Model`s](https://aistudio.google.com/docs/models)
     /// available through the Gemini API.
     ///
@@ -1819,23 +1890,6 @@ extension APIProtocol {
             body: body
         ))
     }
-    /// Runs a model's tokenizer on a string and returns the token count.
-    ///
-    /// - Remark: HTTP `POST /v1beta/models/{model}:countMessageTokens`.
-    /// - Remark: Generated from `#/paths//v1beta/models/{model}:countMessageTokens/post(CountMessageTokens)`.
-    public func countMessageTokens(
-        path: Operations.CountMessageTokens.Input.Path,
-        query: Operations.CountMessageTokens.Input.Query = .init(),
-        headers: Operations.CountMessageTokens.Input.Headers = .init(),
-        body: Operations.CountMessageTokens.Input.Body? = nil
-    ) async throws -> Operations.CountMessageTokens.Output {
-        try await countMessageTokens(Operations.CountMessageTokens.Input(
-            path: path,
-            query: query,
-            headers: headers,
-            body: body
-        ))
-    }
     /// Runs a model's tokenizer on a text and returns the token count.
     ///
     /// - Remark: HTTP `POST /v1beta/models/{model}:countTextTokens`.
@@ -1949,23 +2003,6 @@ extension APIProtocol {
             body: body
         ))
     }
-    /// Generates a response from the model given an input `MessagePrompt`.
-    ///
-    /// - Remark: HTTP `POST /v1beta/models/{model}:generateMessage`.
-    /// - Remark: Generated from `#/paths//v1beta/models/{model}:generateMessage/post(GenerateMessage)`.
-    public func generateMessage(
-        path: Operations.GenerateMessage.Input.Path,
-        query: Operations.GenerateMessage.Input.Query = .init(),
-        headers: Operations.GenerateMessage.Input.Headers = .init(),
-        body: Operations.GenerateMessage.Input.Body? = nil
-    ) async throws -> Operations.GenerateMessage.Output {
-        try await generateMessage(Operations.GenerateMessage.Input(
-            path: path,
-            query: query,
-            headers: headers,
-            body: body
-        ))
-    }
     /// Generates a response from the model given an input message.
     ///
     /// - Remark: HTTP `POST /v1beta/models/{model}:generateText`.
@@ -1983,7 +2020,8 @@ extension APIProtocol {
             body: body
         ))
     }
-    /// Performs a prediction request.
+    /// Deprecated: Performs a prediction request. Use
+    /// `GenerativeService.GenerateContent` instead.
     ///
     /// - Remark: HTTP `POST /v1beta/models/{model}:predict`.
     /// - Remark: Generated from `#/paths//v1beta/models/{model}:predict/post(Predict)`.
@@ -2000,7 +2038,8 @@ extension APIProtocol {
             body: body
         ))
     }
-    /// Same as Predict but returns an LRO.
+    /// Deprecated: Same as Predict but returns an LRO. Use the Interactions API
+    /// instead.
     ///
     /// - Remark: HTTP `POST /v1beta/models/{model}:predictLongRunning`.
     /// - Remark: Generated from `#/paths//v1beta/models/{model}:predictLongRunning/post(PredictLongRunning)`.
@@ -2410,6 +2449,79 @@ extension APIProtocol {
             body: body
         ))
     }
+    /// Lists all AgentTemplates.
+    ///
+    /// - Remark: HTTP `GET /{api_version}/agents/templates`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/get(ListAgentTemplates)`.
+    public func listAgentTemplates(
+        path: Operations.ListAgentTemplates.Input.Path,
+        query: Operations.ListAgentTemplates.Input.Query = .init(),
+        headers: Operations.ListAgentTemplates.Input.Headers = .init()
+    ) async throws -> Operations.ListAgentTemplates.Output {
+        try await listAgentTemplates(Operations.ListAgentTemplates.Input(
+            path: path,
+            query: query,
+            headers: headers
+        ))
+    }
+    /// Creates a new AgentTemplate.
+    ///
+    /// - Remark: HTTP `POST /{api_version}/agents/templates`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/post(CreateAgentTemplate)`.
+    public func createAgentTemplate(
+        path: Operations.CreateAgentTemplate.Input.Path,
+        headers: Operations.CreateAgentTemplate.Input.Headers = .init(),
+        body: Operations.CreateAgentTemplate.Input.Body
+    ) async throws -> Operations.CreateAgentTemplate.Output {
+        try await createAgentTemplate(Operations.CreateAgentTemplate.Input(
+            path: path,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Gets a specific AgentTemplate.
+    ///
+    /// - Remark: HTTP `GET /{api_version}/agents/templates/{templatesId}`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/{templatesId}/get(GetAgentTemplate)`.
+    public func getAgentTemplate(
+        path: Operations.GetAgentTemplate.Input.Path,
+        headers: Operations.GetAgentTemplate.Input.Headers = .init()
+    ) async throws -> Operations.GetAgentTemplate.Output {
+        try await getAgentTemplate(Operations.GetAgentTemplate.Input(
+            path: path,
+            headers: headers
+        ))
+    }
+    /// Updates an existing AgentTemplate by creating a new immutable version.
+    ///
+    /// - Remark: HTTP `PATCH /{api_version}/agents/templates/{templatesId}`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/{templatesId}/patch(UpdateAgentTemplate)`.
+    public func updateAgentTemplate(
+        path: Operations.UpdateAgentTemplate.Input.Path,
+        query: Operations.UpdateAgentTemplate.Input.Query = .init(),
+        headers: Operations.UpdateAgentTemplate.Input.Headers = .init(),
+        body: Operations.UpdateAgentTemplate.Input.Body
+    ) async throws -> Operations.UpdateAgentTemplate.Output {
+        try await updateAgentTemplate(Operations.UpdateAgentTemplate.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Deletes an AgentTemplate and all its versions.
+    ///
+    /// - Remark: HTTP `DELETE /{api_version}/agents/templates/{templatesId}`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/{templatesId}/delete(DeleteAgentTemplate)`.
+    public func deleteAgentTemplate(
+        path: Operations.DeleteAgentTemplate.Input.Path,
+        headers: Operations.DeleteAgentTemplate.Input.Headers = .init()
+    ) async throws -> Operations.DeleteAgentTemplate.Output {
+        try await deleteAgentTemplate(Operations.DeleteAgentTemplate.Input(
+            path: path,
+            headers: headers
+        ))
+    }
     /// Gets a specific Agent.
     ///
     /// - Remark: HTTP `GET /{api_version}/agents/{agentsId}`.
@@ -2421,6 +2533,23 @@ extension APIProtocol {
         try await getAgent(Operations.GetAgent.Input(
             path: path,
             headers: headers
+        ))
+    }
+    /// Updates an existing Agent.
+    ///
+    /// - Remark: HTTP `PATCH /{api_version}/agents/{agentsId}`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/{agentsId}/patch(UpdateAgent)`.
+    public func updateAgent(
+        path: Operations.UpdateAgent.Input.Path,
+        query: Operations.UpdateAgent.Input.Query = .init(),
+        headers: Operations.UpdateAgent.Input.Headers = .init(),
+        body: Operations.UpdateAgent.Input.Body
+    ) async throws -> Operations.UpdateAgent.Output {
+        try await updateAgent(Operations.UpdateAgent.Input(
+            path: path,
+            query: query,
+            headers: headers,
+            body: body
         ))
     }
     /// Deletes an Agent.
@@ -2507,6 +2636,23 @@ extension APIProtocol {
         try await deleteCredential(Operations.DeleteCredential.Input(
             path: path,
             headers: headers
+        ))
+    }
+    /// Evaluates a batch of structured decision questions against a shared input.
+    ///
+    /// Each question is answered independently, and the response contains one calibrated answer per question, keyed by the question IDs from the request.
+    ///
+    /// - Remark: HTTP `POST /{api_version}/decisions`.
+    /// - Remark: Generated from `#/paths//{api_version}/decisions/post(CreateDecision)`.
+    public func createDecision(
+        path: Operations.CreateDecision.Input.Path,
+        headers: Operations.CreateDecision.Input.Headers = .init(),
+        body: Operations.CreateDecision.Input.Body
+    ) async throws -> Operations.CreateDecision.Output {
+        try await createDecision(Operations.CreateDecision.Input(
+            path: path,
+            headers: headers,
+            body: body
         ))
     }
     /// Lists environments.
@@ -2778,8 +2924,8 @@ extension APIProtocol {
         ))
     }
     /// Gets a custom stored voice (`store = true`) by resource name.
-    /// Prebuilt catalog voices (`VOICE_TYPE_PREBUILT`) cannot be retrieved via
-    /// `GetVoice`; use `ListVoices` instead.
+    /// Prebuilt catalog voices (`VOICE_TYPE_PREBUILT`) can't be retrieved this
+    /// way; list voices instead.
     ///
     /// - Remark: HTTP `GET /{api_version}/voices/{voicesId}`.
     /// - Remark: Generated from `#/paths//{api_version}/voices/{voicesId}/get(GetVoice)`.

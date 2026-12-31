@@ -6,12 +6,14 @@ make regenerate
 
 As this is a Swift package, you can find the code of the Swift package dependencies in the ".build/checkouts/" directory. Look at that folder when you need to understand how to use the code from the Swift package dependencies.
 
-The package exposes GoogleGenerativeLanguageTypes, GoogleGenerativeLanguage,
-GoogleGenerativeLanguageURLSession, and GoogleGenerativeLanguageAsyncHTTPClient products.
-Authentication belongs to the shared client target and is used by both transport
-factories. Keep transport imports and dependencies out of the Types and shared
-Client targets. Regenerate operation security metadata with `make regenerate`;
-do not edit Authentication/GeneratedSecurity/OperationSecurity.swift directly.
+The package exposes GoogleGenerativeLanguageTypes and GoogleGenerativeLanguage
+products, with package traits `URLSession` (default) and `AsyncHTTPClient` (opt-in)
+gating the corresponding transport dependencies and `Client` convenience factories
+inside `Sources/GoogleGenerativeLanguage/`. Authentication belongs to the shared
+client target and is used by both transport factories. Keep transport imports
+guarded by `#if URLSession` / `#if AsyncHTTPClient` and out of the Types target.
+Regenerate operation security metadata with `make regenerate`; do not edit
+Authentication/GeneratedSecurity/OperationSecurity.swift directly.
 
 ## Troubleshooting response date decoding
 
@@ -21,8 +23,8 @@ response's timestamp format. Some APIs return fractional seconds, for example
 `configuration: .init(dateTranscoder: .iso8601WithFractionalSeconds)`.
 
 For an API using this format, set the provider-specific default in both
-`Sources/GoogleGenerativeLanguageURLSession/Client+URLSession.swift` and
-`Sources/GoogleGenerativeLanguageAsyncHTTPClient/Client+AsyncHTTPClient.swift`, so users
+`Sources/GoogleGenerativeLanguage/Client+URLSession.swift` and
+`Sources/GoogleGenerativeLanguage/Client+AsyncHTTPClient.swift`, so users
 can create clients without discovering this setting themselves. Keep the public
 `configuration:` parameter available and forward explicit caller overrides.
 Check the API's actual format before changing defaults for another provider.
@@ -35,8 +37,8 @@ generated client's HTTP conversion.
 
 Keep factory edits outside `GeneratedSources/`; `make regenerate` preserves
 existing helper files and AGENTS.md. After changing date defaults, run offline
-response decoding tests for both factories and verify that explicit configuration
-overrides still work. Run live tests only when authorized, without printing API
+response decoding tests for both factories (using `swift test --enable-all-traits`)
+and verify that explicit configuration overrides still work. Run live tests only when authorized, without printing API
 keys or reading them into test failure messages. Use the factory defaults in live
 tests instead of repeating the date configuration at the call site.
 
@@ -46,4 +48,4 @@ tests instead of repeating the date configuration at the call site.
 
 The merge script prefixes Interactions components, rewrites references, and preserves per-source authentication plus existing operation names. Its output feeds the bootstrapper so operation security metadata covers both APIs. The Interactions overlay keeps model strings open and maps Speakeasy custom authentication to standard schemes. The pinned bootstrapper infers missing scalar types from constants before applying overlays; keep tag typing in the generic converter. Keep the pinned generator revision with that inference support, since incorrect union decoding can silently lose transcription output. `Client.transcribeAudio` uses beta Interactions on the global endpoint and returns the full generated resource with `outputText` and `wordAnnotations` conveniences. Keep helpers outside GeneratedSources.
 
-`createClient` belongs to the AsyncHTTPClient product. Both factories retain fractional-second dates and upload-header correction; the AsyncHTTPClient default timeout is 20 minutes. `make test-offline` runs stub-based regressions. Live tests require explicit `RUN_LIVE_TESTS=1` and an exported `GEMINI_API_KEY`, and must not be run during ordinary regeneration.
+`createClient` lives in `Sources/GoogleGenerativeLanguage/createClient.swift` and is gated behind `#if AsyncHTTPClient`. Both factories retain fractional-second dates and upload-header correction; the AsyncHTTPClient default timeout is 20 minutes. `make test-offline` runs Python generation tests and stub-based Swift regressions across all traits (`RUN_LIVE_TESTS=0 swift test --enable-all-traits`). Live tests require explicit `RUN_LIVE_TESTS=1` and an exported `GEMINI_API_KEY` (plus the `AsyncHTTPClient` trait), and must not be run during ordinary regeneration.

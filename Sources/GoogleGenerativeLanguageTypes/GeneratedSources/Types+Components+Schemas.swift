@@ -18,12 +18,20 @@ public import struct Foundation.Date
 extension Components {
     /// Types generated from the `#/components/schemas` section of the OpenAPI document.
     public enum Schemas {
+        /// Marks the end of user activity.
+        ///
+        /// - Remark: Generated from `#/components/schemas/ActivityEnd`.
+        public typealias ActivityEnd = OpenAPIRuntime.OpenAPIObjectContainer
         /// - Remark: Generated from `#/components/schemas/ActivityHandling`.
         @frozen public enum ActivityHandling: String, Codable, Hashable, Sendable, CaseIterable {
             case activityHandlingUnspecified = "ACTIVITY_HANDLING_UNSPECIFIED"
             case startOfActivityInterrupts = "START_OF_ACTIVITY_INTERRUPTS"
             case noInterruption = "NO_INTERRUPTION"
         }
+        /// Marks the start of user activity.
+        ///
+        /// - Remark: Generated from `#/components/schemas/ActivityStart`.
+        public typealias ActivityStart = OpenAPIRuntime.OpenAPIObjectContainer
         /// This resource represents a long-running operation where metadata and response fields are strongly typed.
         ///
         /// - Remark: Generated from `#/components/schemas/AsyncBatchEmbedContentOperation`.
@@ -223,6 +231,97 @@ extension Components {
                 case semanticRetrieverChunk
             }
         }
+        /// Representation of an audio chunk.
+        ///
+        /// - Remark: Generated from `#/components/schemas/AudioChunk`.
+        public struct AudioChunk: Codable, Hashable, Sendable {
+            /// Raw bytes of the audio chunk.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AudioChunk/data`.
+            public var data: OpenAPIRuntime.Base64EncodedData?
+            /// The MIME type of the content of the audio chunk, such as "audio/wav".
+            ///
+            /// - Remark: Generated from `#/components/schemas/AudioChunk/mimeType`.
+            public var mimeType: Swift.String?
+            /// Output only. Prompts and config used for generating this audio chunk.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AudioChunk/sourceMetadata`.
+            public struct SourceMetadataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AudioChunk/sourceMetadata/value1`.
+                public var value1: Components.Schemas.SourceMetadata
+                /// Creates a new `SourceMetadataPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.SourceMetadata) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Output only. Prompts and config used for generating this audio chunk.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AudioChunk/sourceMetadata`.
+            public var sourceMetadata: Components.Schemas.AudioChunk.SourceMetadataPayload?
+            /// Creates a new `AudioChunk`.
+            ///
+            /// - Parameters:
+            ///   - data: Raw bytes of the audio chunk.
+            ///   - mimeType: The MIME type of the content of the audio chunk, such as "audio/wav".
+            ///   - sourceMetadata: Output only. Prompts and config used for generating this audio chunk.
+            public init(
+                data: OpenAPIRuntime.Base64EncodedData? = nil,
+                mimeType: Swift.String? = nil,
+                sourceMetadata: Components.Schemas.AudioChunk.SourceMetadataPayload? = nil
+            ) {
+                self.data = data
+                self.mimeType = mimeType
+                self.sourceMetadata = sourceMetadata
+            }
+            public enum CodingKeys: String, CodingKey {
+                case data
+                case mimeType
+                case sourceMetadata
+            }
+        }
+        /// Metadata describes the input audio content.
+        /// Set this in `Part.audio_metadata` or `FunctionResponsePart.audio_metadata`
+        /// when `inline_data` or `file_data` contains audio to configure static audio
+        /// preprocessing.
+        ///
+        /// - Remark: Generated from `#/components/schemas/AudioMetadata`.
+        public struct AudioMetadata: Codable, Hashable, Sendable {
+            /// Optional. The end offset of the audio, relative to the start of the
+            /// audio stream.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AudioMetadata/endOffset`.
+            public var endOffset: Swift.String?
+            /// Optional. The start offset of the audio, relative to the start of the
+            /// audio stream.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AudioMetadata/startOffset`.
+            public var startOffset: Swift.String?
+            /// Creates a new `AudioMetadata`.
+            ///
+            /// - Parameters:
+            ///   - endOffset: Optional. The end offset of the audio, relative to the start of the
+            ///   - startOffset: Optional. The start offset of the audio, relative to the start of the
+            public init(
+                endOffset: Swift.String? = nil,
+                startOffset: Swift.String? = nil
+            ) {
+                self.endOffset = endOffset
+                self.startOffset = startOffset
+            }
+            public enum CodingKeys: String, CodingKey {
+                case endOffset
+                case startOffset
+            }
+        }
         /// Configuration for audio output format.
         ///
         /// - Remark: Generated from `#/components/schemas/AudioResponseFormat`.
@@ -295,6 +394,13 @@ extension Components {
         ///
         /// - Remark: Generated from `#/components/schemas/AudioTranscription`.
         public struct AudioTranscription: Codable, Hashable, Sendable {
+            /// Optional. Represents the
+            /// [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language
+            /// code of the detected language for this audio segment (e.g. "en", "es").
+            /// Populated automatically in `VERBATIM` transcription mode.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AudioTranscription/languageCode`.
+            public var languageCode: Swift.String?
             /// Optional. A label identifying the speaker of this audio segment (e.g. "spk_1",
             /// "spk_2"). Present when diarization is set.
             ///
@@ -312,19 +418,23 @@ extension Components {
             /// Creates a new `AudioTranscription`.
             ///
             /// - Parameters:
+            ///   - languageCode: Optional. Represents the
             ///   - speakerLabel: Optional. A label identifying the speaker of this audio segment (e.g. "spk_1",
             ///   - text: Required. The transcription text of this audio segment.
             ///   - words: Optional. Detailed word-level transcriptions and timing details.
             public init(
+                languageCode: Swift.String? = nil,
                 speakerLabel: Swift.String? = nil,
                 text: Swift.String,
                 words: [Components.Schemas.WordInfo]? = nil
             ) {
+                self.languageCode = languageCode
                 self.speakerLabel = speakerLabel
                 self.text = text
                 self.words = words
             }
             public enum CodingKeys: String, CodingKey {
+                case languageCode
                 case speakerLabel
                 case text
                 case words
@@ -372,6 +482,13 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/AudioTranscriptionConfig/mode`.
             public var mode: Components.Schemas.AudioTranscriptionConfig.ModePayload?
+            /// Optional. The source text to be edited or rewritten via voice instructions.
+            /// When provided in `SMART` mode, the model evaluates the audio input against
+            /// this text and emits the complete replacement text in the candidate response
+            /// rather than appending to it.
+            ///
+            /// - Remark: Generated from `#/components/schemas/AudioTranscriptionConfig/sourceText`.
+            public var sourceText: Swift.String?
             /// Optional. Configures word-level timestamp generation.
             ///
             /// - Remark: Generated from `#/components/schemas/AudioTranscriptionConfig/wordTimestamp`.
@@ -383,18 +500,21 @@ extension Components {
             ///   - diarization: Optional. Configures speaker diarization.
             ///   - languageCodes: Optional. BCP-47 language codes providing hints about the languages present in the
             ///   - mode: Optional. Configures transcription mode. Supported values: `VERBATIM`,
+            ///   - sourceText: Optional. The source text to be edited or rewritten via voice instructions.
             ///   - wordTimestamp: Optional. Configures word-level timestamp generation.
             public init(
                 customVocabulary: [Swift.String]? = nil,
                 diarization: Swift.Bool? = nil,
                 languageCodes: [Swift.String]? = nil,
                 mode: Components.Schemas.AudioTranscriptionConfig.ModePayload? = nil,
+                sourceText: Swift.String? = nil,
                 wordTimestamp: Swift.Bool? = nil
             ) {
                 self.customVocabulary = customVocabulary
                 self.diarization = diarization
                 self.languageCodes = languageCodes
                 self.mode = mode
+                self.sourceText = sourceText
                 self.wordTimestamp = wordTimestamp
             }
             public enum CodingKeys: String, CodingKey {
@@ -402,6 +522,7 @@ extension Components {
                 case diarization
                 case languageCodes
                 case mode
+                case sourceText
                 case wordTimestamp
             }
         }
@@ -529,10 +650,11 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/AutomaticActivityDetection/endOfSpeechSensitivity`.
             public var endOfSpeechSensitivity: Components.Schemas.AutomaticActivityDetection.EndOfSpeechSensitivityPayload?
-            /// Optional. The required duration of detected speech before start-of-speech is
-            /// committed. The lower this value, the more sensitive the start-of-speech
-            /// detection is and shorter speech can be recognized. However, this also
-            /// increases the probability of false positives.
+            /// Optional. The duration of audio in milliseconds to include before speech is
+            /// detected. This look-back ensures the model captures the full onset of
+            /// speech, including the first syllable, which may start before voice
+            /// activity detection triggers. A smaller value may cause the beginning of
+            /// words to be clipped.
             ///
             /// - Remark: Generated from `#/components/schemas/AutomaticActivityDetection/prefixPaddingMs`.
             public var prefixPaddingMs: Swift.Int32?
@@ -560,7 +682,7 @@ extension Components {
             /// - Parameters:
             ///   - disabled: Optional. If enabled (the default), detected voice and text input count as
             ///   - endOfSpeechSensitivity: Optional. Determines how likely detected speech is ended.
-            ///   - prefixPaddingMs: Optional. The required duration of detected speech before start-of-speech is
+            ///   - prefixPaddingMs: Optional. The duration of audio in milliseconds to include before speech is
             ///   - silenceDurationMs: Optional. The required duration of detected non-speech (e.g. silence) before
             ///   - startOfSpeechSensitivity: Optional. Determines how likely speech is to be detected.
             public init(
@@ -950,6 +1072,1000 @@ extension Components {
                 case successfulRequestCount
             }
         }
+        /// Incremental update of the current conversation delivered from the client.
+        /// All of the content here is unconditionally appended to the conversation
+        /// history and used as part of the prompt to the model to generate content.
+        ///
+        /// A message here will interrupt any current model generation.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientContent`.
+        public struct BidiGenerateContentClientContent: Codable, Hashable, Sendable {
+            /// Optional. If true, indicates that the server content generation should start with
+            /// the currently accumulated prompt. Otherwise, the server awaits
+            /// additional messages before starting generation.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientContent/turnComplete`.
+            public var turnComplete: Swift.Bool?
+            /// Optional. The content appended to the current conversation with the model.
+            ///
+            /// For single-turn queries, this is a single instance. For multi-turn
+            /// queries, this is a repeated field that contains conversation history and
+            /// the latest request.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientContent/turns`.
+            public var turns: [Components.Schemas.Content]?
+            /// Creates a new `BidiGenerateContentClientContent`.
+            ///
+            /// - Parameters:
+            ///   - turnComplete: Optional. If true, indicates that the server content generation should start with
+            ///   - turns: Optional. The content appended to the current conversation with the model.
+            public init(
+                turnComplete: Swift.Bool? = nil,
+                turns: [Components.Schemas.Content]? = nil
+            ) {
+                self.turnComplete = turnComplete
+                self.turns = turns
+            }
+            public enum CodingKeys: String, CodingKey {
+                case turnComplete
+                case turns
+            }
+        }
+        /// Messages sent by the client in the BidiGenerateContent call.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientMessage`.
+        public struct BidiGenerateContentClientMessage: Codable, Hashable, Sendable {
+            /// Optional. Incremental update of the current conversation delivered from the client.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientMessage/clientContent`.
+            public struct ClientContentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientMessage/clientContent/value1`.
+                public var value1: Components.Schemas.BidiGenerateContentClientContent
+                /// Creates a new `ClientContentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateContentClientContent) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Incremental update of the current conversation delivered from the client.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientMessage/clientContent`.
+            public var clientContent: Components.Schemas.BidiGenerateContentClientMessage.ClientContentPayload?
+            /// Optional. Updates to the context of the current session.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientMessage/contextUpdate`.
+            public struct ContextUpdatePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientMessage/contextUpdate/value1`.
+                public var value1: Components.Schemas.BidiGenerateContentContextUpdate
+                /// Creates a new `ContextUpdatePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateContentContextUpdate) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Updates to the context of the current session.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientMessage/contextUpdate`.
+            public var contextUpdate: Components.Schemas.BidiGenerateContentClientMessage.ContextUpdatePayload?
+            /// Optional. User input that is sent in real time.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientMessage/realtimeInput`.
+            public struct RealtimeInputPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientMessage/realtimeInput/value1`.
+                public var value1: Components.Schemas.BidiGenerateContentRealtimeInput
+                /// Creates a new `RealtimeInputPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateContentRealtimeInput) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. User input that is sent in real time.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientMessage/realtimeInput`.
+            public var realtimeInput: Components.Schemas.BidiGenerateContentClientMessage.RealtimeInputPayload?
+            /// Optional. Session configuration sent only in the first client message.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientMessage/setup`.
+            public struct SetupPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientMessage/setup/value1`.
+                public var value1: Components.Schemas.BidiGenerateContentSetup
+                /// Creates a new `SetupPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateContentSetup) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Session configuration sent only in the first client message.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientMessage/setup`.
+            public var setup: Components.Schemas.BidiGenerateContentClientMessage.SetupPayload?
+            /// Optional. Response to a `ToolCallMessage` received from the server.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientMessage/toolResponse`.
+            public struct ToolResponsePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientMessage/toolResponse/value1`.
+                public var value1: Components.Schemas.BidiGenerateContentToolResponse
+                /// Creates a new `ToolResponsePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateContentToolResponse) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Response to a `ToolCallMessage` received from the server.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentClientMessage/toolResponse`.
+            public var toolResponse: Components.Schemas.BidiGenerateContentClientMessage.ToolResponsePayload?
+            /// Creates a new `BidiGenerateContentClientMessage`.
+            ///
+            /// - Parameters:
+            ///   - clientContent: Optional. Incremental update of the current conversation delivered from the client.
+            ///   - contextUpdate: Optional. Updates to the context of the current session.
+            ///   - realtimeInput: Optional. User input that is sent in real time.
+            ///   - setup: Optional. Session configuration sent only in the first client message.
+            ///   - toolResponse: Optional. Response to a `ToolCallMessage` received from the server.
+            public init(
+                clientContent: Components.Schemas.BidiGenerateContentClientMessage.ClientContentPayload? = nil,
+                contextUpdate: Components.Schemas.BidiGenerateContentClientMessage.ContextUpdatePayload? = nil,
+                realtimeInput: Components.Schemas.BidiGenerateContentClientMessage.RealtimeInputPayload? = nil,
+                setup: Components.Schemas.BidiGenerateContentClientMessage.SetupPayload? = nil,
+                toolResponse: Components.Schemas.BidiGenerateContentClientMessage.ToolResponsePayload? = nil
+            ) {
+                self.clientContent = clientContent
+                self.contextUpdate = contextUpdate
+                self.realtimeInput = realtimeInput
+                self.setup = setup
+                self.toolResponse = toolResponse
+            }
+            public enum CodingKeys: String, CodingKey {
+                case clientContent
+                case contextUpdate
+                case realtimeInput
+                case setup
+                case toolResponse
+            }
+        }
+        /// Updates to the context of the current session.
+        ///
+        /// Only fields that are set will be updated.
+        ///
+        /// Updates are guaranteed to be processed *in order* with the rest of the
+        /// inputs.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateContentContextUpdate`.
+        public struct BidiGenerateContentContextUpdate: Codable, Hashable, Sendable {
+            /// Optional. If set, overrides `BidiGenerateContentSetup.system_instruction`. See the
+            /// comments there for more details.
+            ///
+            /// Be careful, may affect prefix caching.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentContextUpdate/systemInstruction`.
+            public struct SystemInstructionPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentContextUpdate/systemInstruction/value1`.
+                public var value1: Components.Schemas.Content
+                /// Creates a new `SystemInstructionPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Content) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. If set, overrides `BidiGenerateContentSetup.system_instruction`. See the
+            /// comments there for more details.
+            ///
+            /// Be careful, may affect prefix caching.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentContextUpdate/systemInstruction`.
+            public var systemInstruction: Components.Schemas.BidiGenerateContentContextUpdate.SystemInstructionPayload?
+            /// Optional. An updated list of `Tools` the model may use to generate the subsequent
+            /// responses.
+            ///
+            /// Be careful, may affect prefix caching.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentContextUpdate/tools`.
+            public struct ToolsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentContextUpdate/tools/value1`.
+                public var value1: Components.Schemas.Tools
+                /// Creates a new `ToolsPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Tools) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. An updated list of `Tools` the model may use to generate the subsequent
+            /// responses.
+            ///
+            /// Be careful, may affect prefix caching.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentContextUpdate/tools`.
+            public var tools: Components.Schemas.BidiGenerateContentContextUpdate.ToolsPayload?
+            /// Creates a new `BidiGenerateContentContextUpdate`.
+            ///
+            /// - Parameters:
+            ///   - systemInstruction: Optional. If set, overrides `BidiGenerateContentSetup.system_instruction`. See the
+            ///   - tools: Optional. An updated list of `Tools` the model may use to generate the subsequent
+            public init(
+                systemInstruction: Components.Schemas.BidiGenerateContentContextUpdate.SystemInstructionPayload? = nil,
+                tools: Components.Schemas.BidiGenerateContentContextUpdate.ToolsPayload? = nil
+            ) {
+                self.systemInstruction = systemInstruction
+                self.tools = tools
+            }
+            public enum CodingKeys: String, CodingKey {
+                case systemInstruction
+                case tools
+            }
+        }
+        /// User input that is sent in real time.
+        ///
+        /// The different modalities (audio, video and text) are handled as concurrent
+        /// streams. The ordering across these streams is not guaranteed.
+        ///
+        /// This is different from BidiGenerateContentClientContent in a few ways:
+        ///
+        /// * Can be sent continuously without interruption to model generation.
+        /// * If there is a need to mix data interleaved across the
+        ///   BidiGenerateContentClientContent and the
+        ///   BidiGenerateContentRealtimeInput, the server attempts to optimize for
+        ///   best response, but there are no guarantees.
+        /// * End of turn is not explicitly specified, but is rather derived from user
+        ///   activity (for example, end of speech).
+        /// * Even before the end of turn, the data is processed incrementally
+        ///   to optimize for a fast start of the response from the model.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput`.
+        public struct BidiGenerateContentRealtimeInput: Codable, Hashable, Sendable {
+            /// Optional. Marks the end of user activity. This can only be sent if automatic (i.e.
+            /// server-side) activity detection is disabled.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput/activityEnd`.
+            public struct ActivityEndPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput/activityEnd/value1`.
+                public var value1: Components.Schemas.ActivityEnd
+                /// Creates a new `ActivityEndPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ActivityEnd) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Marks the end of user activity. This can only be sent if automatic (i.e.
+            /// server-side) activity detection is disabled.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput/activityEnd`.
+            public var activityEnd: Components.Schemas.BidiGenerateContentRealtimeInput.ActivityEndPayload?
+            /// Optional. Marks the start of user activity. This can only be sent if automatic (i.e.
+            /// server-side) activity detection is disabled.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput/activityStart`.
+            public struct ActivityStartPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput/activityStart/value1`.
+                public var value1: Components.Schemas.ActivityStart
+                /// Creates a new `ActivityStartPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ActivityStart) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Marks the start of user activity. This can only be sent if automatic (i.e.
+            /// server-side) activity detection is disabled.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput/activityStart`.
+            public var activityStart: Components.Schemas.BidiGenerateContentRealtimeInput.ActivityStartPayload?
+            /// Optional. These form the realtime audio input stream.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput/audio`.
+            public struct AudioPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput/audio/value1`.
+                public var value1: Components.Schemas.Blob
+                /// Creates a new `AudioPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Blob) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. These form the realtime audio input stream.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput/audio`.
+            public var audio: Components.Schemas.BidiGenerateContentRealtimeInput.AudioPayload?
+            /// Optional. Indicates that the audio stream has ended, e.g. because the microphone was
+            /// turned off.
+            ///
+            /// This should only be sent when automatic activity detection is enabled
+            /// (which is the default).
+            ///
+            /// The client can reopen the stream by sending an audio message.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput/audioStreamEnd`.
+            public var audioStreamEnd: Swift.Bool?
+            /// Optional. Inlined bytes data for media input. Multiple `media_chunks` are not
+            /// supported, all but the first will be ignored.
+            ///
+            /// DEPRECATED: Use one of `audio`, `video`, or `text` instead.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput/mediaChunks`.
+            public var mediaChunks: [Components.Schemas.Blob]?
+            /// Optional. The media resolution to use. If not specified,
+            /// `setup.generation_config.media_resolution` is used or a default if the
+            /// setup is not provided.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput/mediaResolution`.
+            public struct MediaResolutionPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput/mediaResolution/value1`.
+                public var value1: Components.Schemas.MediaResolution
+                /// Creates a new `MediaResolutionPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.MediaResolution) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. The media resolution to use. If not specified,
+            /// `setup.generation_config.media_resolution` is used or a default if the
+            /// setup is not provided.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput/mediaResolution`.
+            public var mediaResolution: Components.Schemas.BidiGenerateContentRealtimeInput.MediaResolutionPayload?
+            /// Optional. These form the realtime text input stream.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput/text`.
+            public var text: Swift.String?
+            /// Optional. These form the realtime video input stream.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput/video`.
+            public struct VideoPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput/video/value1`.
+                public var value1: Components.Schemas.Blob
+                /// Creates a new `VideoPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Blob) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. These form the realtime video input stream.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentRealtimeInput/video`.
+            public var video: Components.Schemas.BidiGenerateContentRealtimeInput.VideoPayload?
+            /// Creates a new `BidiGenerateContentRealtimeInput`.
+            ///
+            /// - Parameters:
+            ///   - activityEnd: Optional. Marks the end of user activity. This can only be sent if automatic (i.e.
+            ///   - activityStart: Optional. Marks the start of user activity. This can only be sent if automatic (i.e.
+            ///   - audio: Optional. These form the realtime audio input stream.
+            ///   - audioStreamEnd: Optional. Indicates that the audio stream has ended, e.g. because the microphone was
+            ///   - mediaChunks: Optional. Inlined bytes data for media input. Multiple `media_chunks` are not
+            ///   - mediaResolution: Optional. The media resolution to use. If not specified,
+            ///   - text: Optional. These form the realtime text input stream.
+            ///   - video: Optional. These form the realtime video input stream.
+            public init(
+                activityEnd: Components.Schemas.BidiGenerateContentRealtimeInput.ActivityEndPayload? = nil,
+                activityStart: Components.Schemas.BidiGenerateContentRealtimeInput.ActivityStartPayload? = nil,
+                audio: Components.Schemas.BidiGenerateContentRealtimeInput.AudioPayload? = nil,
+                audioStreamEnd: Swift.Bool? = nil,
+                mediaChunks: [Components.Schemas.Blob]? = nil,
+                mediaResolution: Components.Schemas.BidiGenerateContentRealtimeInput.MediaResolutionPayload? = nil,
+                text: Swift.String? = nil,
+                video: Components.Schemas.BidiGenerateContentRealtimeInput.VideoPayload? = nil
+            ) {
+                self.activityEnd = activityEnd
+                self.activityStart = activityStart
+                self.audio = audio
+                self.audioStreamEnd = audioStreamEnd
+                self.mediaChunks = mediaChunks
+                self.mediaResolution = mediaResolution
+                self.text = text
+                self.video = video
+            }
+            public enum CodingKeys: String, CodingKey {
+                case activityEnd
+                case activityStart
+                case audio
+                case audioStreamEnd
+                case mediaChunks
+                case mediaResolution
+                case text
+                case video
+            }
+        }
+        /// Incremental server update generated by the model in response to client
+        /// messages.
+        ///
+        /// Content is generated as quickly as possible, and not in real time. Clients
+        /// may choose to buffer and play it out in real time.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent`.
+        public struct BidiGenerateContentServerContent: Codable, Hashable, Sendable {
+            /// Output only. If true, indicates that the model is done generating.
+            ///
+            /// When model is interrupted while generating there will be no
+            /// 'generation_complete' message in interrupted turn, it will go through
+            /// 'interrupted > turn_complete'.
+            ///
+            /// When model assumes realtime playback there will be delay between
+            /// generation_complete and turn_complete that is caused by model waiting for
+            /// playback to finish.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/generationComplete`.
+            public var generationComplete: Swift.Bool?
+            /// Output only. Grounding metadata for the generated content.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/groundingMetadata`.
+            public struct GroundingMetadataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/groundingMetadata/value1`.
+                public var value1: Components.Schemas.GroundingMetadata
+                /// Creates a new `GroundingMetadataPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.GroundingMetadata) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Output only. Grounding metadata for the generated content.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/groundingMetadata`.
+            public var groundingMetadata: Components.Schemas.BidiGenerateContentServerContent.GroundingMetadataPayload?
+            /// Output only. Input audio transcription. The transcription is sent independently of the
+            /// other server messages and there is no guaranteed ordering.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/inputTranscription`.
+            public struct InputTranscriptionPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/inputTranscription/value1`.
+                public var value1: Components.Schemas.BidiGenerateContentTranscription
+                /// Creates a new `InputTranscriptionPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateContentTranscription) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Output only. Input audio transcription. The transcription is sent independently of the
+            /// other server messages and there is no guaranteed ordering.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/inputTranscription`.
+            public var inputTranscription: Components.Schemas.BidiGenerateContentServerContent.InputTranscriptionPayload?
+            /// Output only. The current activity status of the live session.
+            /// Always sent alongside `turn_complete`.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/interactionStatus`.
+            @frozen public enum InteractionStatusPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case interactionStatusUnspecified = "INTERACTION_STATUS_UNSPECIFIED"
+                case inProgress = "IN_PROGRESS"
+                case requiresAction = "REQUIRES_ACTION"
+                case idle = "IDLE"
+            }
+            /// Output only. The current activity status of the live session.
+            /// Always sent alongside `turn_complete`.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/interactionStatus`.
+            public var interactionStatus: Components.Schemas.BidiGenerateContentServerContent.InteractionStatusPayload?
+            /// Output only. Low latency transcription updated while the user is speaking. This field is
+            /// subject to frequent updates.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/interimInputTranscription`.
+            public struct InterimInputTranscriptionPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/interimInputTranscription/value1`.
+                public var value1: Components.Schemas.BidiGenerateContentTranscription
+                /// Creates a new `InterimInputTranscriptionPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateContentTranscription) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Output only. Low latency transcription updated while the user is speaking. This field is
+            /// subject to frequent updates.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/interimInputTranscription`.
+            public var interimInputTranscription: Components.Schemas.BidiGenerateContentServerContent.InterimInputTranscriptionPayload?
+            /// Output only. If true, indicates that a client message has interrupted current model
+            /// generation. If the client is playing out the content in real time, this is
+            /// a good signal to stop and empty the current playback queue.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/interrupted`.
+            public var interrupted: Swift.Bool?
+            /// Output only. The content that the model has generated as part of the current
+            /// conversation with the user.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/modelTurn`.
+            public struct ModelTurnPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/modelTurn/value1`.
+                public var value1: Components.Schemas.Content
+                /// Creates a new `ModelTurnPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.Content) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Output only. The content that the model has generated as part of the current
+            /// conversation with the user.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/modelTurn`.
+            public var modelTurn: Components.Schemas.BidiGenerateContentServerContent.ModelTurnPayload?
+            /// Output only. Output audio transcription. These transcriptions are part of the Generation
+            /// output of the server. The last output transcription of this turn is sent
+            /// before either `generation_complete` or `interrupted`, which in turn are
+            /// followed by `turn_complete`. There is no guaranteed exact ordering between
+            /// transcriptions and other `model_turn` output but the server tries to send
+            /// the transcripts close to the corresponding audio output.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/outputTranscription`.
+            public struct OutputTranscriptionPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/outputTranscription/value1`.
+                public var value1: Components.Schemas.BidiGenerateContentTranscription
+                /// Creates a new `OutputTranscriptionPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateContentTranscription) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Output only. Output audio transcription. These transcriptions are part of the Generation
+            /// output of the server. The last output transcription of this turn is sent
+            /// before either `generation_complete` or `interrupted`, which in turn are
+            /// followed by `turn_complete`. There is no guaranteed exact ordering between
+            /// transcriptions and other `model_turn` output but the server tries to send
+            /// the transcripts close to the corresponding audio output.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/outputTranscription`.
+            public var outputTranscription: Components.Schemas.BidiGenerateContentServerContent.OutputTranscriptionPayload?
+            /// Output only. If true, indicates that the model has completed its turn.
+            /// Generation will only start in response to additional client messages. Note
+            /// when playback status reporting is enabled, this is emitted only when the
+            /// playback status indicates that the playback is done. Future playback status
+            /// of the same generation will be ignored.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/turnComplete`.
+            public var turnComplete: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/urlContextMetadata`.
+            public struct UrlContextMetadataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/urlContextMetadata/value1`.
+                public var value1: Components.Schemas.UrlContextMetadata
+                /// Creates a new `UrlContextMetadataPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.UrlContextMetadata) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/urlContextMetadata`.
+            public var urlContextMetadata: Components.Schemas.BidiGenerateContentServerContent.UrlContextMetadataPayload?
+            /// Output only. If true, indicates that the model is not generating content because it is
+            /// waiting for more input from the user, e.g. because it expects the user to
+            /// continue talking.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerContent/waitingForInput`.
+            public var waitingForInput: Swift.Bool?
+            /// Creates a new `BidiGenerateContentServerContent`.
+            ///
+            /// - Parameters:
+            ///   - generationComplete: Output only. If true, indicates that the model is done generating.
+            ///   - groundingMetadata: Output only. Grounding metadata for the generated content.
+            ///   - inputTranscription: Output only. Input audio transcription. The transcription is sent independently of the
+            ///   - interactionStatus: Output only. The current activity status of the live session.
+            ///   - interimInputTranscription: Output only. Low latency transcription updated while the user is speaking. This field is
+            ///   - interrupted: Output only. If true, indicates that a client message has interrupted current model
+            ///   - modelTurn: Output only. The content that the model has generated as part of the current
+            ///   - outputTranscription: Output only. Output audio transcription. These transcriptions are part of the Generation
+            ///   - turnComplete: Output only. If true, indicates that the model has completed its turn.
+            ///   - urlContextMetadata:
+            ///   - waitingForInput: Output only. If true, indicates that the model is not generating content because it is
+            public init(
+                generationComplete: Swift.Bool? = nil,
+                groundingMetadata: Components.Schemas.BidiGenerateContentServerContent.GroundingMetadataPayload? = nil,
+                inputTranscription: Components.Schemas.BidiGenerateContentServerContent.InputTranscriptionPayload? = nil,
+                interactionStatus: Components.Schemas.BidiGenerateContentServerContent.InteractionStatusPayload? = nil,
+                interimInputTranscription: Components.Schemas.BidiGenerateContentServerContent.InterimInputTranscriptionPayload? = nil,
+                interrupted: Swift.Bool? = nil,
+                modelTurn: Components.Schemas.BidiGenerateContentServerContent.ModelTurnPayload? = nil,
+                outputTranscription: Components.Schemas.BidiGenerateContentServerContent.OutputTranscriptionPayload? = nil,
+                turnComplete: Swift.Bool? = nil,
+                urlContextMetadata: Components.Schemas.BidiGenerateContentServerContent.UrlContextMetadataPayload? = nil,
+                waitingForInput: Swift.Bool? = nil
+            ) {
+                self.generationComplete = generationComplete
+                self.groundingMetadata = groundingMetadata
+                self.inputTranscription = inputTranscription
+                self.interactionStatus = interactionStatus
+                self.interimInputTranscription = interimInputTranscription
+                self.interrupted = interrupted
+                self.modelTurn = modelTurn
+                self.outputTranscription = outputTranscription
+                self.turnComplete = turnComplete
+                self.urlContextMetadata = urlContextMetadata
+                self.waitingForInput = waitingForInput
+            }
+            public enum CodingKeys: String, CodingKey {
+                case generationComplete
+                case groundingMetadata
+                case inputTranscription
+                case interactionStatus
+                case interimInputTranscription
+                case interrupted
+                case modelTurn
+                case outputTranscription
+                case turnComplete
+                case urlContextMetadata
+                case waitingForInput
+            }
+        }
+        /// Response message for the BidiGenerateContent call.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage`.
+        public struct BidiGenerateContentServerMessage: Codable, Hashable, Sendable {
+            /// Output only. A notice that the server will soon disconnect.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/goAway`.
+            public struct GoAwayPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/goAway/value1`.
+                public var value1: Components.Schemas.GoAway
+                /// Creates a new `GoAwayPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.GoAway) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Output only. A notice that the server will soon disconnect.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/goAway`.
+            public var goAway: Components.Schemas.BidiGenerateContentServerMessage.GoAwayPayload?
+            /// Output only. Content generated by the model in response to client messages.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/serverContent`.
+            public struct ServerContentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/serverContent/value1`.
+                public var value1: Components.Schemas.BidiGenerateContentServerContent
+                /// Creates a new `ServerContentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateContentServerContent) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Output only. Content generated by the model in response to client messages.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/serverContent`.
+            public var serverContent: Components.Schemas.BidiGenerateContentServerMessage.ServerContentPayload?
+            /// Output only. Update of the session resumption state.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/sessionResumptionUpdate`.
+            public struct SessionResumptionUpdatePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/sessionResumptionUpdate/value1`.
+                public var value1: Components.Schemas.SessionResumptionUpdate
+                /// Creates a new `SessionResumptionUpdatePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.SessionResumptionUpdate) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Output only. Update of the session resumption state.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/sessionResumptionUpdate`.
+            public var sessionResumptionUpdate: Components.Schemas.BidiGenerateContentServerMessage.SessionResumptionUpdatePayload?
+            /// Output only. Sent in response to a `BidiGenerateContentSetup` message from the client
+            /// when setup is complete.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/setupComplete`.
+            public struct SetupCompletePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/setupComplete/value1`.
+                public var value1: Components.Schemas.BidiGenerateContentSetupComplete
+                /// Creates a new `SetupCompletePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateContentSetupComplete) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Output only. Sent in response to a `BidiGenerateContentSetup` message from the client
+            /// when setup is complete.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/setupComplete`.
+            public var setupComplete: Components.Schemas.BidiGenerateContentServerMessage.SetupCompletePayload?
+            /// Output only. Request for the client to execute the `function_calls` and return the
+            /// responses with the matching `id`s.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/toolCall`.
+            public struct ToolCallPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/toolCall/value1`.
+                public var value1: Components.Schemas.BidiGenerateContentToolCall
+                /// Creates a new `ToolCallPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateContentToolCall) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Output only. Request for the client to execute the `function_calls` and return the
+            /// responses with the matching `id`s.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/toolCall`.
+            public var toolCall: Components.Schemas.BidiGenerateContentServerMessage.ToolCallPayload?
+            /// Output only. Notification for the client that a previously issued `ToolCallMessage`
+            /// with the specified `id`s should be cancelled.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/toolCallCancellation`.
+            public struct ToolCallCancellationPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/toolCallCancellation/value1`.
+                public var value1: Components.Schemas.BidiGenerateContentToolCallCancellation
+                /// Creates a new `ToolCallCancellationPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateContentToolCallCancellation) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Output only. Notification for the client that a previously issued `ToolCallMessage`
+            /// with the specified `id`s should be cancelled.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/toolCallCancellation`.
+            public var toolCallCancellation: Components.Schemas.BidiGenerateContentServerMessage.ToolCallCancellationPayload?
+            /// Output only. Usage metadata about the response(s).
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/usageMetadata`.
+            public struct UsageMetadataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/usageMetadata/value1`.
+                public var value1: Components.Schemas.LiveUsageMetadata
+                /// Creates a new `UsageMetadataPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.LiveUsageMetadata) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Output only. Usage metadata about the response(s).
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/usageMetadata`.
+            public var usageMetadata: Components.Schemas.BidiGenerateContentServerMessage.UsageMetadataPayload?
+            /// Output only. Voice activity detected in audio stream.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/voiceActivity`.
+            public struct VoiceActivityPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/voiceActivity/value1`.
+                public var value1: Components.Schemas.VoiceActivity
+                /// Creates a new `VoiceActivityPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.VoiceActivity) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Output only. Voice activity detected in audio stream.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentServerMessage/voiceActivity`.
+            public var voiceActivity: Components.Schemas.BidiGenerateContentServerMessage.VoiceActivityPayload?
+            /// Creates a new `BidiGenerateContentServerMessage`.
+            ///
+            /// - Parameters:
+            ///   - goAway: Output only. A notice that the server will soon disconnect.
+            ///   - serverContent: Output only. Content generated by the model in response to client messages.
+            ///   - sessionResumptionUpdate: Output only. Update of the session resumption state.
+            ///   - setupComplete: Output only. Sent in response to a `BidiGenerateContentSetup` message from the client
+            ///   - toolCall: Output only. Request for the client to execute the `function_calls` and return the
+            ///   - toolCallCancellation: Output only. Notification for the client that a previously issued `ToolCallMessage`
+            ///   - usageMetadata: Output only. Usage metadata about the response(s).
+            ///   - voiceActivity: Output only. Voice activity detected in audio stream.
+            public init(
+                goAway: Components.Schemas.BidiGenerateContentServerMessage.GoAwayPayload? = nil,
+                serverContent: Components.Schemas.BidiGenerateContentServerMessage.ServerContentPayload? = nil,
+                sessionResumptionUpdate: Components.Schemas.BidiGenerateContentServerMessage.SessionResumptionUpdatePayload? = nil,
+                setupComplete: Components.Schemas.BidiGenerateContentServerMessage.SetupCompletePayload? = nil,
+                toolCall: Components.Schemas.BidiGenerateContentServerMessage.ToolCallPayload? = nil,
+                toolCallCancellation: Components.Schemas.BidiGenerateContentServerMessage.ToolCallCancellationPayload? = nil,
+                usageMetadata: Components.Schemas.BidiGenerateContentServerMessage.UsageMetadataPayload? = nil,
+                voiceActivity: Components.Schemas.BidiGenerateContentServerMessage.VoiceActivityPayload? = nil
+            ) {
+                self.goAway = goAway
+                self.serverContent = serverContent
+                self.sessionResumptionUpdate = sessionResumptionUpdate
+                self.setupComplete = setupComplete
+                self.toolCall = toolCall
+                self.toolCallCancellation = toolCallCancellation
+                self.usageMetadata = usageMetadata
+                self.voiceActivity = voiceActivity
+            }
+            public enum CodingKeys: String, CodingKey {
+                case goAway
+                case serverContent
+                case sessionResumptionUpdate
+                case setupComplete
+                case toolCall
+                case toolCallCancellation
+                case usageMetadata
+                case voiceActivity
+            }
+        }
         /// Message to be sent in the first (and only in the first)
         /// `BidiGenerateContentClientMessage`. Contains configuration that will apply
         /// for the duration of the streaming RPC.
@@ -1167,6 +2283,36 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/BidiGenerateContentSetup/outputAudioTranscription`.
             public var outputAudioTranscription: Components.Schemas.BidiGenerateContentSetup.OutputAudioTranscriptionPayload?
+            /// Optional. Configures the proactivity of the model.
+            ///
+            /// This allows the model to respond proactively to the input and to ignore
+            /// irrelevant input.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentSetup/proactivity`.
+            public struct ProactivityPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateContentSetup/proactivity/value1`.
+                public var value1: Components.Schemas.ProactivityConfig
+                /// Creates a new `ProactivityPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ProactivityConfig) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Configures the proactivity of the model.
+            ///
+            /// This allows the model to respond proactively to the input and to ignore
+            /// irrelevant input.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentSetup/proactivity`.
+            public var proactivity: Components.Schemas.BidiGenerateContentSetup.ProactivityPayload?
             /// Optional. Configures the handling of realtime input.
             ///
             /// - Remark: Generated from `#/components/schemas/BidiGenerateContentSetup/realtimeInputConfig`.
@@ -1267,6 +2413,7 @@ extension Components {
             ///   - labels: Optional. Labels with user-defined metadata for the request.
             ///   - model: Required. The model's resource name. This serves as an ID for the Model to use.
             ///   - outputAudioTranscription: Optional. If set, enables transcription of the model's audio output. The
+            ///   - proactivity: Optional. Configures the proactivity of the model.
             ///   - realtimeInputConfig: Optional. Configures the handling of realtime input.
             ///   - sessionResumption: Optional. Configures session resumption mechanism.
             ///   - systemInstruction: Optional. The user provided system instructions for the model.
@@ -1279,6 +2426,7 @@ extension Components {
                 labels: Components.Schemas.BidiGenerateContentSetup.LabelsPayload? = nil,
                 model: Swift.String,
                 outputAudioTranscription: Components.Schemas.BidiGenerateContentSetup.OutputAudioTranscriptionPayload? = nil,
+                proactivity: Components.Schemas.BidiGenerateContentSetup.ProactivityPayload? = nil,
                 realtimeInputConfig: Components.Schemas.BidiGenerateContentSetup.RealtimeInputConfigPayload? = nil,
                 sessionResumption: Components.Schemas.BidiGenerateContentSetup.SessionResumptionPayload? = nil,
                 systemInstruction: Components.Schemas.BidiGenerateContentSetup.SystemInstructionPayload? = nil,
@@ -1291,6 +2439,7 @@ extension Components {
                 self.labels = labels
                 self.model = model
                 self.outputAudioTranscription = outputAudioTranscription
+                self.proactivity = proactivity
                 self.realtimeInputConfig = realtimeInputConfig
                 self.sessionResumption = sessionResumption
                 self.systemInstruction = systemInstruction
@@ -1304,12 +2453,619 @@ extension Components {
                 case labels
                 case model
                 case outputAudioTranscription
+                case proactivity
                 case realtimeInputConfig
                 case sessionResumption
                 case systemInstruction
                 case tools
             }
         }
+        /// Sent in response to a `BidiGenerateContentSetup` message from the client.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateContentSetupComplete`.
+        public typealias BidiGenerateContentSetupComplete = OpenAPIRuntime.OpenAPIObjectContainer
+        /// Request for the client to execute the `function_calls` and return the
+        /// responses with the matching `id`s.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateContentToolCall`.
+        public struct BidiGenerateContentToolCall: Codable, Hashable, Sendable {
+            /// Output only. The function call to be executed.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentToolCall/functionCalls`.
+            public var functionCalls: [Components.Schemas.FunctionCall]?
+            /// Creates a new `BidiGenerateContentToolCall`.
+            ///
+            /// - Parameters:
+            ///   - functionCalls: Output only. The function call to be executed.
+            public init(functionCalls: [Components.Schemas.FunctionCall]? = nil) {
+                self.functionCalls = functionCalls
+            }
+            public enum CodingKeys: String, CodingKey {
+                case functionCalls
+            }
+        }
+        /// Notification for the client that a previously issued `ToolCallMessage`
+        /// with the specified `id`s should not have been executed and should be
+        /// cancelled. If there were side-effects to those tool calls, clients may
+        /// attempt to undo the tool calls. This message occurs only in cases where the
+        /// clients interrupt server turns.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateContentToolCallCancellation`.
+        public struct BidiGenerateContentToolCallCancellation: Codable, Hashable, Sendable {
+            /// Output only. The ids of the tool calls to be cancelled.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentToolCallCancellation/ids`.
+            public var ids: [Swift.String]?
+            /// Creates a new `BidiGenerateContentToolCallCancellation`.
+            ///
+            /// - Parameters:
+            ///   - ids: Output only. The ids of the tool calls to be cancelled.
+            public init(ids: [Swift.String]? = nil) {
+                self.ids = ids
+            }
+            public enum CodingKeys: String, CodingKey {
+                case ids
+            }
+        }
+        /// Client generated response to a `ToolCall` received from the server.
+        /// Individual `FunctionResponse` objects are matched to the respective
+        /// `FunctionCall` objects by the `id` field.
+        ///
+        /// Note that in the unary and server-streaming GenerateContent APIs function
+        /// calling happens by exchanging the `Content` parts, while in the bidi
+        /// GenerateContent APIs function calling happens over these dedicated set of
+        /// messages.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateContentToolResponse`.
+        public struct BidiGenerateContentToolResponse: Codable, Hashable, Sendable {
+            /// Optional. The response to the function calls.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentToolResponse/functionResponses`.
+            public var functionResponses: [Components.Schemas.FunctionResponse]?
+            /// Creates a new `BidiGenerateContentToolResponse`.
+            ///
+            /// - Parameters:
+            ///   - functionResponses: Optional. The response to the function calls.
+            public init(functionResponses: [Components.Schemas.FunctionResponse]? = nil) {
+                self.functionResponses = functionResponses
+            }
+            public enum CodingKeys: String, CodingKey {
+                case functionResponses
+            }
+        }
+        /// Transcription of audio (input or output).
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateContentTranscription`.
+        public struct BidiGenerateContentTranscription: Codable, Hashable, Sendable {
+            /// Optional. End offset in time of the transcription relative to the start
+            /// of the audio.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentTranscription/endOffset`.
+            public var endOffset: Swift.String?
+            /// The BCP-47 language code of the transcription.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentTranscription/languageCode`.
+            public var languageCode: Swift.String?
+            /// Optional. Start offset in time of the transcription relative to the start
+            /// of the audio.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentTranscription/startOffset`.
+            public var startOffset: Swift.String?
+            /// Transcription text.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateContentTranscription/text`.
+            public var text: Swift.String?
+            /// Creates a new `BidiGenerateContentTranscription`.
+            ///
+            /// - Parameters:
+            ///   - endOffset: Optional. End offset in time of the transcription relative to the start
+            ///   - languageCode: The BCP-47 language code of the transcription.
+            ///   - startOffset: Optional. Start offset in time of the transcription relative to the start
+            ///   - text: Transcription text.
+            public init(
+                endOffset: Swift.String? = nil,
+                languageCode: Swift.String? = nil,
+                startOffset: Swift.String? = nil,
+                text: Swift.String? = nil
+            ) {
+                self.endOffset = endOffset
+                self.languageCode = languageCode
+                self.startOffset = startOffset
+                self.text = text
+            }
+            public enum CodingKeys: String, CodingKey {
+                case endOffset
+                case languageCode
+                case startOffset
+                case text
+            }
+        }
+        /// User input to start or steer the music.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicClientContent`.
+        public struct BidiGenerateMusicClientContent: Codable, Hashable, Sendable {
+            /// Required. Weighted prompts as the model input.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicClientContent/weightedPrompts`.
+            public var weightedPrompts: [Components.Schemas.WeightedPrompt]
+            /// Creates a new `BidiGenerateMusicClientContent`.
+            ///
+            /// - Parameters:
+            ///   - weightedPrompts: Required. Weighted prompts as the model input.
+            public init(weightedPrompts: [Components.Schemas.WeightedPrompt]) {
+                self.weightedPrompts = weightedPrompts
+            }
+            public enum CodingKeys: String, CodingKey {
+                case weightedPrompts
+            }
+        }
+        /// Messages sent by the client in the BidiGenerateMusic call.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicClientMessage`.
+        public struct BidiGenerateMusicClientMessage: Codable, Hashable, Sendable {
+            /// Optional. Weighted prompts and music generation configs as the input of music
+            /// generation.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicClientMessage/clientContent`.
+            public struct ClientContentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicClientMessage/clientContent/value1`.
+                public var value1: Components.Schemas.BidiGenerateMusicClientContent
+                /// Creates a new `ClientContentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateMusicClientContent) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Weighted prompts and music generation configs as the input of music
+            /// generation.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicClientMessage/clientContent`.
+            public var clientContent: Components.Schemas.BidiGenerateMusicClientMessage.ClientContentPayload?
+            /// Optional. Configuration for music generation.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicClientMessage/musicGenerationConfig`.
+            public struct MusicGenerationConfigPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicClientMessage/musicGenerationConfig/value1`.
+                public var value1: Components.Schemas.BidiGenerateMusicGenerationConfig
+                /// Creates a new `MusicGenerationConfigPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateMusicGenerationConfig) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Configuration for music generation.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicClientMessage/musicGenerationConfig`.
+            public var musicGenerationConfig: Components.Schemas.BidiGenerateMusicClientMessage.MusicGenerationConfigPayload?
+            /// Optional. Playback control signal for the music generation.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicClientMessage/playbackControl`.
+            public struct PlaybackControlPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicClientMessage/playbackControl/value1`.
+                public var value1: Components.Schemas.BidiGenerateMusicPlaybackControl
+                /// Creates a new `PlaybackControlPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateMusicPlaybackControl) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try decoder.decodeFromSingleValueContainer()
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeToSingleValueContainer(self.value1)
+                }
+            }
+            /// Optional. Playback control signal for the music generation.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicClientMessage/playbackControl`.
+            public var playbackControl: Components.Schemas.BidiGenerateMusicClientMessage.PlaybackControlPayload?
+            /// Optional. Session configuration sent in the first and only first client message.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicClientMessage/setup`.
+            public struct SetupPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicClientMessage/setup/value1`.
+                public var value1: Components.Schemas.BidiGenerateMusicSetup
+                /// Creates a new `SetupPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateMusicSetup) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Session configuration sent in the first and only first client message.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicClientMessage/setup`.
+            public var setup: Components.Schemas.BidiGenerateMusicClientMessage.SetupPayload?
+            /// Creates a new `BidiGenerateMusicClientMessage`.
+            ///
+            /// - Parameters:
+            ///   - clientContent: Optional. Weighted prompts and music generation configs as the input of music
+            ///   - musicGenerationConfig: Optional. Configuration for music generation.
+            ///   - playbackControl: Optional. Playback control signal for the music generation.
+            ///   - setup: Optional. Session configuration sent in the first and only first client message.
+            public init(
+                clientContent: Components.Schemas.BidiGenerateMusicClientMessage.ClientContentPayload? = nil,
+                musicGenerationConfig: Components.Schemas.BidiGenerateMusicClientMessage.MusicGenerationConfigPayload? = nil,
+                playbackControl: Components.Schemas.BidiGenerateMusicClientMessage.PlaybackControlPayload? = nil,
+                setup: Components.Schemas.BidiGenerateMusicClientMessage.SetupPayload? = nil
+            ) {
+                self.clientContent = clientContent
+                self.musicGenerationConfig = musicGenerationConfig
+                self.playbackControl = playbackControl
+                self.setup = setup
+            }
+            public enum CodingKeys: String, CodingKey {
+                case clientContent
+                case musicGenerationConfig
+                case playbackControl
+                case setup
+            }
+        }
+        /// Filtered prompt with reason.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicFilteredPrompt`.
+        public struct BidiGenerateMusicFilteredPrompt: Codable, Hashable, Sendable {
+            /// Output only. The reason why the prompt was filtered.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicFilteredPrompt/filteredReason`.
+            public var filteredReason: Swift.String?
+            /// Optional. Text prompt.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicFilteredPrompt/text`.
+            public var text: Swift.String?
+            /// Creates a new `BidiGenerateMusicFilteredPrompt`.
+            ///
+            /// - Parameters:
+            ///   - filteredReason: Output only. The reason why the prompt was filtered.
+            ///   - text: Optional. Text prompt.
+            public init(
+                filteredReason: Swift.String? = nil,
+                text: Swift.String? = nil
+            ) {
+                self.filteredReason = filteredReason
+                self.text = text
+            }
+            public enum CodingKeys: String, CodingKey {
+                case filteredReason
+                case text
+            }
+        }
+        /// Configuration for music generation.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicGenerationConfig`.
+        public struct BidiGenerateMusicGenerationConfig: Codable, Hashable, Sendable {
+            /// Optional. Beats per minute. Range is [60, 200].
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicGenerationConfig/bpm`.
+            public var bpm: Swift.Int32?
+            /// Optional. Higher value produces brighter audio. Range is [0.0, 1.0].
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicGenerationConfig/brightness`.
+            public var brightness: Swift.Float?
+            /// Optional. Density of sounds. Range is [0.0, 1.0].
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicGenerationConfig/density`.
+            public var density: Swift.Float?
+            /// Optional. Controls how closely the model follows prompts.
+            /// Higher guidance follows more closely, but will make transitions more
+            /// abrupt. Range is [0.0, 6.0]. Default is 4.0.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicGenerationConfig/guidance`.
+            public var guidance: Swift.Float?
+            /// Optional. The mode of music generation. Default is QUALITY.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicGenerationConfig/musicGenerationMode`.
+            @frozen public enum MusicGenerationModePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case musicGenerationModeUnspecified = "MUSIC_GENERATION_MODE_UNSPECIFIED"
+                case quality = "QUALITY"
+                case diversity = "DIVERSITY"
+                case vocalization = "VOCALIZATION"
+            }
+            /// Optional. The mode of music generation. Default is QUALITY.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicGenerationConfig/musicGenerationMode`.
+            public var musicGenerationMode: Components.Schemas.BidiGenerateMusicGenerationConfig.MusicGenerationModePayload?
+            /// Optional. The audio output should not contain bass.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicGenerationConfig/muteBass`.
+            public var muteBass: Swift.Bool?
+            /// Optional. The audio output should not contain drums.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicGenerationConfig/muteDrums`.
+            public var muteDrums: Swift.Bool?
+            /// Optional. The audio output should only contain bass and drums.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicGenerationConfig/onlyBassAndDrums`.
+            public var onlyBassAndDrums: Swift.Bool?
+            /// Optional. Scale of the generated music.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicGenerationConfig/scale`.
+            @frozen public enum ScalePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case scaleUnspecified = "SCALE_UNSPECIFIED"
+                case cMajorAMinor = "C_MAJOR_A_MINOR"
+                case dFlatMajorBFlatMinor = "D_FLAT_MAJOR_B_FLAT_MINOR"
+                case dMajorBMinor = "D_MAJOR_B_MINOR"
+                case eFlatMajorCMinor = "E_FLAT_MAJOR_C_MINOR"
+                case eMajorDFlatMinor = "E_MAJOR_D_FLAT_MINOR"
+                case fMajorDMinor = "F_MAJOR_D_MINOR"
+                case gFlatMajorEFlatMinor = "G_FLAT_MAJOR_E_FLAT_MINOR"
+                case gMajorEMinor = "G_MAJOR_E_MINOR"
+                case aFlatMajorFMinor = "A_FLAT_MAJOR_F_MINOR"
+                case aMajorGFlatMinor = "A_MAJOR_G_FLAT_MINOR"
+                case bFlatMajorGMinor = "B_FLAT_MAJOR_G_MINOR"
+                case bMajorAFlatMinor = "B_MAJOR_A_FLAT_MINOR"
+            }
+            /// Optional. Scale of the generated music.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicGenerationConfig/scale`.
+            public var scale: Components.Schemas.BidiGenerateMusicGenerationConfig.ScalePayload?
+            /// Optional. Seeds audio generation. If not set, the request uses a randomly generated
+            /// seed.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicGenerationConfig/seed`.
+            public var seed: Swift.Int32?
+            /// Optional. Controls the variance in audio generation.
+            ///
+            /// Higher values produce higher variance. Range is [0.0, 3.0]. Default is 1.1.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicGenerationConfig/temperature`.
+            public var temperature: Swift.Float?
+            /// Optional. Controls how the model selects tokens for output.
+            ///
+            /// Samples the topK tokens with the highest probabilities. Range is [1, 1000].
+            /// Default is 40.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicGenerationConfig/topK`.
+            public var topK: Swift.Int32?
+            /// Creates a new `BidiGenerateMusicGenerationConfig`.
+            ///
+            /// - Parameters:
+            ///   - bpm: Optional. Beats per minute. Range is [60, 200].
+            ///   - brightness: Optional. Higher value produces brighter audio. Range is [0.0, 1.0].
+            ///   - density: Optional. Density of sounds. Range is [0.0, 1.0].
+            ///   - guidance: Optional. Controls how closely the model follows prompts.
+            ///   - musicGenerationMode: Optional. The mode of music generation. Default is QUALITY.
+            ///   - muteBass: Optional. The audio output should not contain bass.
+            ///   - muteDrums: Optional. The audio output should not contain drums.
+            ///   - onlyBassAndDrums: Optional. The audio output should only contain bass and drums.
+            ///   - scale: Optional. Scale of the generated music.
+            ///   - seed: Optional. Seeds audio generation. If not set, the request uses a randomly generated
+            ///   - temperature: Optional. Controls the variance in audio generation.
+            ///   - topK: Optional. Controls how the model selects tokens for output.
+            public init(
+                bpm: Swift.Int32? = nil,
+                brightness: Swift.Float? = nil,
+                density: Swift.Float? = nil,
+                guidance: Swift.Float? = nil,
+                musicGenerationMode: Components.Schemas.BidiGenerateMusicGenerationConfig.MusicGenerationModePayload? = nil,
+                muteBass: Swift.Bool? = nil,
+                muteDrums: Swift.Bool? = nil,
+                onlyBassAndDrums: Swift.Bool? = nil,
+                scale: Components.Schemas.BidiGenerateMusicGenerationConfig.ScalePayload? = nil,
+                seed: Swift.Int32? = nil,
+                temperature: Swift.Float? = nil,
+                topK: Swift.Int32? = nil
+            ) {
+                self.bpm = bpm
+                self.brightness = brightness
+                self.density = density
+                self.guidance = guidance
+                self.musicGenerationMode = musicGenerationMode
+                self.muteBass = muteBass
+                self.muteDrums = muteDrums
+                self.onlyBassAndDrums = onlyBassAndDrums
+                self.scale = scale
+                self.seed = seed
+                self.temperature = temperature
+                self.topK = topK
+            }
+            public enum CodingKeys: String, CodingKey {
+                case bpm
+                case brightness
+                case density
+                case guidance
+                case musicGenerationMode
+                case muteBass
+                case muteDrums
+                case onlyBassAndDrums
+                case scale
+                case seed
+                case temperature
+                case topK
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicPlaybackControl`.
+        @frozen public enum BidiGenerateMusicPlaybackControl: String, Codable, Hashable, Sendable, CaseIterable {
+            case playbackControlUnspecified = "PLAYBACK_CONTROL_UNSPECIFIED"
+            case play = "PLAY"
+            case pause = "PAUSE"
+            case stop = "STOP"
+            case resetContext = "RESET_CONTEXT"
+        }
+        /// Incremental server update generated by the model in response to client
+        /// messages.
+        ///
+        /// Content is generated as quickly as possible, and not in real time. Clients
+        /// may choose to buffer and play it out in real time.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicServerContent`.
+        public struct BidiGenerateMusicServerContent: Codable, Hashable, Sendable {
+            /// Output only. Audio chunks that the model has generated.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicServerContent/audioChunks`.
+            public var audioChunks: [Components.Schemas.AudioChunk]?
+            /// Creates a new `BidiGenerateMusicServerContent`.
+            ///
+            /// - Parameters:
+            ///   - audioChunks: Output only. Audio chunks that the model has generated.
+            public init(audioChunks: [Components.Schemas.AudioChunk]? = nil) {
+                self.audioChunks = audioChunks
+            }
+            public enum CodingKeys: String, CodingKey {
+                case audioChunks
+            }
+        }
+        /// Response message for the BidiGenerateMusic call.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicServerMessage`.
+        public struct BidiGenerateMusicServerMessage: Codable, Hashable, Sendable {
+            /// Output only. Filtered prompt with reason.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicServerMessage/filteredPrompt`.
+            public struct FilteredPromptPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicServerMessage/filteredPrompt/value1`.
+                public var value1: Components.Schemas.BidiGenerateMusicFilteredPrompt
+                /// Creates a new `FilteredPromptPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateMusicFilteredPrompt) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Output only. Filtered prompt with reason.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicServerMessage/filteredPrompt`.
+            public var filteredPrompt: Components.Schemas.BidiGenerateMusicServerMessage.FilteredPromptPayload?
+            /// Output only. Content generated by the model in response to client messages.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicServerMessage/serverContent`.
+            public struct ServerContentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicServerMessage/serverContent/value1`.
+                public var value1: Components.Schemas.BidiGenerateMusicServerContent
+                /// Creates a new `ServerContentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateMusicServerContent) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Output only. Content generated by the model in response to client messages.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicServerMessage/serverContent`.
+            public var serverContent: Components.Schemas.BidiGenerateMusicServerMessage.ServerContentPayload?
+            /// Output only. Sent in response to a `BidiGenerateMusicSetup` message from the client
+            /// when setup is complete.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicServerMessage/setupComplete`.
+            public struct SetupCompletePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicServerMessage/setupComplete/value1`.
+                public var value1: Components.Schemas.BidiGenerateMusicSetupComplete
+                /// Creates a new `SetupCompletePayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateMusicSetupComplete) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Output only. Sent in response to a `BidiGenerateMusicSetup` message from the client
+            /// when setup is complete.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicServerMessage/setupComplete`.
+            public var setupComplete: Components.Schemas.BidiGenerateMusicServerMessage.SetupCompletePayload?
+            /// Output only. The warning message from the server. Warnings won't terminate the stream.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicServerMessage/warning`.
+            public var warning: Swift.String?
+            /// Creates a new `BidiGenerateMusicServerMessage`.
+            ///
+            /// - Parameters:
+            ///   - filteredPrompt: Output only. Filtered prompt with reason.
+            ///   - serverContent: Output only. Content generated by the model in response to client messages.
+            ///   - setupComplete: Output only. Sent in response to a `BidiGenerateMusicSetup` message from the client
+            ///   - warning: Output only. The warning message from the server. Warnings won't terminate the stream.
+            public init(
+                filteredPrompt: Components.Schemas.BidiGenerateMusicServerMessage.FilteredPromptPayload? = nil,
+                serverContent: Components.Schemas.BidiGenerateMusicServerMessage.ServerContentPayload? = nil,
+                setupComplete: Components.Schemas.BidiGenerateMusicServerMessage.SetupCompletePayload? = nil,
+                warning: Swift.String? = nil
+            ) {
+                self.filteredPrompt = filteredPrompt
+                self.serverContent = serverContent
+                self.setupComplete = setupComplete
+                self.warning = warning
+            }
+            public enum CodingKeys: String, CodingKey {
+                case filteredPrompt
+                case serverContent
+                case setupComplete
+                case warning
+            }
+        }
+        /// Message to be sent in the first (and only in the first)
+        /// `BidiGenerateMusicClientMessage`.
+        ///
+        /// Clients should wait for a `BidiGenerateMusicSetupComplete` message before
+        /// sending any additional messages.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicSetup`.
+        public struct BidiGenerateMusicSetup: Codable, Hashable, Sendable {
+            /// Required. The model's resource name. This serves as an ID for the model to use.
+            ///
+            /// Format: `models/{model}`
+            ///
+            /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicSetup/model`.
+            public var model: Swift.String
+            /// Creates a new `BidiGenerateMusicSetup`.
+            ///
+            /// - Parameters:
+            ///   - model: Required. The model's resource name. This serves as an ID for the model to use.
+            public init(model: Swift.String) {
+                self.model = model
+            }
+            public enum CodingKeys: String, CodingKey {
+                case model
+            }
+        }
+        /// Sent in response to a `BidiGenerateMusicSetup` message from the client.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BidiGenerateMusicSetupComplete`.
+        public typealias BidiGenerateMusicSetupComplete = OpenAPIRuntime.OpenAPIObjectContainer
         /// Raw media bytes.
         ///
         /// Text should not be sent as raw bytes, use the 'text' field.
@@ -2653,71 +4409,6 @@ extension Components {
         /// Models may tokenize text differently, so each model may return a different
         /// `token_count`.
         ///
-        /// - Remark: Generated from `#/components/schemas/CountMessageTokensRequest`.
-        public struct CountMessageTokensRequest: Codable, Hashable, Sendable {
-            /// Required. The prompt, whose token count is to be returned.
-            ///
-            /// - Remark: Generated from `#/components/schemas/CountMessageTokensRequest/prompt`.
-            public struct PromptPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/CountMessageTokensRequest/prompt/value1`.
-                public var value1: Components.Schemas.MessagePrompt
-                /// Creates a new `PromptPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.MessagePrompt) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// Required. The prompt, whose token count is to be returned.
-            ///
-            /// - Remark: Generated from `#/components/schemas/CountMessageTokensRequest/prompt`.
-            public var prompt: Components.Schemas.CountMessageTokensRequest.PromptPayload
-            /// Creates a new `CountMessageTokensRequest`.
-            ///
-            /// - Parameters:
-            ///   - prompt: Required. The prompt, whose token count is to be returned.
-            public init(prompt: Components.Schemas.CountMessageTokensRequest.PromptPayload) {
-                self.prompt = prompt
-            }
-            public enum CodingKeys: String, CodingKey {
-                case prompt
-            }
-        }
-        /// A response from `CountMessageTokens`.
-        ///
-        /// It returns the model's `token_count` for the `prompt`.
-        ///
-        /// - Remark: Generated from `#/components/schemas/CountMessageTokensResponse`.
-        public struct CountMessageTokensResponse: Codable, Hashable, Sendable {
-            /// The number of tokens that the `model` tokenizes the `prompt` into.
-            ///
-            /// Always non-negative.
-            ///
-            /// - Remark: Generated from `#/components/schemas/CountMessageTokensResponse/tokenCount`.
-            public var tokenCount: Swift.Int32?
-            /// Creates a new `CountMessageTokensResponse`.
-            ///
-            /// - Parameters:
-            ///   - tokenCount: The number of tokens that the `model` tokenizes the `prompt` into.
-            public init(tokenCount: Swift.Int32? = nil) {
-                self.tokenCount = tokenCount
-            }
-            public enum CodingKeys: String, CodingKey {
-                case tokenCount
-            }
-        }
-        /// Counts the number of tokens in the `prompt` sent to a model.
-        ///
-        /// Models may tokenize text differently, so each model may return a different
-        /// `token_count`.
-        ///
         /// - Remark: Generated from `#/components/schemas/CountTextTokensRequest`.
         public struct CountTextTokensRequest: Codable, Hashable, Sendable {
             /// Required. The free-form input text given to the model as a prompt.
@@ -2893,16 +4584,80 @@ extension Components {
                 case totalTokens
             }
         }
-        /// Request for `CreateEnvironment`.
+        /// Request for creating an environment.
         ///
         /// - Remark: Generated from `#/components/schemas/CreateEnvironmentRequest`.
         public struct CreateEnvironmentRequest: Codable, Hashable, Sendable {
+            /// Optional. Arbitrary customer-defined JSON configuration passed through
+            /// to the self-hosted environment poller. Only supported when `mode` is
+            /// `SELF_HOSTED`.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateEnvironmentRequest/customConfig`.
+            public struct CustomConfigPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: OpenAPIRuntime.OpenAPIValueContainer]
+                /// Creates a new `CustomConfigPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: OpenAPIRuntime.OpenAPIValueContainer] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Optional. Arbitrary customer-defined JSON configuration passed through
+            /// to the self-hosted environment poller. Only supported when `mode` is
+            /// `SELF_HOSTED`.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateEnvironmentRequest/customConfig`.
+            public var customConfig: Components.Schemas.CreateEnvironmentRequest.CustomConfigPayload?
+            /// Environment variables to set in the sandbox environment.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateEnvironmentRequest/env`.
+            public struct EnvPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Components.Schemas.EnvVar]
+                /// Creates a new `EnvPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Components.Schemas.EnvVar] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Environment variables to set in the sandbox environment.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateEnvironmentRequest/env`.
+            public var env: Components.Schemas.CreateEnvironmentRequest.EnvPayload?
             /// Optional. The source environment to copy/fork from.
             /// Format: `environments/{environment_id}` or `{environment_id}`.
             /// When specified, `sources` and `env` must be empty.
             ///
             /// - Remark: Generated from `#/components/schemas/CreateEnvironmentRequest/fromEnvironment`.
             public var fromEnvironment: Swift.String?
+            /// The compute lifecycle mode for this environment.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateEnvironmentRequest/mode`.
+            @frozen public enum ModePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case environmentModeUnspecified = "ENVIRONMENT_MODE_UNSPECIFIED"
+                case onDemand = "ON_DEMAND"
+                case selfHosted = "SELF_HOSTED"
+            }
+            /// The compute lifecycle mode for this environment.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateEnvironmentRequest/mode`.
+            public var mode: Components.Schemas.CreateEnvironmentRequest.ModePayload?
             /// Allow only specific domains.
             ///
             /// - Remark: Generated from `#/components/schemas/CreateEnvironmentRequest/networkAllowlist`.
@@ -2942,29 +4697,51 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/CreateEnvironmentRequest/sources`.
             public var sources: [Components.Schemas.Source]?
+            /// Optional. System instruction applied to interactions running in this
+            /// environment. Only supported for `SELF_HOSTED` environments, where it is
+            /// recommended.
+            ///
+            /// - Remark: Generated from `#/components/schemas/CreateEnvironmentRequest/systemInstruction`.
+            public var systemInstruction: Swift.String?
             /// Creates a new `CreateEnvironmentRequest`.
             ///
             /// - Parameters:
+            ///   - customConfig: Optional. Arbitrary customer-defined JSON configuration passed through
+            ///   - env: Environment variables to set in the sandbox environment.
             ///   - fromEnvironment: Optional. The source environment to copy/fork from.
+            ///   - mode: The compute lifecycle mode for this environment.
             ///   - networkAllowlist: Allow only specific domains.
             ///   - networkMode: Network egress mode.
             ///   - sources: Sources to be mounted into the environment.
+            ///   - systemInstruction: Optional. System instruction applied to interactions running in this
             public init(
+                customConfig: Components.Schemas.CreateEnvironmentRequest.CustomConfigPayload? = nil,
+                env: Components.Schemas.CreateEnvironmentRequest.EnvPayload? = nil,
                 fromEnvironment: Swift.String? = nil,
+                mode: Components.Schemas.CreateEnvironmentRequest.ModePayload? = nil,
                 networkAllowlist: Components.Schemas.CreateEnvironmentRequest.NetworkAllowlistPayload? = nil,
                 networkMode: Components.Schemas.CreateEnvironmentRequest.NetworkModePayload? = nil,
-                sources: [Components.Schemas.Source]? = nil
+                sources: [Components.Schemas.Source]? = nil,
+                systemInstruction: Swift.String? = nil
             ) {
+                self.customConfig = customConfig
+                self.env = env
                 self.fromEnvironment = fromEnvironment
+                self.mode = mode
                 self.networkAllowlist = networkAllowlist
                 self.networkMode = networkMode
                 self.sources = sources
+                self.systemInstruction = systemInstruction
             }
             public enum CodingKeys: String, CodingKey {
+                case customConfig
+                case env
                 case fromEnvironment
+                case mode
                 case networkAllowlist
                 case networkMode
                 case sources
+                case systemInstruction
             }
         }
         /// Request for `CreateFile`.
@@ -3816,6 +5593,62 @@ extension Components {
                 case updateTime
             }
         }
+        /// Metadata describes the input document content.
+        /// Set this in `Part.document_metadata` or
+        /// `FunctionResponsePart.document_metadata` when `inline_data` or `file_data`
+        /// contains a document to configure static document preprocessing.
+        ///
+        /// - Remark: Generated from `#/components/schemas/DocumentMetadata`.
+        public struct DocumentMetadata: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/DocumentMetadata/ContentLayersPayload`.
+            @frozen public enum ContentLayersPayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case contentLayerUnspecified = "CONTENT_LAYER_UNSPECIFIED"
+                case pageImage = "PAGE_IMAGE"
+                case pageText = "PAGE_TEXT"
+            }
+            /// Optional. Content layers to return.
+            /// If empty, defaults to [PAGE_IMAGE] when DocumentMetadata is set. When
+            /// DocumentMetadata is not set, default document processing is used (for
+            /// example, page images for PDFs).
+            ///
+            /// - Remark: Generated from `#/components/schemas/DocumentMetadata/contentLayers`.
+            public typealias ContentLayersPayload = [Components.Schemas.DocumentMetadata.ContentLayersPayloadPayload]
+            /// Optional. Content layers to return.
+            /// If empty, defaults to [PAGE_IMAGE] when DocumentMetadata is set. When
+            /// DocumentMetadata is not set, default document processing is used (for
+            /// example, page images for PDFs).
+            ///
+            /// - Remark: Generated from `#/components/schemas/DocumentMetadata/contentLayers`.
+            public var contentLayers: Components.Schemas.DocumentMetadata.ContentLayersPayload?
+            /// Optional. 1-indexed inclusive end page.
+            ///
+            /// - Remark: Generated from `#/components/schemas/DocumentMetadata/endPage`.
+            public var endPage: Swift.Int32?
+            /// Optional. 1-indexed inclusive start page.
+            ///
+            /// - Remark: Generated from `#/components/schemas/DocumentMetadata/startPage`.
+            public var startPage: Swift.Int32?
+            /// Creates a new `DocumentMetadata`.
+            ///
+            /// - Parameters:
+            ///   - contentLayers: Optional. Content layers to return.
+            ///   - endPage: Optional. 1-indexed inclusive end page.
+            ///   - startPage: Optional. 1-indexed inclusive start page.
+            public init(
+                contentLayers: Components.Schemas.DocumentMetadata.ContentLayersPayload? = nil,
+                endPage: Swift.Int32? = nil,
+                startPage: Swift.Int32? = nil
+            ) {
+                self.contentLayers = contentLayers
+                self.endPage = endPage
+                self.startPage = startPage
+            }
+            public enum CodingKeys: String, CodingKey {
+                case contentLayers
+                case endPage
+                case startPage
+            }
+        }
         /// Response for `DownloadFile`.
         ///
         /// - Remark: Generated from `#/components/schemas/DownloadFileResponse`.
@@ -4660,6 +6493,35 @@ extension Components {
         ///
         /// - Remark: Generated from `#/components/schemas/Empty`.
         public typealias Empty = OpenAPIRuntime.OpenAPIObjectContainer
+        /// An environment variable to set in the execution environment.
+        ///
+        /// - Remark: Generated from `#/components/schemas/EnvVar`.
+        public struct EnvVar: Codable, Hashable, Sendable {
+            /// Optional reference to a server-managed Credential resource by ID.
+            ///
+            /// - Remark: Generated from `#/components/schemas/EnvVar/credential`.
+            public var credential: Swift.String?
+            /// Direct string value for plain environment variables.
+            ///
+            /// - Remark: Generated from `#/components/schemas/EnvVar/value`.
+            public var value: Swift.String?
+            /// Creates a new `EnvVar`.
+            ///
+            /// - Parameters:
+            ///   - credential: Optional reference to a server-managed Credential resource by ID.
+            ///   - value: Direct string value for plain environment variables.
+            public init(
+                credential: Swift.String? = nil,
+                value: Swift.String? = nil
+            ) {
+                self.credential = credential
+                self.value = value
+            }
+            public enum CodingKeys: String, CodingKey {
+                case credential
+                case value
+            }
+        }
         /// An execution environment for an agent.
         ///
         /// - Remark: Generated from `#/components/schemas/Environment`.
@@ -4669,6 +6531,41 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/Environment/created`.
             public var created: Swift.String?
+            /// Output only. Arbitrary customer-defined JSON configuration passed through to the
+            /// self-hosted environment poller. Only populated for `self_hosted`
+            /// environments when configured.
+            ///
+            /// - Remark: Generated from `#/components/schemas/Environment/customConfig`.
+            public struct CustomConfigPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: OpenAPIRuntime.OpenAPIValueContainer]
+                /// Creates a new `CustomConfigPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: OpenAPIRuntime.OpenAPIValueContainer] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Output only. Arbitrary customer-defined JSON configuration passed through to the
+            /// self-hosted environment poller. Only populated for `self_hosted`
+            /// environments when configured.
+            ///
+            /// - Remark: Generated from `#/components/schemas/Environment/customConfig`.
+            public var customConfig: Components.Schemas.Environment.CustomConfigPayload?
+            /// Output only. Secret token generated upon environment creation for self_hosted
+            /// environments. Used by the self-hosted sandbox daemon to authenticate
+            /// polling and streaming requests. Only returned when the environment is
+            /// created; omitted when getting or listing environments later.
+            ///
+            /// - Remark: Generated from `#/components/schemas/Environment/environmentKey`.
+            public var environmentKey: Swift.String?
             /// Output only. The number of files in the environment, output only.
             ///
             /// - Remark: Generated from `#/components/schemas/Environment/fileCount`.
@@ -4682,6 +6579,18 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/Environment/lastAccessed`.
             public var lastAccessed: Swift.String?
+            /// Output only. The compute lifecycle mode for this environment.
+            ///
+            /// - Remark: Generated from `#/components/schemas/Environment/mode`.
+            @frozen public enum ModePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case environmentModeUnspecified = "ENVIRONMENT_MODE_UNSPECIFIED"
+                case onDemand = "ON_DEMAND"
+                case selfHosted = "SELF_HOSTED"
+            }
+            /// Output only. The compute lifecycle mode for this environment.
+            ///
+            /// - Remark: Generated from `#/components/schemas/Environment/mode`.
+            public var mode: Components.Schemas.Environment.ModePayload?
             /// Allow only specific domains.
             ///
             /// - Remark: Generated from `#/components/schemas/Environment/networkAllowlist`.
@@ -4746,9 +6655,12 @@ extension Components {
             ///
             /// - Parameters:
             ///   - created: Output only. The time at which the environment was created in ISO 8601 format
+            ///   - customConfig: Output only. Arbitrary customer-defined JSON configuration passed through to the
+            ///   - environmentKey: Output only. Secret token generated upon environment creation for self_hosted
             ///   - fileCount: Output only. The number of files in the environment, output only.
             ///   - id: Required. Output only. The ID of the environment.
             ///   - lastAccessed: Output only. The time at which the environment was last accessed in ISO 8601 format
+            ///   - mode: Output only. The compute lifecycle mode for this environment.
             ///   - networkAllowlist: Allow only specific domains.
             ///   - networkMode: Network egress mode.
             ///   - sizeBytes: Output only. The total size of the environment files in bytes, output only.
@@ -4757,9 +6669,12 @@ extension Components {
             ///   - updated: Output only. The time at which the environment was last updated in ISO 8601 format
             public init(
                 created: Swift.String? = nil,
+                customConfig: Components.Schemas.Environment.CustomConfigPayload? = nil,
+                environmentKey: Swift.String? = nil,
                 fileCount: Swift.String? = nil,
                 id: Swift.String,
                 lastAccessed: Swift.String? = nil,
+                mode: Components.Schemas.Environment.ModePayload? = nil,
                 networkAllowlist: Components.Schemas.Environment.NetworkAllowlistPayload? = nil,
                 networkMode: Components.Schemas.Environment.NetworkModePayload? = nil,
                 sizeBytes: Swift.String? = nil,
@@ -4768,9 +6683,12 @@ extension Components {
                 updated: Swift.String? = nil
             ) {
                 self.created = created
+                self.customConfig = customConfig
+                self.environmentKey = environmentKey
                 self.fileCount = fileCount
                 self.id = id
                 self.lastAccessed = lastAccessed
+                self.mode = mode
                 self.networkAllowlist = networkAllowlist
                 self.networkMode = networkMode
                 self.sizeBytes = sizeBytes
@@ -4780,9 +6698,12 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case created
+                case customConfig
+                case environmentKey
                 case fileCount
                 case id
                 case lastAccessed
+                case mode
                 case networkAllowlist
                 case networkMode
                 case sizeBytes
@@ -4890,77 +6811,6 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case allowlist
-            }
-        }
-        /// An input/output example used to instruct the Model.
-        ///
-        /// It demonstrates how the model should respond or format its response.
-        ///
-        /// - Remark: Generated from `#/components/schemas/Example`.
-        public struct Example: Codable, Hashable, Sendable {
-            /// Required. An example of an input `Message` from the user.
-            ///
-            /// - Remark: Generated from `#/components/schemas/Example/input`.
-            public struct InputPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/Example/input/value1`.
-                public var value1: Components.Schemas.Message
-                /// Creates a new `InputPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.Message) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// Required. An example of an input `Message` from the user.
-            ///
-            /// - Remark: Generated from `#/components/schemas/Example/input`.
-            public var input: Components.Schemas.Example.InputPayload
-            /// Required. An example of what the model should output given the input.
-            ///
-            /// - Remark: Generated from `#/components/schemas/Example/output`.
-            public struct OutputPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/Example/output/value1`.
-                public var value1: Components.Schemas.Message
-                /// Creates a new `OutputPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.Message) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// Required. An example of what the model should output given the input.
-            ///
-            /// - Remark: Generated from `#/components/schemas/Example/output`.
-            public var output: Components.Schemas.Example.OutputPayload
-            /// Creates a new `Example`.
-            ///
-            /// - Parameters:
-            ///   - input: Required. An example of an input `Message` from the user.
-            ///   - output: Required. An example of what the model should output given the input.
-            public init(
-                input: Components.Schemas.Example.InputPayload,
-                output: Components.Schemas.Example.OutputPayload
-            ) {
-                self.input = input
-                self.output = output
-            }
-            public enum CodingKeys: String, CodingKey {
-                case input
-                case output
             }
         }
         /// Code generated by the model that is meant to be executed, and the result
@@ -5674,9 +7524,10 @@ extension Components {
             /// have an "error" key to return error details to the model.
             ///
             /// Multimedia can be included by using a subobject containing a single "$ref"
-            /// key whose value is the `inline_data.display_name` of a
-            /// `FunctionResponsePart` holding the multimedia.
-            /// See https://aistudio.google.com/docs/function-calling#multimodal.
+            /// key whose value is the `inline_data.display_name` or
+            /// `file_data.display_name` of a `FunctionResponsePart` holding the
+            /// multimedia. See [Multimodal function
+            /// responses](https://aistudio.google.com/docs/function-calling#multimodal).
             ///
             /// - Remark: Generated from `#/components/schemas/FunctionResponse/response`.
             public struct ResponsePayload: Codable, Hashable, Sendable {
@@ -5703,9 +7554,10 @@ extension Components {
             /// have an "error" key to return error details to the model.
             ///
             /// Multimedia can be included by using a subobject containing a single "$ref"
-            /// key whose value is the `inline_data.display_name` of a
-            /// `FunctionResponsePart` holding the multimedia.
-            /// See https://aistudio.google.com/docs/function-calling#multimodal.
+            /// key whose value is the `inline_data.display_name` or
+            /// `file_data.display_name` of a `FunctionResponsePart` holding the
+            /// multimedia. See [Multimodal function
+            /// responses](https://aistudio.google.com/docs/function-calling#multimodal).
             ///
             /// - Remark: Generated from `#/components/schemas/FunctionResponse/response`.
             public var response: Components.Schemas.FunctionResponse.ResponsePayload
@@ -5782,7 +7634,9 @@ extension Components {
             /// - Remark: Generated from `#/components/schemas/FunctionResponseBlob/data`.
             public var data: OpenAPIRuntime.Base64EncodedData?
             /// Optional. Display name of the blob.
-            /// Used to provide a label or filename to distinguish blobs.
+            /// Used to provide a label or filename to distinguish blobs, and to reference
+            /// the blob from `FunctionResponse.response` (for example, via
+            /// `{"$ref": "DISPLAY_NAME"}`).
             ///
             /// - Remark: Generated from `#/components/schemas/FunctionResponseBlob/displayName`.
             public var displayName: Swift.String?
@@ -5822,7 +7676,9 @@ extension Components {
         /// - Remark: Generated from `#/components/schemas/FunctionResponseFileData`.
         public struct FunctionResponseFileData: Codable, Hashable, Sendable {
             /// Optional. Display name of the file.
-            /// Used to provide a label or filename to distinguish file data.
+            /// Used to provide a label or filename to distinguish file data, and to
+            /// reference the file from `FunctionResponse.response` (for example, via
+            /// `{"$ref": "DISPLAY_NAME"}`).
             ///
             /// - Remark: Generated from `#/components/schemas/FunctionResponseFileData/displayName`.
             public var displayName: Swift.String?
@@ -5831,6 +7687,11 @@ extension Components {
             /// - Remark: Generated from `#/components/schemas/FunctionResponseFileData/fileUri`.
             public var fileUri: Swift.String
             /// The IANA standard MIME type of the source data.
+            /// If an unsupported MIME type is provided, an error will be returned. For a
+            /// complete list of supported types, see [Multimodal function
+            /// responses](https://aistudio.google.com/docs/function-calling#multimodal)
+            /// and [Supported file
+            /// formats](https://aistudio.google.com/docs/file-input-methods#supported-content-types).
             ///
             /// - Remark: Generated from `#/components/schemas/FunctionResponseFileData/mimeType`.
             public var mimeType: Swift.String?
@@ -5861,12 +7722,63 @@ extension Components {
         /// `FunctionResponsePart` can only contain one of the accepted types in
         /// `FunctionResponsePart.data`.
         ///
-        /// A `FunctionResponsePart` must have a fixed IANA MIME type identifying the
-        /// type and subtype of the media if the `inline_data` field is filled with raw
-        /// bytes.
+        /// Media can be passed as raw bytes (`inline_data`) or by URI (`file_data`) with
+        /// an IANA MIME type identifying the type and subtype of the media.
         ///
         /// - Remark: Generated from `#/components/schemas/FunctionResponsePart`.
         public struct FunctionResponsePart: Codable, Hashable, Sendable {
+            /// Optional. Audio metadata. The metadata should only be specified while the audio
+            /// data is presented in inline_data or file_data.
+            ///
+            /// - Remark: Generated from `#/components/schemas/FunctionResponsePart/audioMetadata`.
+            public struct AudioMetadataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/FunctionResponsePart/audioMetadata/value1`.
+                public var value1: Components.Schemas.AudioMetadata
+                /// Creates a new `AudioMetadataPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.AudioMetadata) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Audio metadata. The metadata should only be specified while the audio
+            /// data is presented in inline_data or file_data.
+            ///
+            /// - Remark: Generated from `#/components/schemas/FunctionResponsePart/audioMetadata`.
+            public var audioMetadata: Components.Schemas.FunctionResponsePart.AudioMetadataPayload?
+            /// Optional. Document metadata. The metadata should only be specified while the
+            /// document data is presented in inline_data or file_data.
+            ///
+            /// - Remark: Generated from `#/components/schemas/FunctionResponsePart/documentMetadata`.
+            public struct DocumentMetadataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/FunctionResponsePart/documentMetadata/value1`.
+                public var value1: Components.Schemas.DocumentMetadata
+                /// Creates a new `DocumentMetadataPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.DocumentMetadata) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Document metadata. The metadata should only be specified while the
+            /// document data is presented in inline_data or file_data.
+            ///
+            /// - Remark: Generated from `#/components/schemas/FunctionResponsePart/documentMetadata`.
+            public var documentMetadata: Components.Schemas.FunctionResponsePart.DocumentMetadataPayload?
             /// URI based data.
             ///
             /// - Remark: Generated from `#/components/schemas/FunctionResponsePart/fileData`.
@@ -5931,25 +7843,121 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/FunctionResponsePart/mediaProcessing`.
             public var mediaProcessing: Components.Schemas.FunctionResponsePart.MediaProcessingPayload?
+            /// Optional. Media resolution for the input media.
+            ///
+            /// - Remark: Generated from `#/components/schemas/FunctionResponsePart/mediaResolution`.
+            public struct MediaResolutionPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/FunctionResponsePart/mediaResolution/value1`.
+                public var value1: Components.Schemas.V1mainMediaResolution
+                /// Creates a new `MediaResolutionPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.V1mainMediaResolution) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Media resolution for the input media.
+            ///
+            /// - Remark: Generated from `#/components/schemas/FunctionResponsePart/mediaResolution`.
+            public var mediaResolution: Components.Schemas.FunctionResponsePart.MediaResolutionPayload?
+            /// Optional. Spreadsheet metadata. The metadata should only be specified while the
+            /// spreadsheet data is presented in inline_data or file_data.
+            ///
+            /// - Remark: Generated from `#/components/schemas/FunctionResponsePart/spreadsheetMetadata`.
+            public struct SpreadsheetMetadataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/FunctionResponsePart/spreadsheetMetadata/value1`.
+                public var value1: Components.Schemas.SpreadsheetMetadata
+                /// Creates a new `SpreadsheetMetadataPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.SpreadsheetMetadata) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Spreadsheet metadata. The metadata should only be specified while the
+            /// spreadsheet data is presented in inline_data or file_data.
+            ///
+            /// - Remark: Generated from `#/components/schemas/FunctionResponsePart/spreadsheetMetadata`.
+            public var spreadsheetMetadata: Components.Schemas.FunctionResponsePart.SpreadsheetMetadataPayload?
+            /// Optional. Video metadata. The metadata should only be specified while the video
+            /// data is presented in inline_data or file_data.
+            ///
+            /// - Remark: Generated from `#/components/schemas/FunctionResponsePart/videoMetadata`.
+            public struct VideoMetadataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/FunctionResponsePart/videoMetadata/value1`.
+                public var value1: Components.Schemas.VideoMetadata
+                /// Creates a new `VideoMetadataPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.VideoMetadata) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Video metadata. The metadata should only be specified while the video
+            /// data is presented in inline_data or file_data.
+            ///
+            /// - Remark: Generated from `#/components/schemas/FunctionResponsePart/videoMetadata`.
+            public var videoMetadata: Components.Schemas.FunctionResponsePart.VideoMetadataPayload?
             /// Creates a new `FunctionResponsePart`.
             ///
             /// - Parameters:
+            ///   - audioMetadata: Optional. Audio metadata. The metadata should only be specified while the audio
+            ///   - documentMetadata: Optional. Document metadata. The metadata should only be specified while the
             ///   - fileData: URI based data.
             ///   - inlineData: Inline media bytes.
             ///   - mediaProcessing: Optional. How the model processes this part's media for understanding.
+            ///   - mediaResolution: Optional. Media resolution for the input media.
+            ///   - spreadsheetMetadata: Optional. Spreadsheet metadata. The metadata should only be specified while the
+            ///   - videoMetadata: Optional. Video metadata. The metadata should only be specified while the video
             public init(
+                audioMetadata: Components.Schemas.FunctionResponsePart.AudioMetadataPayload? = nil,
+                documentMetadata: Components.Schemas.FunctionResponsePart.DocumentMetadataPayload? = nil,
                 fileData: Components.Schemas.FunctionResponsePart.FileDataPayload? = nil,
                 inlineData: Components.Schemas.FunctionResponsePart.InlineDataPayload? = nil,
-                mediaProcessing: Components.Schemas.FunctionResponsePart.MediaProcessingPayload? = nil
+                mediaProcessing: Components.Schemas.FunctionResponsePart.MediaProcessingPayload? = nil,
+                mediaResolution: Components.Schemas.FunctionResponsePart.MediaResolutionPayload? = nil,
+                spreadsheetMetadata: Components.Schemas.FunctionResponsePart.SpreadsheetMetadataPayload? = nil,
+                videoMetadata: Components.Schemas.FunctionResponsePart.VideoMetadataPayload? = nil
             ) {
+                self.audioMetadata = audioMetadata
+                self.documentMetadata = documentMetadata
                 self.fileData = fileData
                 self.inlineData = inlineData
                 self.mediaProcessing = mediaProcessing
+                self.mediaResolution = mediaResolution
+                self.spreadsheetMetadata = spreadsheetMetadata
+                self.videoMetadata = videoMetadata
             }
             public enum CodingKeys: String, CodingKey {
+                case audioMetadata
+                case documentMetadata
                 case fileData
                 case inlineData
                 case mediaProcessing
+                case mediaResolution
+                case spreadsheetMetadata
+                case videoMetadata
             }
         }
         /// A reference to data stored on the filesystem, on GFS or in blobstore.
@@ -6914,6 +8922,34 @@ extension Components {
         ///
         /// - Remark: Generated from `#/components/schemas/GenerateContentRequest`.
         public struct GenerateContentRequest: Codable, Hashable, Sendable {
+            /// Optional. Request-level prefix caching controls. When omitted, the project or
+            /// platform default applies. Cannot be combined with `cached_content` unless
+            /// `mode` is `OFF` (returns `INVALID_ARGUMENT`).
+            ///
+            /// - Remark: Generated from `#/components/schemas/GenerateContentRequest/cacheControl`.
+            public struct CacheControlPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/GenerateContentRequest/cacheControl/value1`.
+                public var value1: Components.Schemas.RequestCacheControl
+                /// Creates a new `CacheControlPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.RequestCacheControl) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Request-level prefix caching controls. When omitted, the project or
+            /// platform default applies. Cannot be combined with `cached_content` unless
+            /// `mode` is `OFF` (returns `INVALID_ARGUMENT`).
+            ///
+            /// - Remark: Generated from `#/components/schemas/GenerateContentRequest/cacheControl`.
+            public var cacheControl: Components.Schemas.GenerateContentRequest.CacheControlPayload?
             /// Optional. The name of the content
             /// [cached](https://aistudio.google.com/docs/caching) to use as context
             /// to serve the prediction. Format: `cachedContents/{cachedContent}`
@@ -7137,6 +9173,7 @@ extension Components {
             /// Creates a new `GenerateContentRequest`.
             ///
             /// - Parameters:
+            ///   - cacheControl: Optional. Request-level prefix caching controls. When omitted, the project or
             ///   - cachedContent: Optional. The name of the content
             ///   - contents: Required. The content of the current conversation with the model.
             ///   - continuationToken: Optional. An opaque continuation token used to resume generation from a
@@ -7150,6 +9187,7 @@ extension Components {
             ///   - toolConfig: Optional. Tool configuration for any `Tool` specified in the request. Refer to the
             ///   - tools: Optional. A list of `Tools` the `Model` may use to generate the next response.
             public init(
+                cacheControl: Components.Schemas.GenerateContentRequest.CacheControlPayload? = nil,
                 cachedContent: Swift.String? = nil,
                 contents: [Components.Schemas.Content],
                 continuationToken: OpenAPIRuntime.Base64EncodedData? = nil,
@@ -7163,6 +9201,7 @@ extension Components {
                 toolConfig: Components.Schemas.GenerateContentRequest.ToolConfigPayload? = nil,
                 tools: [Components.Schemas.Tool]? = nil
             ) {
+                self.cacheControl = cacheControl
                 self.cachedContent = cachedContent
                 self.contents = contents
                 self.continuationToken = continuationToken
@@ -7177,6 +9216,7 @@ extension Components {
                 self.tools = tools
             }
             public enum CodingKeys: String, CodingKey {
+                case cacheControl
                 case cachedContent
                 case contents
                 case continuationToken
@@ -7319,149 +9359,6 @@ extension Components {
                 case promptFeedback
                 case responseId
                 case usageMetadata
-            }
-        }
-        /// Request to generate a message response from the model.
-        ///
-        /// - Remark: Generated from `#/components/schemas/GenerateMessageRequest`.
-        public struct GenerateMessageRequest: Codable, Hashable, Sendable {
-            /// Optional. The number of generated response messages to return.
-            ///
-            /// This value must be between
-            /// `[1, 8]`, inclusive. If unset, this will default to `1`.
-            ///
-            /// - Remark: Generated from `#/components/schemas/GenerateMessageRequest/candidateCount`.
-            public var candidateCount: Swift.Int32?
-            /// Required. The structured textual input given to the model as a prompt.
-            ///
-            /// Given a
-            /// prompt, the model will return what it predicts is the next message in the
-            /// discussion.
-            ///
-            /// - Remark: Generated from `#/components/schemas/GenerateMessageRequest/prompt`.
-            public struct PromptPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/GenerateMessageRequest/prompt/value1`.
-                public var value1: Components.Schemas.MessagePrompt
-                /// Creates a new `PromptPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.MessagePrompt) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
-            }
-            /// Required. The structured textual input given to the model as a prompt.
-            ///
-            /// Given a
-            /// prompt, the model will return what it predicts is the next message in the
-            /// discussion.
-            ///
-            /// - Remark: Generated from `#/components/schemas/GenerateMessageRequest/prompt`.
-            public var prompt: Components.Schemas.GenerateMessageRequest.PromptPayload
-            /// Optional. Controls the randomness of the output.
-            ///
-            /// Values can range over `[0.0,1.0]`,
-            /// inclusive. A value closer to `1.0` will produce responses that are more
-            /// varied, while a value closer to `0.0` will typically result in
-            /// less surprising responses from the model.
-            ///
-            /// - Remark: Generated from `#/components/schemas/GenerateMessageRequest/temperature`.
-            public var temperature: Swift.Float?
-            /// Optional. The maximum number of tokens to consider when sampling.
-            ///
-            /// The model uses combined Top-k and nucleus sampling.
-            ///
-            /// Top-k sampling considers the set of `top_k` most probable tokens.
-            ///
-            /// - Remark: Generated from `#/components/schemas/GenerateMessageRequest/topK`.
-            public var topK: Swift.Int32?
-            /// Optional. The maximum cumulative probability of tokens to consider when sampling.
-            ///
-            /// The model uses combined Top-k and nucleus sampling.
-            ///
-            /// Nucleus sampling considers the smallest set of tokens whose probability
-            /// sum is at least `top_p`.
-            ///
-            /// - Remark: Generated from `#/components/schemas/GenerateMessageRequest/topP`.
-            public var topP: Swift.Float?
-            /// Creates a new `GenerateMessageRequest`.
-            ///
-            /// - Parameters:
-            ///   - candidateCount: Optional. The number of generated response messages to return.
-            ///   - prompt: Required. The structured textual input given to the model as a prompt.
-            ///   - temperature: Optional. Controls the randomness of the output.
-            ///   - topK: Optional. The maximum number of tokens to consider when sampling.
-            ///   - topP: Optional. The maximum cumulative probability of tokens to consider when sampling.
-            public init(
-                candidateCount: Swift.Int32? = nil,
-                prompt: Components.Schemas.GenerateMessageRequest.PromptPayload,
-                temperature: Swift.Float? = nil,
-                topK: Swift.Int32? = nil,
-                topP: Swift.Float? = nil
-            ) {
-                self.candidateCount = candidateCount
-                self.prompt = prompt
-                self.temperature = temperature
-                self.topK = topK
-                self.topP = topP
-            }
-            public enum CodingKeys: String, CodingKey {
-                case candidateCount
-                case prompt
-                case temperature
-                case topK
-                case topP
-            }
-        }
-        /// The response from the model.
-        ///
-        /// This includes candidate messages and
-        /// conversation history in the form of chronologically-ordered messages.
-        ///
-        /// - Remark: Generated from `#/components/schemas/GenerateMessageResponse`.
-        public struct GenerateMessageResponse: Codable, Hashable, Sendable {
-            /// Candidate response messages from the model.
-            ///
-            /// - Remark: Generated from `#/components/schemas/GenerateMessageResponse/candidates`.
-            public var candidates: [Components.Schemas.Message]?
-            /// A set of content filtering metadata for the prompt and response
-            /// text.
-            ///
-            /// This indicates which `SafetyCategory`(s) blocked a
-            /// candidate from this response, the lowest `HarmProbability`
-            /// that triggered a block, and the HarmThreshold setting for that category.
-            ///
-            /// - Remark: Generated from `#/components/schemas/GenerateMessageResponse/filters`.
-            public var filters: [Components.Schemas.ContentFilter]?
-            /// The conversation history used by the model.
-            ///
-            /// - Remark: Generated from `#/components/schemas/GenerateMessageResponse/messages`.
-            public var messages: [Components.Schemas.Message]?
-            /// Creates a new `GenerateMessageResponse`.
-            ///
-            /// - Parameters:
-            ///   - candidates: Candidate response messages from the model.
-            ///   - filters: A set of content filtering metadata for the prompt and response
-            ///   - messages: The conversation history used by the model.
-            public init(
-                candidates: [Components.Schemas.Message]? = nil,
-                filters: [Components.Schemas.ContentFilter]? = nil,
-                messages: [Components.Schemas.Message]? = nil
-            ) {
-                self.candidates = candidates
-                self.filters = filters
-                self.messages = messages
-            }
-            public enum CodingKeys: String, CodingKey {
-                case candidates
-                case filters
-                case messages
             }
         }
         /// Request to generate a text completion response from the model.
@@ -8053,7 +9950,12 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/GenerationConfig/topP`.
             public var topP: Swift.Float?
-            /// Optional. Config for translation.
+            /// Optional. Config for real-time speech-to-speech translation.
+            ///
+            /// Supported only by the Live API (`BidiGenerateContent` /
+            /// `BidiGenerateContentConstrained` over WebSockets) with Live Translate
+            /// models such as `gemini-4-live-translate`. Not supported by unary
+            /// `generateContent`, `streamGenerateContent`, or the Batch API.
             ///
             /// - Remark: Generated from `#/components/schemas/GenerationConfig/translationConfig`.
             public struct TranslationConfigPayload: Codable, Hashable, Sendable {
@@ -8073,7 +9975,12 @@ extension Components {
                     try self.value1.encode(to: encoder)
                 }
             }
-            /// Optional. Config for translation.
+            /// Optional. Config for real-time speech-to-speech translation.
+            ///
+            /// Supported only by the Live API (`BidiGenerateContent` /
+            /// `BidiGenerateContentConstrained` over WebSockets) with Live Translate
+            /// models such as `gemini-4-live-translate`. Not supported by unary
+            /// `generateContent`, `streamGenerateContent`, or the Batch API.
             ///
             /// - Remark: Generated from `#/components/schemas/GenerationConfig/translationConfig`.
             public var translationConfig: Components.Schemas.GenerationConfig.TranslationConfigPayload?
@@ -8102,7 +10009,7 @@ extension Components {
             ///   - thinkingConfig: Optional. Config for thinking features.
             ///   - topK: Optional. The maximum number of tokens to consider when sampling.
             ///   - topP: Optional. The maximum cumulative probability of tokens to consider when sampling.
-            ///   - translationConfig: Optional. Config for translation.
+            ///   - translationConfig: Optional. Config for real-time speech-to-speech translation.
             public init(
                 audioTranscriptionConfig: Components.Schemas.GenerationConfig.AudioTranscriptionConfigPayload? = nil,
                 candidateCount: Swift.Int32? = nil,
@@ -8187,7 +10094,7 @@ extension Components {
             case audio = "AUDIO"
             case document = "DOCUMENT"
         }
-        /// Response for `GetEnvironmentFiles`.
+        /// Response for getting an environment's files.
         ///
         /// - Remark: Generated from `#/components/schemas/GetEnvironmentFilesResponse`.
         public struct GetEnvironmentFilesResponse: Codable, Hashable, Sendable {
@@ -8218,6 +10125,28 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case files
                 case nextPageToken = "next_page_token"
+            }
+        }
+        /// A notice that the server will soon disconnect.
+        ///
+        /// - Remark: Generated from `#/components/schemas/GoAway`.
+        public struct GoAway: Codable, Hashable, Sendable {
+            /// The remaining time before the connection will be terminated as ABORTED.
+            ///
+            /// This duration will never be less than a model-specific minimum, which will
+            /// be specified together with the rate limits for the model.
+            ///
+            /// - Remark: Generated from `#/components/schemas/GoAway/timeLeft`.
+            public var timeLeft: Swift.String?
+            /// Creates a new `GoAway`.
+            ///
+            /// - Parameters:
+            ///   - timeLeft: The remaining time before the connection will be terminated as ABORTED.
+            public init(timeLeft: Swift.String? = nil) {
+                self.timeLeft = timeLeft
+            }
+            public enum CodingKeys: String, CodingKey {
+                case timeLeft
             }
         }
         /// Grounding support.
@@ -9234,26 +11163,88 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/ImageConfig/aspectRatio`.
             public var aspectRatio: Swift.String?
+            /// Optional. Background transparency mode for generated images.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ImageConfig/background`.
+            @frozen public enum BackgroundPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case backgroundUnspecified = "BACKGROUND_UNSPECIFIED"
+                case auto = "AUTO"
+                case transparent = "TRANSPARENT"
+                case opaque = "OPAQUE"
+            }
+            /// Optional. Background transparency mode for generated images.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ImageConfig/background`.
+            public var background: Components.Schemas.ImageConfig.BackgroundPayload?
             /// Optional. Specifies the size of generated images. Supported values are `512`, `1K`,
             /// `2K`, `4K`. If not specified, the model will use default value `1K`.
             ///
             /// - Remark: Generated from `#/components/schemas/ImageConfig/imageSize`.
             public var imageSize: Swift.String?
+            /// Optional. Optional image task. If not set, the model decides what to do from the
+            /// prompt and input images.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ImageConfig/task`.
+            @frozen public enum TaskPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case taskUnspecified = "TASK_UNSPECIFIED"
+                case upscale = "UPSCALE"
+                case svgLayering = "SVG_LAYERING"
+            }
+            /// Optional. Optional image task. If not set, the model decides what to do from the
+            /// prompt and input images.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ImageConfig/task`.
+            public var task: Components.Schemas.ImageConfig.TaskPayload?
             /// Creates a new `ImageConfig`.
             ///
             /// - Parameters:
             ///   - aspectRatio: Optional. The aspect ratio of the image to generate. Supported aspect ratios: `1:1`,
+            ///   - background: Optional. Background transparency mode for generated images.
             ///   - imageSize: Optional. Specifies the size of generated images. Supported values are `512`, `1K`,
+            ///   - task: Optional. Optional image task. If not set, the model decides what to do from the
             public init(
                 aspectRatio: Swift.String? = nil,
-                imageSize: Swift.String? = nil
+                background: Components.Schemas.ImageConfig.BackgroundPayload? = nil,
+                imageSize: Swift.String? = nil,
+                task: Components.Schemas.ImageConfig.TaskPayload? = nil
             ) {
                 self.aspectRatio = aspectRatio
+                self.background = background
                 self.imageSize = imageSize
+                self.task = task
             }
             public enum CodingKeys: String, CodingKey {
                 case aspectRatio
+                case background
                 case imageSize
+                case task
+            }
+        }
+        /// Metadata describing how the model uses an input image.
+        ///
+        /// - Remark: Generated from `#/components/schemas/ImageMetadata`.
+        public struct ImageMetadata: Codable, Hashable, Sendable {
+            /// Optional. How the model uses this image.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ImageMetadata/referenceType`.
+            @frozen public enum ReferenceTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case referenceTypeUnspecified = "REFERENCE_TYPE_UNSPECIFIED"
+                case baseImage = "BASE_IMAGE"
+                case mask = "MASK"
+            }
+            /// Optional. How the model uses this image.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ImageMetadata/referenceType`.
+            public var referenceType: Components.Schemas.ImageMetadata.ReferenceTypePayload?
+            /// Creates a new `ImageMetadata`.
+            ///
+            /// - Parameters:
+            ///   - referenceType: Optional. How the model uses this image.
+            public init(referenceType: Components.Schemas.ImageMetadata.ReferenceTypePayload? = nil) {
+                self.referenceType = referenceType
+            }
+            public enum CodingKeys: String, CodingKey {
+                case referenceType
             }
         }
         /// Configuration for image output format.
@@ -9316,6 +11307,7 @@ extension Components {
             @frozen public enum MimeTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case mimeTypeUnspecified = "MIME_TYPE_UNSPECIFIED"
                 case imageJpeg = "IMAGE_JPEG"
+                case imagePng = "IMAGE_PNG"
             }
             /// Optional. The MIME type of the image output.
             ///
@@ -10211,7 +12203,7 @@ extension Components {
                 case nextPageToken
             }
         }
-        /// Response for `ListEnvironments`.
+        /// Response for listing environments.
         ///
         /// - Remark: Generated from `#/components/schemas/ListEnvironmentsResponse`.
         public struct ListEnvironmentsResponse: Codable, Hashable, Sendable {
@@ -10466,6 +12458,102 @@ extension Components {
                 case tunedModels
             }
         }
+        /// Usage metadata about response(s).
+        ///
+        /// - Remark: Generated from `#/components/schemas/LiveUsageMetadata`.
+        public struct LiveUsageMetadata: Codable, Hashable, Sendable {
+            /// Output only. List of modalities of the cached content in the request input.
+            ///
+            /// - Remark: Generated from `#/components/schemas/LiveUsageMetadata/cacheTokensDetails`.
+            public var cacheTokensDetails: [Components.Schemas.ModalityTokenCount]?
+            /// Number of tokens in the cached part of the prompt (the cached content)
+            ///
+            /// - Remark: Generated from `#/components/schemas/LiveUsageMetadata/cachedContentTokenCount`.
+            public var cachedContentTokenCount: Swift.Int32?
+            /// Output only. Number of tokens in the prompt. When `cached_content` is set, this is
+            /// still the total effective prompt size meaning this includes the number of
+            /// tokens in the cached content.
+            ///
+            /// - Remark: Generated from `#/components/schemas/LiveUsageMetadata/promptTokenCount`.
+            public var promptTokenCount: Swift.Int32?
+            /// Output only. List of modalities that were processed in the request input.
+            ///
+            /// - Remark: Generated from `#/components/schemas/LiveUsageMetadata/promptTokensDetails`.
+            public var promptTokensDetails: [Components.Schemas.ModalityTokenCount]?
+            /// Output only. Total number of tokens across all the generated response candidates.
+            ///
+            /// - Remark: Generated from `#/components/schemas/LiveUsageMetadata/responseTokenCount`.
+            public var responseTokenCount: Swift.Int32?
+            /// Output only. List of modalities that were returned in the response.
+            ///
+            /// - Remark: Generated from `#/components/schemas/LiveUsageMetadata/responseTokensDetails`.
+            public var responseTokensDetails: [Components.Schemas.ModalityTokenCount]?
+            /// Output only. Number of tokens of thoughts for thinking models.
+            ///
+            /// - Remark: Generated from `#/components/schemas/LiveUsageMetadata/thoughtsTokenCount`.
+            public var thoughtsTokenCount: Swift.Int32?
+            /// Output only. Number of tokens present in tool-use prompt(s).
+            ///
+            /// - Remark: Generated from `#/components/schemas/LiveUsageMetadata/toolUsePromptTokenCount`.
+            public var toolUsePromptTokenCount: Swift.Int32?
+            /// Output only. List of modalities that were processed for tool-use request inputs.
+            ///
+            /// - Remark: Generated from `#/components/schemas/LiveUsageMetadata/toolUsePromptTokensDetails`.
+            public var toolUsePromptTokensDetails: [Components.Schemas.ModalityTokenCount]?
+            /// Output only. Total token count for the generation request (prompt + response
+            /// candidates).
+            ///
+            /// - Remark: Generated from `#/components/schemas/LiveUsageMetadata/totalTokenCount`.
+            public var totalTokenCount: Swift.Int32?
+            /// Creates a new `LiveUsageMetadata`.
+            ///
+            /// - Parameters:
+            ///   - cacheTokensDetails: Output only. List of modalities of the cached content in the request input.
+            ///   - cachedContentTokenCount: Number of tokens in the cached part of the prompt (the cached content)
+            ///   - promptTokenCount: Output only. Number of tokens in the prompt. When `cached_content` is set, this is
+            ///   - promptTokensDetails: Output only. List of modalities that were processed in the request input.
+            ///   - responseTokenCount: Output only. Total number of tokens across all the generated response candidates.
+            ///   - responseTokensDetails: Output only. List of modalities that were returned in the response.
+            ///   - thoughtsTokenCount: Output only. Number of tokens of thoughts for thinking models.
+            ///   - toolUsePromptTokenCount: Output only. Number of tokens present in tool-use prompt(s).
+            ///   - toolUsePromptTokensDetails: Output only. List of modalities that were processed for tool-use request inputs.
+            ///   - totalTokenCount: Output only. Total token count for the generation request (prompt + response
+            public init(
+                cacheTokensDetails: [Components.Schemas.ModalityTokenCount]? = nil,
+                cachedContentTokenCount: Swift.Int32? = nil,
+                promptTokenCount: Swift.Int32? = nil,
+                promptTokensDetails: [Components.Schemas.ModalityTokenCount]? = nil,
+                responseTokenCount: Swift.Int32? = nil,
+                responseTokensDetails: [Components.Schemas.ModalityTokenCount]? = nil,
+                thoughtsTokenCount: Swift.Int32? = nil,
+                toolUsePromptTokenCount: Swift.Int32? = nil,
+                toolUsePromptTokensDetails: [Components.Schemas.ModalityTokenCount]? = nil,
+                totalTokenCount: Swift.Int32? = nil
+            ) {
+                self.cacheTokensDetails = cacheTokensDetails
+                self.cachedContentTokenCount = cachedContentTokenCount
+                self.promptTokenCount = promptTokenCount
+                self.promptTokensDetails = promptTokensDetails
+                self.responseTokenCount = responseTokenCount
+                self.responseTokensDetails = responseTokensDetails
+                self.thoughtsTokenCount = thoughtsTokenCount
+                self.toolUsePromptTokenCount = toolUsePromptTokenCount
+                self.toolUsePromptTokensDetails = toolUsePromptTokensDetails
+                self.totalTokenCount = totalTokenCount
+            }
+            public enum CodingKeys: String, CodingKey {
+                case cacheTokensDetails
+                case cachedContentTokenCount
+                case promptTokenCount
+                case promptTokensDetails
+                case responseTokenCount
+                case responseTokensDetails
+                case thoughtsTokenCount
+                case toolUsePromptTokenCount
+                case toolUsePromptTokensDetails
+                case totalTokenCount
+            }
+        }
         /// Logprobs Result
         ///
         /// - Remark: Generated from `#/components/schemas/LogprobsResult`.
@@ -10707,149 +12795,33 @@ extension Components {
                 case video
             }
         }
-        /// The base unit of structured text.
+        /// Media resolution for tokenization.
         ///
-        /// A `Message` includes an `author` and the `content` of
-        /// the `Message`.
-        ///
-        /// The `author` is used to tag messages when they are fed to the
-        /// model as text.
-        ///
-        /// - Remark: Generated from `#/components/schemas/Message`.
-        public struct Message: Codable, Hashable, Sendable {
-            /// Optional. The author of this Message.
+        /// - Remark: Generated from `#/components/schemas/MediaResolution`.
+        public struct MediaResolution: Codable, Hashable, Sendable {
+            /// The tokenization quality used for given media.
             ///
-            /// This serves as a key for tagging
-            /// the content of this Message when it is fed to the model as text.
-            ///
-            /// The author can be any alphanumeric string.
-            ///
-            /// - Remark: Generated from `#/components/schemas/Message/author`.
-            public var author: Swift.String?
-            /// Output only. Citation information for model-generated `content` in this `Message`.
-            ///
-            /// If this `Message` was generated as output from the model, this field may be
-            /// populated with attribution information for any text included in the
-            /// `content`. This field is used only on output.
-            ///
-            /// - Remark: Generated from `#/components/schemas/Message/citationMetadata`.
-            public struct CitationMetadataPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/Message/citationMetadata/value1`.
-                public var value1: Components.Schemas.CitationMetadata
-                /// Creates a new `CitationMetadataPayload`.
-                ///
-                /// - Parameters:
-                ///   - value1:
-                public init(value1: Components.Schemas.CitationMetadata) {
-                    self.value1 = value1
-                }
-                public init(from decoder: any Swift.Decoder) throws {
-                    self.value1 = try .init(from: decoder)
-                }
-                public func encode(to encoder: any Swift.Encoder) throws {
-                    try self.value1.encode(to: encoder)
-                }
+            /// - Remark: Generated from `#/components/schemas/MediaResolution/level`.
+            @frozen public enum LevelPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case mediaResolutionUnspecified = "MEDIA_RESOLUTION_UNSPECIFIED"
+                case mediaResolutionLow = "MEDIA_RESOLUTION_LOW"
+                case mediaResolutionMedium = "MEDIA_RESOLUTION_MEDIUM"
+                case mediaResolutionHigh = "MEDIA_RESOLUTION_HIGH"
+                case mediaResolutionUltraHigh = "MEDIA_RESOLUTION_ULTRA_HIGH"
             }
-            /// Output only. Citation information for model-generated `content` in this `Message`.
+            /// The tokenization quality used for given media.
             ///
-            /// If this `Message` was generated as output from the model, this field may be
-            /// populated with attribution information for any text included in the
-            /// `content`. This field is used only on output.
-            ///
-            /// - Remark: Generated from `#/components/schemas/Message/citationMetadata`.
-            public var citationMetadata: Components.Schemas.Message.CitationMetadataPayload?
-            /// Required. The text content of the structured `Message`.
-            ///
-            /// - Remark: Generated from `#/components/schemas/Message/content`.
-            public var content: Swift.String
-            /// Creates a new `Message`.
+            /// - Remark: Generated from `#/components/schemas/MediaResolution/level`.
+            public var level: Components.Schemas.MediaResolution.LevelPayload?
+            /// Creates a new `MediaResolution`.
             ///
             /// - Parameters:
-            ///   - author: Optional. The author of this Message.
-            ///   - citationMetadata: Output only. Citation information for model-generated `content` in this `Message`.
-            ///   - content: Required. The text content of the structured `Message`.
-            public init(
-                author: Swift.String? = nil,
-                citationMetadata: Components.Schemas.Message.CitationMetadataPayload? = nil,
-                content: Swift.String
-            ) {
-                self.author = author
-                self.citationMetadata = citationMetadata
-                self.content = content
+            ///   - level: The tokenization quality used for given media.
+            public init(level: Components.Schemas.MediaResolution.LevelPayload? = nil) {
+                self.level = level
             }
             public enum CodingKeys: String, CodingKey {
-                case author
-                case citationMetadata
-                case content
-            }
-        }
-        /// All of the structured input text passed to the model as a prompt.
-        ///
-        /// A `MessagePrompt` contains a structured set of fields that provide context
-        /// for the conversation, examples of user input/model output message pairs that
-        /// prime the model to respond in different ways, and the conversation history
-        /// or list of messages representing the alternating turns of the conversation
-        /// between the user and the model.
-        ///
-        /// - Remark: Generated from `#/components/schemas/MessagePrompt`.
-        public struct MessagePrompt: Codable, Hashable, Sendable {
-            /// Optional. Text that should be provided to the model first to ground the response.
-            ///
-            /// If not empty, this `context` will be given to the model first before the
-            /// `examples` and `messages`. When using a `context` be sure to provide it
-            /// with every request to maintain continuity.
-            ///
-            /// This field can be a description of your prompt to the model to help provide
-            /// context and guide the responses. Examples: "Translate the phrase from
-            /// English to French." or "Given a statement, classify the sentiment as happy,
-            /// sad or neutral."
-            ///
-            /// Anything included in this field will take precedence over message history
-            /// if the total input size exceeds the model's `input_token_limit` and the
-            /// input request is truncated.
-            ///
-            /// - Remark: Generated from `#/components/schemas/MessagePrompt/context`.
-            public var context: Swift.String?
-            /// Optional. Examples of what the model should generate.
-            ///
-            /// This includes both user input and the response that the model should
-            /// emulate.
-            ///
-            /// These `examples` are treated identically to conversation messages except
-            /// that they take precedence over the history in `messages`:
-            /// If the total input size exceeds the model's `input_token_limit` the input
-            /// will be truncated. Items will be dropped from `messages` before `examples`.
-            ///
-            /// - Remark: Generated from `#/components/schemas/MessagePrompt/examples`.
-            public var examples: [Components.Schemas.Example]?
-            /// Required. A snapshot of the recent conversation history sorted chronologically.
-            ///
-            /// Turns alternate between two authors.
-            ///
-            /// If the total input size exceeds the model's `input_token_limit` the input
-            /// will be truncated: The oldest items will be dropped from `messages`.
-            ///
-            /// - Remark: Generated from `#/components/schemas/MessagePrompt/messages`.
-            public var messages: [Components.Schemas.Message]
-            /// Creates a new `MessagePrompt`.
-            ///
-            /// - Parameters:
-            ///   - context: Optional. Text that should be provided to the model first to ground the response.
-            ///   - examples: Optional. Examples of what the model should generate.
-            ///   - messages: Required. A snapshot of the recent conversation history sorted chronologically.
-            public init(
-                context: Swift.String? = nil,
-                examples: [Components.Schemas.Example]? = nil,
-                messages: [Components.Schemas.Message]
-            ) {
-                self.context = context
-                self.examples = examples
-                self.messages = messages
-            }
-            public enum CodingKeys: String, CodingKey {
-                case context
-                case examples
-                case messages
+                case level
             }
         }
         /// User provided filter to limit retrieval based on `Chunk` or `Document` level
@@ -11351,6 +13323,32 @@ extension Components {
         ///
         /// - Remark: Generated from `#/components/schemas/Part`.
         public struct Part: Codable, Hashable, Sendable {
+            /// Optional. Audio metadata. The metadata should only be specified while the audio
+            /// data is presented in inline_data or file_data.
+            ///
+            /// - Remark: Generated from `#/components/schemas/Part/audioMetadata`.
+            public struct AudioMetadataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/Part/audioMetadata/value1`.
+                public var value1: Components.Schemas.AudioMetadata
+                /// Creates a new `AudioMetadataPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.AudioMetadata) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Audio metadata. The metadata should only be specified while the audio
+            /// data is presented in inline_data or file_data.
+            ///
+            /// - Remark: Generated from `#/components/schemas/Part/audioMetadata`.
+            public var audioMetadata: Components.Schemas.Part.AudioMetadataPayload?
             /// Optional. Audio (input or output) transcription.
             /// This is only set when this Part contains audio data.
             ///
@@ -11401,6 +13399,32 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/Part/codeExecutionResult`.
             public var codeExecutionResult: Components.Schemas.Part.CodeExecutionResultPayload?
+            /// Optional. Document metadata. The metadata should only be specified while the
+            /// document data is presented in inline_data or file_data.
+            ///
+            /// - Remark: Generated from `#/components/schemas/Part/documentMetadata`.
+            public struct DocumentMetadataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/Part/documentMetadata/value1`.
+                public var value1: Components.Schemas.DocumentMetadata
+                /// Creates a new `DocumentMetadataPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.DocumentMetadata) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Document metadata. The metadata should only be specified while the
+            /// document data is presented in inline_data or file_data.
+            ///
+            /// - Remark: Generated from `#/components/schemas/Part/documentMetadata`.
+            public var documentMetadata: Components.Schemas.Part.DocumentMetadataPayload?
             /// Code generated by the model that is meant to be executed.
             ///
             /// - Remark: Generated from `#/components/schemas/Part/executableCode`.
@@ -11507,6 +13531,32 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/Part/functionResponse`.
             public var functionResponse: Components.Schemas.Part.FunctionResponsePayload?
+            /// Optional. Metadata describing how the model uses an input image. Only valid on parts
+            /// that contain an image.
+            ///
+            /// - Remark: Generated from `#/components/schemas/Part/imageMetadata`.
+            public struct ImageMetadataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/Part/imageMetadata/value1`.
+                public var value1: Components.Schemas.ImageMetadata
+                /// Creates a new `ImageMetadataPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.ImageMetadata) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Metadata describing how the model uses an input image. Only valid on parts
+            /// that contain an image.
+            ///
+            /// - Remark: Generated from `#/components/schemas/Part/imageMetadata`.
+            public var imageMetadata: Components.Schemas.Part.ImageMetadataPayload?
             /// Inline media bytes.
             ///
             /// - Remark: Generated from `#/components/schemas/Part/inlineData`.
@@ -11627,6 +13677,32 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/Part/speechMetadata`.
             public var speechMetadata: Components.Schemas.Part.SpeechMetadataPayload?
+            /// Optional. Spreadsheet metadata. The metadata should only be specified while the
+            /// spreadsheet data is presented in inline_data or file_data.
+            ///
+            /// - Remark: Generated from `#/components/schemas/Part/spreadsheetMetadata`.
+            public struct SpreadsheetMetadataPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/Part/spreadsheetMetadata/value1`.
+                public var value1: Components.Schemas.SpreadsheetMetadata
+                /// Creates a new `SpreadsheetMetadataPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.SpreadsheetMetadata) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Optional. Spreadsheet metadata. The metadata should only be specified while the
+            /// spreadsheet data is presented in inline_data or file_data.
+            ///
+            /// - Remark: Generated from `#/components/schemas/Part/spreadsheetMetadata`.
+            public var spreadsheetMetadata: Components.Schemas.Part.SpreadsheetMetadataPayload?
             /// Inline text.
             ///
             /// - Remark: Generated from `#/components/schemas/Part/text`.
@@ -11725,17 +13801,21 @@ extension Components {
             /// Creates a new `Part`.
             ///
             /// - Parameters:
+            ///   - audioMetadata: Optional. Audio metadata. The metadata should only be specified while the audio
             ///   - audioTranscription: Optional. Audio (input or output) transcription.
             ///   - codeExecutionResult: Result of executing the `ExecutableCode`.
+            ///   - documentMetadata: Optional. Document metadata. The metadata should only be specified while the
             ///   - executableCode: Code generated by the model that is meant to be executed.
             ///   - fileData: URI based data.
             ///   - functionCall: A predicted `FunctionCall` returned from the model that contains
             ///   - functionResponse: The result output of a `FunctionCall` that contains a string
+            ///   - imageMetadata: Optional. Metadata describing how the model uses an input image. Only valid on parts
             ///   - inlineData: Inline media bytes.
             ///   - mediaProcessing: Optional. How the model processes this part's media for understanding.
             ///   - mediaResolution: Optional. Media resolution for the input media.
             ///   - partMetadata: Custom metadata associated with the Part.
             ///   - speechMetadata: Optional. Metadata applied to text parts to customize how they should be spoken or
+            ///   - spreadsheetMetadata: Optional. Spreadsheet metadata. The metadata should only be specified while the
             ///   - text: Inline text.
             ///   - thought: Optional. Indicates if the part is thought from the model.
             ///   - thoughtSignature: Optional. An opaque signature for the thought so it can be reused in subsequent
@@ -11743,17 +13823,21 @@ extension Components {
             ///   - toolResponse: The output from a server-side `ToolCall` execution. This field is
             ///   - videoMetadata: Optional. Video metadata. The metadata should only be specified while the video
             public init(
+                audioMetadata: Components.Schemas.Part.AudioMetadataPayload? = nil,
                 audioTranscription: Components.Schemas.Part.AudioTranscriptionPayload? = nil,
                 codeExecutionResult: Components.Schemas.Part.CodeExecutionResultPayload? = nil,
+                documentMetadata: Components.Schemas.Part.DocumentMetadataPayload? = nil,
                 executableCode: Components.Schemas.Part.ExecutableCodePayload? = nil,
                 fileData: Components.Schemas.Part.FileDataPayload? = nil,
                 functionCall: Components.Schemas.Part.FunctionCallPayload? = nil,
                 functionResponse: Components.Schemas.Part.FunctionResponsePayload? = nil,
+                imageMetadata: Components.Schemas.Part.ImageMetadataPayload? = nil,
                 inlineData: Components.Schemas.Part.InlineDataPayload? = nil,
                 mediaProcessing: Components.Schemas.Part.MediaProcessingPayload? = nil,
                 mediaResolution: Components.Schemas.Part.MediaResolutionPayload? = nil,
                 partMetadata: Components.Schemas.Part.PartMetadataPayload? = nil,
                 speechMetadata: Components.Schemas.Part.SpeechMetadataPayload? = nil,
+                spreadsheetMetadata: Components.Schemas.Part.SpreadsheetMetadataPayload? = nil,
                 text: Swift.String? = nil,
                 thought: Swift.Bool? = nil,
                 thoughtSignature: OpenAPIRuntime.Base64EncodedData? = nil,
@@ -11761,17 +13845,21 @@ extension Components {
                 toolResponse: Components.Schemas.Part.ToolResponsePayload? = nil,
                 videoMetadata: Components.Schemas.Part.VideoMetadataPayload? = nil
             ) {
+                self.audioMetadata = audioMetadata
                 self.audioTranscription = audioTranscription
                 self.codeExecutionResult = codeExecutionResult
+                self.documentMetadata = documentMetadata
                 self.executableCode = executableCode
                 self.fileData = fileData
                 self.functionCall = functionCall
                 self.functionResponse = functionResponse
+                self.imageMetadata = imageMetadata
                 self.inlineData = inlineData
                 self.mediaProcessing = mediaProcessing
                 self.mediaResolution = mediaResolution
                 self.partMetadata = partMetadata
                 self.speechMetadata = speechMetadata
+                self.spreadsheetMetadata = spreadsheetMetadata
                 self.text = text
                 self.thought = thought
                 self.thoughtSignature = thoughtSignature
@@ -11780,17 +13868,21 @@ extension Components {
                 self.videoMetadata = videoMetadata
             }
             public enum CodingKeys: String, CodingKey {
+                case audioMetadata
                 case audioTranscription
                 case codeExecutionResult
+                case documentMetadata
                 case executableCode
                 case fileData
                 case functionCall
                 case functionResponse
+                case imageMetadata
                 case inlineData
                 case mediaProcessing
                 case mediaResolution
                 case partMetadata
                 case speechMetadata
+                case spreadsheetMetadata
                 case text
                 case thought
                 case thoughtSignature
@@ -12233,6 +14325,40 @@ extension Components {
                 case predictions
             }
         }
+        /// Config for proactivity features.
+        ///
+        /// - Remark: Generated from `#/components/schemas/ProactivityConfig`.
+        public struct ProactivityConfig: Codable, Hashable, Sendable {
+            /// Optional. If enabled, the model can reject responding to the last prompt. For
+            /// example, this allows the model to ignore out of context speech or to stay
+            /// silent if the user did not make a request, yet.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ProactivityConfig/proactiveAudio`.
+            public var proactiveAudio: Swift.Bool?
+            /// Optional. If enabled, the system might trigger a generation on each received image.
+            /// This requires that `proactive_audio` is enabled. The rate of
+            /// generation depends on the rate of incoming images and can cause a
+            /// significant increase in cost.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ProactivityConfig/proactiveVideo`.
+            public var proactiveVideo: Swift.Bool?
+            /// Creates a new `ProactivityConfig`.
+            ///
+            /// - Parameters:
+            ///   - proactiveAudio: Optional. If enabled, the model can reject responding to the last prompt. For
+            ///   - proactiveVideo: Optional. If enabled, the system might trigger a generation on each received image.
+            public init(
+                proactiveAudio: Swift.Bool? = nil,
+                proactiveVideo: Swift.Bool? = nil
+            ) {
+                self.proactiveAudio = proactiveAudio
+                self.proactiveVideo = proactiveVideo
+            }
+            public enum CodingKeys: String, CodingKey {
+                case proactiveAudio
+                case proactiveVideo
+            }
+        }
         /// A set of the feedback metadata the prompt specified in
         /// `GenerateContentRequest.content`.
         ///
@@ -12411,6 +14537,34 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case files
+            }
+        }
+        /// Request-level prefix caching controls.
+        ///
+        /// - Remark: Generated from `#/components/schemas/RequestCacheControl`.
+        public struct RequestCacheControl: Codable, Hashable, Sendable {
+            /// Required. Request-level prefix caching mode. Omitting `cache_control` applies the
+            /// project or platform default.
+            ///
+            /// - Remark: Generated from `#/components/schemas/RequestCacheControl/mode`.
+            @frozen public enum ModePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case modeUnspecified = "MODE_UNSPECIFIED"
+                case off = "OFF"
+            }
+            /// Required. Request-level prefix caching mode. Omitting `cache_control` applies the
+            /// project or platform default.
+            ///
+            /// - Remark: Generated from `#/components/schemas/RequestCacheControl/mode`.
+            public var mode: Components.Schemas.RequestCacheControl.ModePayload
+            /// Creates a new `RequestCacheControl`.
+            ///
+            /// - Parameters:
+            ///   - mode: Required. Request-level prefix caching mode. Omitting `cache_control` applies the
+            public init(mode: Components.Schemas.RequestCacheControl.ModePayload) {
+                self.mode = mode
+            }
+            public enum CodingKeys: String, CodingKey {
+                case mode
             }
         }
         /// Configuration for the response output format. This is a flat object
@@ -13762,6 +15916,44 @@ extension Components {
                 case handle
             }
         }
+        /// Update of the session resumption state.
+        ///
+        /// Only sent if `BidiGenerateContentSetup.session_resumption` was set.
+        ///
+        /// - Remark: Generated from `#/components/schemas/SessionResumptionUpdate`.
+        public struct SessionResumptionUpdate: Codable, Hashable, Sendable {
+            /// New handle that represents a state that can be resumed. Empty if
+            /// `resumable`=false.
+            ///
+            /// - Remark: Generated from `#/components/schemas/SessionResumptionUpdate/newHandle`.
+            public var newHandle: Swift.String?
+            /// True if the current session can be resumed at this point.
+            ///
+            /// Resumption is not possible at some points in the session. For example, when
+            /// the model is executing function calls or generating. Resuming the session
+            /// (using a previous session token) in such a state will result in some data
+            /// loss. In these cases, `new_handle` will be empty and `resumable` will be
+            /// false.
+            ///
+            /// - Remark: Generated from `#/components/schemas/SessionResumptionUpdate/resumable`.
+            public var resumable: Swift.Bool?
+            /// Creates a new `SessionResumptionUpdate`.
+            ///
+            /// - Parameters:
+            ///   - newHandle: New handle that represents a state that can be resumed. Empty if
+            ///   - resumable: True if the current session can be resumed at this point.
+            public init(
+                newHandle: Swift.String? = nil,
+                resumable: Swift.Bool? = nil
+            ) {
+                self.newHandle = newHandle
+                self.resumable = resumable
+            }
+            public enum CodingKeys: String, CodingKey {
+                case newHandle
+                case resumable
+            }
+        }
         /// The SlidingWindow method operates by discarding content at the beginning of
         /// the context window. The resulting context will always begin at the start of
         /// a USER role turn. System instructions and any
@@ -13848,6 +16040,75 @@ extension Components {
                 case source
                 case target
                 case _type = "type"
+            }
+        }
+        /// Metadata about the input source used for generating this audio chunk.
+        ///
+        /// - Remark: Generated from `#/components/schemas/SourceMetadata`.
+        public struct SourceMetadata: Codable, Hashable, Sendable {
+            /// Weighted prompts for generating this audio chunk.
+            ///
+            /// - Remark: Generated from `#/components/schemas/SourceMetadata/clientContent`.
+            public struct ClientContentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SourceMetadata/clientContent/value1`.
+                public var value1: Components.Schemas.BidiGenerateMusicClientContent
+                /// Creates a new `ClientContentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateMusicClientContent) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Weighted prompts for generating this audio chunk.
+            ///
+            /// - Remark: Generated from `#/components/schemas/SourceMetadata/clientContent`.
+            public var clientContent: Components.Schemas.SourceMetadata.ClientContentPayload?
+            /// Music generation config for generating this audio chunk.
+            ///
+            /// - Remark: Generated from `#/components/schemas/SourceMetadata/musicGenerationConfig`.
+            public struct MusicGenerationConfigPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SourceMetadata/musicGenerationConfig/value1`.
+                public var value1: Components.Schemas.BidiGenerateMusicGenerationConfig
+                /// Creates a new `MusicGenerationConfigPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                public init(value1: Components.Schemas.BidiGenerateMusicGenerationConfig) {
+                    self.value1 = value1
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    self.value1 = try .init(from: decoder)
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try self.value1.encode(to: encoder)
+                }
+            }
+            /// Music generation config for generating this audio chunk.
+            ///
+            /// - Remark: Generated from `#/components/schemas/SourceMetadata/musicGenerationConfig`.
+            public var musicGenerationConfig: Components.Schemas.SourceMetadata.MusicGenerationConfigPayload?
+            /// Creates a new `SourceMetadata`.
+            ///
+            /// - Parameters:
+            ///   - clientContent: Weighted prompts for generating this audio chunk.
+            ///   - musicGenerationConfig: Music generation config for generating this audio chunk.
+            public init(
+                clientContent: Components.Schemas.SourceMetadata.ClientContentPayload? = nil,
+                musicGenerationConfig: Components.Schemas.SourceMetadata.MusicGenerationConfigPayload? = nil
+            ) {
+                self.clientContent = clientContent
+                self.musicGenerationConfig = musicGenerationConfig
+            }
+            public enum CodingKeys: String, CodingKey {
+                case clientContent
+                case musicGenerationConfig
             }
         }
         /// The configuration for a single speaker in a multi speaker setup.
@@ -13941,6 +16202,19 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/SpeechConfig/multiSpeakerVoiceConfig`.
             public var multiSpeakerVoiceConfig: Components.Schemas.SpeechConfig.MultiSpeakerVoiceConfigPayload?
+            /// Optional. Controls text normalization before speech synthesis.
+            ///
+            /// - Remark: Generated from `#/components/schemas/SpeechConfig/textNormalization`.
+            @frozen public enum TextNormalizationPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case textNormalizationUnspecified = "TEXT_NORMALIZATION_UNSPECIFIED"
+                case auto = "AUTO"
+                case enabled = "ENABLED"
+                case disabled = "DISABLED"
+            }
+            /// Optional. Controls text normalization before speech synthesis.
+            ///
+            /// - Remark: Generated from `#/components/schemas/SpeechConfig/textNormalization`.
+            public var textNormalization: Components.Schemas.SpeechConfig.TextNormalizationPayload?
             /// The configuration in case of single-voice output.
             ///
             /// - Remark: Generated from `#/components/schemas/SpeechConfig/voiceConfig`.
@@ -13970,19 +16244,23 @@ extension Components {
             /// - Parameters:
             ///   - languageCode: Optional. The IETF [BCP-47](https://www.rfc-editor.org/rfc/bcp/bcp47.txt) language
             ///   - multiSpeakerVoiceConfig: Optional. The configuration for the multi-speaker setup.
+            ///   - textNormalization: Optional. Controls text normalization before speech synthesis.
             ///   - voiceConfig: The configuration in case of single-voice output.
             public init(
                 languageCode: Swift.String? = nil,
                 multiSpeakerVoiceConfig: Components.Schemas.SpeechConfig.MultiSpeakerVoiceConfigPayload? = nil,
+                textNormalization: Components.Schemas.SpeechConfig.TextNormalizationPayload? = nil,
                 voiceConfig: Components.Schemas.SpeechConfig.VoiceConfigPayload? = nil
             ) {
                 self.languageCode = languageCode
                 self.multiSpeakerVoiceConfig = multiSpeakerVoiceConfig
+                self.textNormalization = textNormalization
                 self.voiceConfig = voiceConfig
             }
             public enum CodingKeys: String, CodingKey {
                 case languageCode
                 case multiSpeakerVoiceConfig
+                case textNormalization
                 case voiceConfig
             }
         }
@@ -14013,6 +16291,62 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case speaker
                 case style
+            }
+        }
+        /// Metadata describes the input spreadsheet content.
+        /// Set this in `Part.spreadsheet_metadata` or
+        /// `FunctionResponsePart.spreadsheet_metadata` when `inline_data` or
+        /// `file_data` contains a spreadsheet to configure static spreadsheet
+        /// preprocessing.
+        ///
+        /// - Remark: Generated from `#/components/schemas/SpreadsheetMetadata`.
+        public struct SpreadsheetMetadata: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SpreadsheetMetadata/ContentLayersPayload`.
+            @frozen public enum ContentLayersPayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case contentLayerUnspecified = "CONTENT_LAYER_UNSPECIFIED"
+                case data = "DATA"
+                case formulas = "FORMULAS"
+                case visual = "VISUAL"
+            }
+            /// Optional. Content layers to return.
+            /// If empty, defaults to [DATA, FORMULAS] when SpreadsheetMetadata is set.
+            ///
+            /// - Remark: Generated from `#/components/schemas/SpreadsheetMetadata/contentLayers`.
+            public typealias ContentLayersPayload = [Components.Schemas.SpreadsheetMetadata.ContentLayersPayloadPayload]
+            /// Optional. Content layers to return.
+            /// If empty, defaults to [DATA, FORMULAS] when SpreadsheetMetadata is set.
+            ///
+            /// - Remark: Generated from `#/components/schemas/SpreadsheetMetadata/contentLayers`.
+            public var contentLayers: Components.Schemas.SpreadsheetMetadata.ContentLayersPayload?
+            /// Optional. The 1-indexed index of the sheet to extract, in workbook order.
+            /// If not set, all sheets are extracted.
+            ///
+            /// - Remark: Generated from `#/components/schemas/SpreadsheetMetadata/sheetIndex`.
+            public var sheetIndex: Swift.Int32?
+            /// Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10").
+            /// If not set, the full occupied area of the sheet is used.
+            ///
+            /// - Remark: Generated from `#/components/schemas/SpreadsheetMetadata/visibleCells`.
+            public var visibleCells: Swift.String?
+            /// Creates a new `SpreadsheetMetadata`.
+            ///
+            /// - Parameters:
+            ///   - contentLayers: Optional. Content layers to return.
+            ///   - sheetIndex: Optional. The 1-indexed index of the sheet to extract, in workbook order.
+            ///   - visibleCells: Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10").
+            public init(
+                contentLayers: Components.Schemas.SpreadsheetMetadata.ContentLayersPayload? = nil,
+                sheetIndex: Swift.Int32? = nil,
+                visibleCells: Swift.String? = nil
+            ) {
+                self.contentLayers = contentLayers
+                self.sheetIndex = sheetIndex
+                self.visibleCells = visibleCells
+            }
+            public enum CodingKeys: String, CodingKey {
+                case contentLayers
+                case sheetIndex
+                case visibleCells
             }
         }
         /// The `Status` type defines a logical error model that is suitable for
@@ -14342,6 +16676,7 @@ extension Components {
                 case low = "LOW"
                 case medium = "MEDIUM"
                 case high = "HIGH"
+                case xhigh = "XHIGH"
             }
             /// Optional. Controls the maximum depth of the model's internal reasoning process before
             /// it produces a response. The default value is model-dependent. Refer to the
@@ -14878,6 +17213,25 @@ extension Components {
                 case toolType
             }
         }
+        /// Wrapper for the list of tools to distinguish between:
+        /// - The list of tools being absent (no update) and
+        /// - The list of tools being empty (clear the previous list).
+        ///
+        /// - Remark: Generated from `#/components/schemas/Tools`.
+        public struct Tools: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/Tools/tools`.
+            public var tools: [Components.Schemas.Tool]?
+            /// Creates a new `Tools`.
+            ///
+            /// - Parameters:
+            ///   - tools:
+            public init(tools: [Components.Schemas.Tool]? = nil) {
+                self.tools = tools
+            }
+            public enum CodingKeys: String, CodingKey {
+                case tools
+            }
+        }
         /// Candidates with top log probabilities at each decoding step.
         ///
         /// - Remark: Generated from `#/components/schemas/TopCandidates`.
@@ -14921,7 +17275,12 @@ extension Components {
         ///
         /// - Remark: Generated from `#/components/schemas/TransferOwnershipResponse`.
         public typealias TransferOwnershipResponse = OpenAPIRuntime.OpenAPIObjectContainer
-        /// Config for translation features.
+        /// Config for real-time speech-to-speech translation.
+        ///
+        /// Supported only by the Live API (`BidiGenerateContent` /
+        /// `BidiGenerateContentConstrained` over WebSockets) with Live Translate models
+        /// such as `gemini-4-live-translate`. Not supported by unary `generateContent`,
+        /// `streamGenerateContent`, or the Batch API.
         ///
         /// - Remark: Generated from `#/components/schemas/TranslationConfig`.
         public struct TranslationConfig: Codable, Hashable, Sendable {
@@ -15847,7 +18206,6 @@ extension Components {
         /// - Remark: Generated from `#/components/schemas/V1mainMediaResolution`.
         public struct V1mainMediaResolution: Codable, Hashable, Sendable {
             /// The tokenization quality used for given media.
-            ///  for Gemini API support .
             ///
             /// - Remark: Generated from `#/components/schemas/V1mainMediaResolution/level`.
             @frozen public enum LevelPayload: String, Codable, Hashable, Sendable, CaseIterable {
@@ -15858,7 +18216,6 @@ extension Components {
                 case mediaResolutionUltraHigh = "MEDIA_RESOLUTION_ULTRA_HIGH"
             }
             /// The tokenization quality used for given media.
-            ///  for Gemini API support .
             ///
             /// - Remark: Generated from `#/components/schemas/V1mainMediaResolution/level`.
             public var level: Components.Schemas.V1mainMediaResolution.LevelPayload?
@@ -15984,6 +18341,23 @@ extension Components {
         ///
         /// - Remark: Generated from `#/components/schemas/VideoMetadata`.
         public struct VideoMetadata: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/VideoMetadata/ContentLayersPayload`.
+            @frozen public enum ContentLayersPayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case contentLayerUnspecified = "CONTENT_LAYER_UNSPECIFIED"
+                case frames = "FRAMES"
+                case audio = "AUDIO"
+                case transcript = "TRANSCRIPT"
+            }
+            /// Optional. Content layers to return.
+            /// If empty, defaults to [FRAMES, AUDIO].
+            ///
+            /// - Remark: Generated from `#/components/schemas/VideoMetadata/contentLayers`.
+            public typealias ContentLayersPayload = [Components.Schemas.VideoMetadata.ContentLayersPayloadPayload]
+            /// Optional. Content layers to return.
+            /// If empty, defaults to [FRAMES, AUDIO].
+            ///
+            /// - Remark: Generated from `#/components/schemas/VideoMetadata/contentLayers`.
+            public var contentLayers: Components.Schemas.VideoMetadata.ContentLayersPayload?
             /// Optional. The end offset of the video.
             ///
             /// - Remark: Generated from `#/components/schemas/VideoMetadata/endOffset`.
@@ -16001,22 +18375,64 @@ extension Components {
             /// Creates a new `VideoMetadata`.
             ///
             /// - Parameters:
+            ///   - contentLayers: Optional. Content layers to return.
             ///   - endOffset: Optional. The end offset of the video.
             ///   - fps: Optional. The frame rate of the video sent to the model. If not specified, the
             ///   - startOffset: Optional. The start offset of the video.
             public init(
+                contentLayers: Components.Schemas.VideoMetadata.ContentLayersPayload? = nil,
                 endOffset: Swift.String? = nil,
                 fps: Swift.Double? = nil,
                 startOffset: Swift.String? = nil
             ) {
+                self.contentLayers = contentLayers
                 self.endOffset = endOffset
                 self.fps = fps
                 self.startOffset = startOffset
             }
             public enum CodingKeys: String, CodingKey {
+                case contentLayers
                 case endOffset
                 case fps
                 case startOffset
+            }
+        }
+        /// Voice activity detected in audio stream.
+        ///
+        /// - Remark: Generated from `#/components/schemas/VoiceActivity`.
+        public struct VoiceActivity: Codable, Hashable, Sendable {
+            /// Output only. The time voice activity detected in audio time, relative to the start of
+            /// the audio stream.
+            ///
+            /// - Remark: Generated from `#/components/schemas/VoiceActivity/audioOffset`.
+            public var audioOffset: Swift.String?
+            /// Output only. The type of the VAD(voice activity detection) signal.
+            ///
+            /// - Remark: Generated from `#/components/schemas/VoiceActivity/type`.
+            @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case typeUnspecified = "TYPE_UNSPECIFIED"
+                case activityStart = "ACTIVITY_START"
+                case activityEnd = "ACTIVITY_END"
+            }
+            /// Output only. The type of the VAD(voice activity detection) signal.
+            ///
+            /// - Remark: Generated from `#/components/schemas/VoiceActivity/type`.
+            public var _type: Components.Schemas.VoiceActivity._TypePayload?
+            /// Creates a new `VoiceActivity`.
+            ///
+            /// - Parameters:
+            ///   - audioOffset: Output only. The time voice activity detected in audio time, relative to the start of
+            ///   - _type: Output only. The type of the VAD(voice activity detection) signal.
+            public init(
+                audioOffset: Swift.String? = nil,
+                _type: Components.Schemas.VoiceActivity._TypePayload? = nil
+            ) {
+                self.audioOffset = audioOffset
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case audioOffset
+                case _type = "type"
             }
         }
         /// The configuration for the voice to use.
@@ -16106,6 +18522,42 @@ extension Components {
         ///
         /// - Remark: Generated from `#/components/schemas/WebSearch`.
         public typealias WebSearch = OpenAPIRuntime.OpenAPIObjectContainer
+        /// Weighted prompt as the model input.
+        ///
+        /// - Remark: Generated from `#/components/schemas/WeightedPrompt`.
+        public struct WeightedPrompt: Codable, Hashable, Sendable {
+            /// Text prompt.
+            ///
+            /// - Remark: Generated from `#/components/schemas/WeightedPrompt/text`.
+            public var text: Swift.String?
+            /// Required. Weight of the prompt.
+            ///
+            /// The weight is used to control the relative importance of the prompt.
+            /// Higher weights are more important than lower weights.
+            ///
+            /// Weights of all weighted_prompts in this BidiGenerateMusicClientContent must
+            /// not be all 0. Weights of all weighted_prompts in this
+            /// BidiGenerateMusicClientContent message will be normalized.
+            ///
+            /// - Remark: Generated from `#/components/schemas/WeightedPrompt/weight`.
+            public var weight: Swift.Float
+            /// Creates a new `WeightedPrompt`.
+            ///
+            /// - Parameters:
+            ///   - text: Text prompt.
+            ///   - weight: Required. Weight of the prompt.
+            public init(
+                text: Swift.String? = nil,
+                weight: Swift.Float
+            ) {
+                self.text = text
+                self.weight = weight
+            }
+            public enum CodingKeys: String, CodingKey {
+                case text
+                case weight
+            }
+        }
         /// Configuration for a white space chunking algorithm [white space delimited].
         ///
         /// - Remark: Generated from `#/components/schemas/WhiteSpaceConfig`.
@@ -16185,7 +18637,7 @@ extension Components {
             case user = "user"
             case model = "model"
         }
-        /// An agent definition for the CreateAgent API.
+        /// An agent definition, used when creating an agent.
         /// This message is the target for annotation-parser-based JSON parsing.
         /// New format:
         ///   {
@@ -16249,6 +18701,56 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsAgent/description`.
             public var description: Swift.String?
+            /// Input only. The environment to provision for the agent (replaces
+            /// `base_environment`). The provisioned environment is returned in
+            /// `environment_id`.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsAgent/environment`.
+            @frozen public enum EnvironmentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/InteractionsAgent/environment/case1`.
+                case InteractionsEnvironmentConfig(Components.Schemas.InteractionsEnvironmentConfig)
+                /// - Remark: Generated from `#/components/schemas/InteractionsAgent/environment/case2`.
+                case case2(Swift.String)
+                public init(from decoder: any Swift.Decoder) throws {
+                    var errors: [any Swift.Error] = []
+                    do {
+                        self = .InteractionsEnvironmentConfig(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case2(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    switch self {
+                    case let .InteractionsEnvironmentConfig(value):
+                        try value.encode(to: encoder)
+                    case let .case2(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    }
+                }
+            }
+            /// Input only. The environment to provision for the agent (replaces
+            /// `base_environment`). The provisioned environment is returned in
+            /// `environment_id`.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsAgent/environment`.
+            public var environment: Components.Schemas.InteractionsAgent.EnvironmentPayload?
+            /// Output only. ID of the environment provisioned for this agent at create
+            /// time. Interactions with the agent run in this environment.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsAgent/environment_id`.
+            public var environmentId: Swift.String?
             /// The unique identifier for the agent.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsAgent/id`.
@@ -16257,6 +18759,11 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsAgent/system_instruction`.
             public var systemInstruction: Swift.String?
+            /// Optional template version the agent is instantiated from
+            /// (e.g. "video-agent@v1" or "video-agent@latest").
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsAgent/template`.
+            public var template: Swift.String?
             /// The tools available to the agent.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsAgent/tools`.
@@ -16268,24 +18775,33 @@ extension Components {
             ///   - baseAgent: The base agent to extend.
             ///   - baseEnvironment: The environment configuration for the agent.
             ///   - description: Agent description for developers to quickly read and understand.
+            ///   - environment: Input only. The environment to provision for the agent (replaces
+            ///   - environmentId: Output only. ID of the environment provisioned for this agent at create
             ///   - id: The unique identifier for the agent.
             ///   - systemInstruction: System instruction for the agent.
+            ///   - template: Optional template version the agent is instantiated from
             ///   - tools: The tools available to the agent.
             public init(
                 agentConfig: Components.Schemas.InteractionsAntigravityAgentConfig? = nil,
                 baseAgent: Swift.String? = nil,
                 baseEnvironment: Components.Schemas.InteractionsAgent.BaseEnvironmentPayload? = nil,
                 description: Swift.String? = nil,
+                environment: Components.Schemas.InteractionsAgent.EnvironmentPayload? = nil,
+                environmentId: Swift.String? = nil,
                 id: Swift.String? = nil,
                 systemInstruction: Swift.String? = nil,
+                template: Swift.String? = nil,
                 tools: [Components.Schemas.InteractionsAgentTool]? = nil
             ) {
                 self.agentConfig = agentConfig
                 self.baseAgent = baseAgent
                 self.baseEnvironment = baseEnvironment
                 self.description = description
+                self.environment = environment
+                self.environmentId = environmentId
                 self.id = id
                 self.systemInstruction = systemInstruction
+                self.template = template
                 self.tools = tools
             }
             public enum CodingKeys: String, CodingKey {
@@ -16293,8 +18809,11 @@ extension Components {
                 case baseAgent = "base_agent"
                 case baseEnvironment = "base_environment"
                 case description
+                case environment
+                case environmentId = "environment_id"
                 case id
                 case systemInstruction = "system_instruction"
+                case template
                 case tools
             }
         }
@@ -16305,6 +18824,93 @@ extension Components {
             case deepResearchPreview042026 = "deep-research-preview-04-2026"
             case deepResearchMaxPreview042026 = "deep-research-max-preview-04-2026"
             case antigravityPreview052026 = "antigravity-preview-05-2026"
+            case antigravityPreview092026 = "antigravity-preview-09-2026"
+        }
+        /// Reusable, versioned definition of an agent.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsAgentTemplate`.
+        public struct InteractionsAgentTemplate: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/InteractionsAgentTemplate/agent_config`.
+            public var agentConfig: Components.Schemas.InteractionsAntigravityAgentConfig?
+            /// The base agent to extend.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsAgentTemplate/base_agent`.
+            public var baseAgent: Swift.String?
+            /// Output only. Timestamp when this template version was created.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsAgentTemplate/create_time`.
+            public var createTime: Foundation.Date?
+            /// Template description for developers.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsAgentTemplate/description`.
+            public var description: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/InteractionsAgentTemplate/environment`.
+            public var environment: Components.Schemas.InteractionsEnvironmentConfig?
+            /// Input only. ID of an existing agent to create the template from. The new
+            /// template version snapshots the agent's configuration (`base_agent`,
+            /// `agent_config`, `system_instruction`, `tools`) and its `.agents/`
+            /// directory, but not `/workspace` or credentials. Only valid on create;
+            /// returns NOT_FOUND if the agent does not exist.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsAgentTemplate/from_agent`.
+            public var fromAgent: Swift.String?
+            /// User-provided ID on create (e.g. "video-agent"); returned with version
+            /// suffix (e.g. "video-agent@v1").
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsAgentTemplate/id`.
+            public var id: Swift.String?
+            /// System instruction for the agent template.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsAgentTemplate/system_instruction`.
+            public var systemInstruction: Swift.String?
+            /// The tools available to agents created from this template.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsAgentTemplate/tools`.
+            public var tools: [Components.Schemas.InteractionsAgentTool]?
+            /// Creates a new `InteractionsAgentTemplate`.
+            ///
+            /// - Parameters:
+            ///   - agentConfig:
+            ///   - baseAgent: The base agent to extend.
+            ///   - createTime: Output only. Timestamp when this template version was created.
+            ///   - description: Template description for developers.
+            ///   - environment:
+            ///   - fromAgent: Input only. ID of an existing agent to create the template from. The new
+            ///   - id: User-provided ID on create (e.g. "video-agent"); returned with version
+            ///   - systemInstruction: System instruction for the agent template.
+            ///   - tools: The tools available to agents created from this template.
+            public init(
+                agentConfig: Components.Schemas.InteractionsAntigravityAgentConfig? = nil,
+                baseAgent: Swift.String? = nil,
+                createTime: Foundation.Date? = nil,
+                description: Swift.String? = nil,
+                environment: Components.Schemas.InteractionsEnvironmentConfig? = nil,
+                fromAgent: Swift.String? = nil,
+                id: Swift.String? = nil,
+                systemInstruction: Swift.String? = nil,
+                tools: [Components.Schemas.InteractionsAgentTool]? = nil
+            ) {
+                self.agentConfig = agentConfig
+                self.baseAgent = baseAgent
+                self.createTime = createTime
+                self.description = description
+                self.environment = environment
+                self.fromAgent = fromAgent
+                self.id = id
+                self.systemInstruction = systemInstruction
+                self.tools = tools
+            }
+            public enum CodingKeys: String, CodingKey {
+                case agentConfig = "agent_config"
+                case baseAgent = "base_agent"
+                case createTime = "create_time"
+                case description
+                case environment
+                case fromAgent = "from_agent"
+                case id
+                case systemInstruction = "system_instruction"
+                case tools
+            }
         }
         /// A tool that the agent can use.
         ///
@@ -16478,6 +19084,53 @@ extension Components {
                 }
             }
         }
+        /// Decision answer for a single question.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsAnswer`.
+        @frozen public enum InteractionsAnswer: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/InteractionsAnswer/case1`.
+            case InteractionsChoiceAnswer(Components.Schemas.InteractionsChoiceAnswer)
+            /// - Remark: Generated from `#/components/schemas/InteractionsAnswer/case2`.
+            case InteractionsNoulAnswer(Components.Schemas.InteractionsNoulAnswer)
+            /// - Remark: Generated from `#/components/schemas/InteractionsAnswer/case3`.
+            case InteractionsScoreAnswer(Components.Schemas.InteractionsScoreAnswer)
+            public init(from decoder: any Swift.Decoder) throws {
+                var errors: [any Swift.Error] = []
+                do {
+                    self = .InteractionsChoiceAnswer(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
+                    self = .InteractionsNoulAnswer(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
+                    self = .InteractionsScoreAnswer(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    type: Self.self,
+                    codingPath: decoder.codingPath,
+                    errors: errors
+                )
+            }
+            public func encode(to encoder: any Swift.Encoder) throws {
+                switch self {
+                case let .InteractionsChoiceAnswer(value):
+                    try value.encode(to: encoder)
+                case let .InteractionsNoulAnswer(value):
+                    try value.encode(to: encoder)
+                case let .InteractionsScoreAnswer(value):
+                    try value.encode(to: encoder)
+                }
+            }
+        }
         /// Configuration for the Antigravity agent runtime.
         /// Provides server-side control over the agent's execution environment
         /// and tool configuration.
@@ -16580,6 +19233,51 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsAudioContent/mime_type`.
             public var mimeType: Components.Schemas.InteractionsAudioContent.MimeTypePayload?
+            /// How the model processes this audio for understanding.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsAudioContent/processing`.
+            @frozen public enum ProcessingPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/InteractionsAudioContent/processing/case1`.
+                case InteractionsAudioMediaProcessing(Components.Schemas.InteractionsAudioMediaProcessing)
+                /// - Remark: Generated from `#/components/schemas/InteractionsAudioContent/processing/case2`.
+                @frozen public enum Case2Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case _static = "static"
+                }
+                /// - Remark: Generated from `#/components/schemas/InteractionsAudioContent/processing/case2`.
+                case case2(Components.Schemas.InteractionsAudioContent.ProcessingPayload.Case2Payload)
+                public init(from decoder: any Swift.Decoder) throws {
+                    var errors: [any Swift.Error] = []
+                    do {
+                        self = .InteractionsAudioMediaProcessing(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case2(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    switch self {
+                    case let .InteractionsAudioMediaProcessing(value):
+                        try value.encode(to: encoder)
+                    case let .case2(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    }
+                }
+            }
+            /// How the model processes this audio for understanding.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsAudioContent/processing`.
+            public var processing: Components.Schemas.InteractionsAudioContent.ProcessingPayload?
             /// The sample rate of the audio.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsAudioContent/sample_rate`.
@@ -16600,6 +19298,7 @@ extension Components {
             ///   - channels: The number of audio channels.
             ///   - data: The audio content.
             ///   - mimeType: The mime type of the audio.
+            ///   - processing: How the model processes this audio for understanding.
             ///   - sampleRate: The sample rate of the audio.
             ///   - _type:
             ///   - uri: The URI of the audio.
@@ -16607,6 +19306,7 @@ extension Components {
                 channels: Swift.Int32? = nil,
                 data: OpenAPIRuntime.Base64EncodedData? = nil,
                 mimeType: Components.Schemas.InteractionsAudioContent.MimeTypePayload? = nil,
+                processing: Components.Schemas.InteractionsAudioContent.ProcessingPayload? = nil,
                 sampleRate: Swift.Int32? = nil,
                 _type: Components.Schemas.InteractionsAudioContent._TypePayload,
                 uri: Swift.String? = nil
@@ -16614,6 +19314,7 @@ extension Components {
                 self.channels = channels
                 self.data = data
                 self.mimeType = mimeType
+                self.processing = processing
                 self.sampleRate = sampleRate
                 self._type = _type
                 self.uri = uri
@@ -16622,6 +19323,7 @@ extension Components {
                 case channels
                 case data
                 case mimeType = "mime_type"
+                case processing
                 case sampleRate = "sample_rate"
                 case _type = "type"
                 case uri
@@ -16728,6 +19430,8 @@ extension Components {
                 case uri
             }
         }
+        /// - Remark: Generated from `#/components/schemas/InteractionsAudioMediaProcessing`.
+        public typealias InteractionsAudioMediaProcessing = Components.Schemas.InteractionsAudioStaticMediaProcessing
         /// Configuration for audio output format.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsAudioResponseFormat`.
@@ -16799,6 +19503,234 @@ extension Components {
                 case delivery
                 case mimeType = "mime_type"
                 case sampleRate = "sample_rate"
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/InteractionsAudioStaticMediaProcessing`.
+        public struct InteractionsAudioStaticMediaProcessing: Codable, Hashable, Sendable {
+            /// Optional. Segment end time, relative to the start of the audio stream. Specified
+            /// as a decimal number of seconds followed by an 's' suffix, e.g., "30s".
+            /// Must be positive and greater than `start_offset` if `start_offset` is
+            /// set.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsAudioStaticMediaProcessing/end_offset`.
+            public var endOffset: Swift.String?
+            /// Optional. Segment start time, relative to the start of the audio stream. Specified
+            /// as a decimal number of seconds followed by an 's' suffix, e.g., "10.5s".
+            /// Must be non-negative.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsAudioStaticMediaProcessing/start_offset`.
+            public var startOffset: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/InteractionsAudioStaticMediaProcessing/type`.
+            @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case _static = "static"
+            }
+            /// - Remark: Generated from `#/components/schemas/InteractionsAudioStaticMediaProcessing/type`.
+            public var _type: Components.Schemas.InteractionsAudioStaticMediaProcessing._TypePayload
+            /// Creates a new `InteractionsAudioStaticMediaProcessing`.
+            ///
+            /// - Parameters:
+            ///   - endOffset: Optional. Segment end time, relative to the start of the audio stream. Specified
+            ///   - startOffset: Optional. Segment start time, relative to the start of the audio stream. Specified
+            ///   - _type:
+            public init(
+                endOffset: Swift.String? = nil,
+                startOffset: Swift.String? = nil,
+                _type: Components.Schemas.InteractionsAudioStaticMediaProcessing._TypePayload
+            ) {
+                self.endOffset = endOffset
+                self.startOffset = startOffset
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case endOffset = "end_offset"
+                case startOffset = "start_offset"
+                case _type = "type"
+            }
+        }
+        /// Calibrated result for a `ChoiceQuestion`.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsChoiceAnswer`.
+        public struct InteractionsChoiceAnswer: Codable, Hashable, Sendable {
+            /// Required. Output only. The option ID with the highest probability.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsChoiceAnswer/choice`.
+            public var choice: Swift.String
+            /// Required. Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated
+            /// probability of the winning outcome:
+            /// - `NoulAnswer`: `max(noul, 1 - noul)`
+            /// - `ChoiceAnswer`: `p_max` (the probability of `choice`)
+            /// - `ScoreAnswer`: `p_max` (the highest probability in `probabilities`).
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsChoiceAnswer/confidence`.
+            public var confidence: Swift.Double
+            /// Required. Output only. Closed-world normalized probability in `[0, 1]` for each option ID.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsChoiceAnswer/probabilities`.
+            public struct ProbabilitiesPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.Double]
+                /// Creates a new `ProbabilitiesPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.Double] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Required. Output only. Closed-world normalized probability in `[0, 1]` for each option ID.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsChoiceAnswer/probabilities`.
+            public var probabilities: Components.Schemas.InteractionsChoiceAnswer.ProbabilitiesPayload
+            /// - Remark: Generated from `#/components/schemas/InteractionsChoiceAnswer/type`.
+            @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case choice = "choice"
+            }
+            /// - Remark: Generated from `#/components/schemas/InteractionsChoiceAnswer/type`.
+            public var _type: Components.Schemas.InteractionsChoiceAnswer._TypePayload
+            /// Creates a new `InteractionsChoiceAnswer`.
+            ///
+            /// - Parameters:
+            ///   - choice: Required. Output only. The option ID with the highest probability.
+            ///   - confidence: Required. Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated
+            ///   - probabilities: Required. Output only. Closed-world normalized probability in `[0, 1]` for each option ID.
+            ///   - _type:
+            public init(
+                choice: Swift.String,
+                confidence: Swift.Double,
+                probabilities: Components.Schemas.InteractionsChoiceAnswer.ProbabilitiesPayload,
+                _type: Components.Schemas.InteractionsChoiceAnswer._TypePayload
+            ) {
+                self.choice = choice
+                self.confidence = confidence
+                self.probabilities = probabilities
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case choice
+                case confidence
+                case probabilities
+                case _type = "type"
+            }
+        }
+        /// A single-select categorical decision question over mutually exclusive
+        /// options.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsChoiceQuestion`.
+        public struct InteractionsChoiceQuestion: Codable, Hashable, Sendable {
+            /// Required. Mutually exclusive options to choose from (between 2 and 255 options),
+            /// mapping option ID to optional description or rubric criteria. Option IDs
+            /// must be non-empty with no control characters or leading/trailing
+            /// whitespace.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsChoiceQuestion/criteria`.
+            public struct CriteriaPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `CriteriaPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Required. Mutually exclusive options to choose from (between 2 and 255 options),
+            /// mapping option ID to optional description or rubric criteria. Option IDs
+            /// must be non-empty with no control characters or leading/trailing
+            /// whitespace.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsChoiceQuestion/criteria`.
+            public var criteria: Components.Schemas.InteractionsChoiceQuestion.CriteriaPayload
+            /// Required. Human-readable decision guidelines, rubrics, or criteria evaluated
+            /// against the shared `input`. At least one content block is required.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsChoiceQuestion/instructions`.
+            @frozen public enum InstructionsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/InteractionsChoiceQuestion/instructions/case1`.
+                case InteractionsDecisionInstructionContent(Components.Schemas.InteractionsDecisionInstructionContent)
+                /// - Remark: Generated from `#/components/schemas/InteractionsChoiceQuestion/instructions/case2`.
+                case case2([Components.Schemas.InteractionsDecisionInstructionContent])
+                /// - Remark: Generated from `#/components/schemas/InteractionsChoiceQuestion/instructions/case3`.
+                case case3(Swift.String)
+                public init(from decoder: any Swift.Decoder) throws {
+                    var errors: [any Swift.Error] = []
+                    do {
+                        self = .InteractionsDecisionInstructionContent(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case2(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case3(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    switch self {
+                    case let .InteractionsDecisionInstructionContent(value):
+                        try value.encode(to: encoder)
+                    case let .case2(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    case let .case3(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    }
+                }
+            }
+            /// Required. Human-readable decision guidelines, rubrics, or criteria evaluated
+            /// against the shared `input`. At least one content block is required.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsChoiceQuestion/instructions`.
+            public var instructions: Components.Schemas.InteractionsChoiceQuestion.InstructionsPayload
+            /// - Remark: Generated from `#/components/schemas/InteractionsChoiceQuestion/type`.
+            @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case choice = "choice"
+            }
+            /// - Remark: Generated from `#/components/schemas/InteractionsChoiceQuestion/type`.
+            public var _type: Components.Schemas.InteractionsChoiceQuestion._TypePayload
+            /// Creates a new `InteractionsChoiceQuestion`.
+            ///
+            /// - Parameters:
+            ///   - criteria: Required. Mutually exclusive options to choose from (between 2 and 255 options),
+            ///   - instructions: Required. Human-readable decision guidelines, rubrics, or criteria evaluated
+            ///   - _type:
+            public init(
+                criteria: Components.Schemas.InteractionsChoiceQuestion.CriteriaPayload,
+                instructions: Components.Schemas.InteractionsChoiceQuestion.InstructionsPayload,
+                _type: Components.Schemas.InteractionsChoiceQuestion._TypePayload
+            ) {
+                self.criteria = criteria
+                self.instructions = instructions
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case criteria
+                case instructions
                 case _type = "type"
             }
         }
@@ -17028,10 +19960,49 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsCodeExecutionResultStep/is_error`.
             public var isError: Swift.Bool?
-            /// Required. The output of the code execution.
+            /// The output of the code execution.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsCodeExecutionResultStep/result`.
-            public var result: Swift.String
+            @frozen public enum ResultPayload: Codable, Hashable, Sendable {
+                /// The contents of the list.
+                ///
+                /// - Remark: Generated from `#/components/schemas/InteractionsCodeExecutionResultStep/result/case1`.
+                case case1([Components.Schemas.InteractionsContent])
+                /// - Remark: Generated from `#/components/schemas/InteractionsCodeExecutionResultStep/result/case2`.
+                case case2(Swift.String)
+                public init(from decoder: any Swift.Decoder) throws {
+                    var errors: [any Swift.Error] = []
+                    do {
+                        self = .case1(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case2(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    switch self {
+                    case let .case1(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    case let .case2(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    }
+                }
+            }
+            /// The output of the code execution.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCodeExecutionResultStep/result`.
+            public var result: Components.Schemas.InteractionsCodeExecutionResultStep.ResultPayload
             /// A signature hash for backend validation.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsCodeExecutionResultStep/signature`.
@@ -17047,13 +20018,13 @@ extension Components {
             /// - Parameters:
             ///   - callId: Required. ID to match the ID from the function call block.
             ///   - isError: Whether the code execution resulted in an error.
-            ///   - result: Required. The output of the code execution.
+            ///   - result: The output of the code execution.
             ///   - signature: A signature hash for backend validation.
             ///   - _type:
             public init(
                 callId: Swift.String,
                 isError: Swift.Bool? = nil,
-                result: Swift.String,
+                result: Components.Schemas.InteractionsCodeExecutionResultStep.ResultPayload,
                 signature: OpenAPIRuntime.Base64EncodedData? = nil,
                 _type: Components.Schemas.InteractionsCodeExecutionResultStep._TypePayload
             ) {
@@ -17279,7 +20250,8 @@ extension Components {
             public var background: Swift.Bool?
             /// Opaque token to resume a long decode. Output: set when status is
             /// REQUIRES_CONTINUATION and decoding can be resumed. Input: pass the latest
-            /// token back unchanged in CreateInteraction to continue decoding.
+            /// token back unchanged when creating the next interaction to continue
+            /// decoding.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsCreateAgentInteractionParams/continuation_token`.
             public var continuationToken: OpenAPIRuntime.Base64EncodedData?
@@ -17564,16 +20536,273 @@ extension Components {
                 case webhookConfig = "webhook_config"
             }
         }
-        /// Request for `CreateEnvironment`.
+        /// Evaluates one or more structured decision questions (`noul`, `choice`, or `score`) against a shared `input`.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsCreateDecisionRequest`.
+        public struct InteractionsCreateDecisionRequest: Codable, Hashable, Sendable {
+            /// Required. Shared input prefix evaluated once across all decision questions.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCreateDecisionRequest/input`.
+            @frozen public enum InputPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/InteractionsCreateDecisionRequest/input/case1`.
+                case InteractionsDecisionInputContent(Components.Schemas.InteractionsDecisionInputContent)
+                /// - Remark: Generated from `#/components/schemas/InteractionsCreateDecisionRequest/input/case2`.
+                case case2([Components.Schemas.InteractionsDecisionInputContent])
+                /// - Remark: Generated from `#/components/schemas/InteractionsCreateDecisionRequest/input/case3`.
+                case case3(Swift.String)
+                public init(from decoder: any Swift.Decoder) throws {
+                    var errors: [any Swift.Error] = []
+                    do {
+                        self = .InteractionsDecisionInputContent(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case2(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case3(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    switch self {
+                    case let .InteractionsDecisionInputContent(value):
+                        try value.encode(to: encoder)
+                    case let .case2(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    case let .case3(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    }
+                }
+            }
+            /// Required. Shared input prefix evaluated once across all decision questions.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCreateDecisionRequest/input`.
+            public var input: Components.Schemas.InteractionsCreateDecisionRequest.InputPayload
+            /// Required. The name of the `Model` used for evaluating the decisions.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCreateDecisionRequest/model`.
+            public var model: Swift.String
+            /// Required. The decision questions to evaluate, keyed by caller-defined unique question
+            /// identifiers (at least 1 question).
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCreateDecisionRequest/questions`.
+            public struct QuestionsPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Components.Schemas.InteractionsQuestion]
+                /// Creates a new `QuestionsPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Components.Schemas.InteractionsQuestion] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Required. The decision questions to evaluate, keyed by caller-defined unique question
+            /// identifiers (at least 1 question).
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCreateDecisionRequest/questions`.
+            public var questions: Components.Schemas.InteractionsCreateDecisionRequest.QuestionsPayload
+            /// Creates a new `InteractionsCreateDecisionRequest`.
+            ///
+            /// - Parameters:
+            ///   - input: Required. Shared input prefix evaluated once across all decision questions.
+            ///   - model: Required. The name of the `Model` used for evaluating the decisions.
+            ///   - questions: Required. The decision questions to evaluate, keyed by caller-defined unique question
+            public init(
+                input: Components.Schemas.InteractionsCreateDecisionRequest.InputPayload,
+                model: Swift.String,
+                questions: Components.Schemas.InteractionsCreateDecisionRequest.QuestionsPayload
+            ) {
+                self.input = input
+                self.model = model
+                self.questions = questions
+            }
+            public enum CodingKeys: String, CodingKey {
+                case input
+                case model
+                case questions
+            }
+        }
+        /// The response from evaluating a batch of decision questions.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsCreateDecisionResponse`.
+        public struct InteractionsCreateDecisionResponse: Codable, Hashable, Sendable {
+            /// Output only. Decision answers keyed by the question identifiers from `questions`.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCreateDecisionResponse/answers`.
+            public struct AnswersPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Components.Schemas.InteractionsAnswer]
+                /// Creates a new `AnswersPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Components.Schemas.InteractionsAnswer] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Output only. Decision answers keyed by the question identifiers from `questions`.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCreateDecisionResponse/answers`.
+            public var answers: Components.Schemas.InteractionsCreateDecisionResponse.AnswersPayload?
+            /// - Remark: Generated from `#/components/schemas/InteractionsCreateDecisionResponse/prompt_feedback`.
+            public var promptFeedback: Components.Schemas.InteractionsPromptFeedback?
+            /// - Remark: Generated from `#/components/schemas/InteractionsCreateDecisionResponse/usage`.
+            public var usage: Components.Schemas.InteractionsUsage?
+            /// Creates a new `InteractionsCreateDecisionResponse`.
+            ///
+            /// - Parameters:
+            ///   - answers: Output only. Decision answers keyed by the question identifiers from `questions`.
+            ///   - promptFeedback:
+            ///   - usage:
+            public init(
+                answers: Components.Schemas.InteractionsCreateDecisionResponse.AnswersPayload? = nil,
+                promptFeedback: Components.Schemas.InteractionsPromptFeedback? = nil,
+                usage: Components.Schemas.InteractionsUsage? = nil
+            ) {
+                self.answers = answers
+                self.promptFeedback = promptFeedback
+                self.usage = usage
+            }
+            public enum CodingKeys: String, CodingKey {
+                case answers
+                case promptFeedback = "prompt_feedback"
+                case usage
+            }
+        }
+        /// Request for creating an environment.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsCreateEnvironmentRequest`.
         public struct InteractionsCreateEnvironmentRequest: Codable, Hashable, Sendable {
+            /// Optional. Arbitrary customer-defined JSON configuration passed through
+            /// to the self-hosted environment poller. Only supported when `mode` is
+            /// `SELF_HOSTED`.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCreateEnvironmentRequest/custom_config`.
+            public struct CustomConfigPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: OpenAPIRuntime.OpenAPIValueContainer]
+                /// Creates a new `CustomConfigPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: OpenAPIRuntime.OpenAPIValueContainer] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Optional. Arbitrary customer-defined JSON configuration passed through
+            /// to the self-hosted environment poller. Only supported when `mode` is
+            /// `SELF_HOSTED`.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCreateEnvironmentRequest/custom_config`.
+            public var customConfig: Components.Schemas.InteractionsCreateEnvironmentRequest.CustomConfigPayload?
+            /// Environment variables to set in the sandbox environment.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCreateEnvironmentRequest/env`.
+            @frozen public enum EnvPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/InteractionsCreateEnvironmentRequest/env/case1`.
+                public struct Case1Payload: Codable, Hashable, Sendable {
+                    /// A container of undocumented properties.
+                    public var additionalProperties: [String: Components.Schemas.InteractionsEnvVar]
+                    /// Creates a new `Case1Payload`.
+                    ///
+                    /// - Parameters:
+                    ///   - additionalProperties: A container of undocumented properties.
+                    public init(additionalProperties: [String: Components.Schemas.InteractionsEnvVar] = .init()) {
+                        self.additionalProperties = additionalProperties
+                    }
+                    public init(from decoder: any Swift.Decoder) throws {
+                        additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                    }
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try encoder.encodeAdditionalProperties(additionalProperties)
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/InteractionsCreateEnvironmentRequest/env/case1`.
+                case case1(Components.Schemas.InteractionsCreateEnvironmentRequest.EnvPayload.Case1Payload)
+                /// - Remark: Generated from `#/components/schemas/InteractionsCreateEnvironmentRequest/env/case2`.
+                case case2(Swift.String)
+                public init(from decoder: any Swift.Decoder) throws {
+                    var errors: [any Swift.Error] = []
+                    do {
+                        self = .case1(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case2(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    switch self {
+                    case let .case1(value):
+                        try value.encode(to: encoder)
+                    case let .case2(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    }
+                }
+            }
+            /// Environment variables to set in the sandbox environment.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCreateEnvironmentRequest/env`.
+            public var env: Components.Schemas.InteractionsCreateEnvironmentRequest.EnvPayload?
             /// Optional. The source environment to copy/fork from.
             /// Format: `environments/{environment_id}` or `{environment_id}`.
             /// When specified, `sources` and `env` must be empty.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsCreateEnvironmentRequest/from_environment`.
             public var fromEnvironment: Swift.String?
+            /// The compute lifecycle mode for this environment.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCreateEnvironmentRequest/mode`.
+            @frozen public enum ModePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case onDemand = "on_demand"
+                case selfHosted = "self_hosted"
+            }
+            /// The compute lifecycle mode for this environment.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCreateEnvironmentRequest/mode`.
+            public var mode: Components.Schemas.InteractionsCreateEnvironmentRequest.ModePayload?
             /// Network configuration for the environment.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsCreateEnvironmentRequest/network`.
@@ -17623,25 +20852,47 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsCreateEnvironmentRequest/sources`.
             public var sources: [Components.Schemas.InteractionsSource]?
+            /// Optional. System instruction applied to interactions running in this
+            /// environment. Only supported for `SELF_HOSTED` environments, where it is
+            /// recommended.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCreateEnvironmentRequest/system_instruction`.
+            public var systemInstruction: Swift.String?
             /// Creates a new `InteractionsCreateEnvironmentRequest`.
             ///
             /// - Parameters:
+            ///   - customConfig: Optional. Arbitrary customer-defined JSON configuration passed through
+            ///   - env: Environment variables to set in the sandbox environment.
             ///   - fromEnvironment: Optional. The source environment to copy/fork from.
+            ///   - mode: The compute lifecycle mode for this environment.
             ///   - network: Network configuration for the environment.
             ///   - sources: Sources to be mounted into the environment.
+            ///   - systemInstruction: Optional. System instruction applied to interactions running in this
             public init(
+                customConfig: Components.Schemas.InteractionsCreateEnvironmentRequest.CustomConfigPayload? = nil,
+                env: Components.Schemas.InteractionsCreateEnvironmentRequest.EnvPayload? = nil,
                 fromEnvironment: Swift.String? = nil,
+                mode: Components.Schemas.InteractionsCreateEnvironmentRequest.ModePayload? = nil,
                 network: Components.Schemas.InteractionsCreateEnvironmentRequest.NetworkPayload? = nil,
-                sources: [Components.Schemas.InteractionsSource]? = nil
+                sources: [Components.Schemas.InteractionsSource]? = nil,
+                systemInstruction: Swift.String? = nil
             ) {
+                self.customConfig = customConfig
+                self.env = env
                 self.fromEnvironment = fromEnvironment
+                self.mode = mode
                 self.network = network
                 self.sources = sources
+                self.systemInstruction = systemInstruction
             }
             public enum CodingKeys: String, CodingKey {
+                case customConfig = "custom_config"
+                case env
                 case fromEnvironment = "from_environment"
+                case mode
                 case network
                 case sources
+                case systemInstruction = "system_instruction"
             }
         }
         /// Parameters for creating model interactions
@@ -17652,9 +20903,59 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsCreateModelInteractionParams/background`.
             public var background: Swift.Bool?
+            /// Input only. Request-level prefix caching controls for this turn. When omitted, the
+            /// project or platform default applies. Not stored or inherited across
+            /// `previous_interaction_id` turns.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCreateModelInteractionParams/cache_control`.
+            @frozen public enum CacheControlPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/InteractionsCreateModelInteractionParams/cache_control/case1`.
+                case InteractionsRequestCacheControl(Components.Schemas.InteractionsRequestCacheControl)
+                /// - Remark: Generated from `#/components/schemas/InteractionsCreateModelInteractionParams/cache_control/case2`.
+                @frozen public enum Case2Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case off = "off"
+                }
+                /// - Remark: Generated from `#/components/schemas/InteractionsCreateModelInteractionParams/cache_control/case2`.
+                case case2(Components.Schemas.InteractionsCreateModelInteractionParams.CacheControlPayload.Case2Payload)
+                public init(from decoder: any Swift.Decoder) throws {
+                    var errors: [any Swift.Error] = []
+                    do {
+                        self = .InteractionsRequestCacheControl(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case2(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    switch self {
+                    case let .InteractionsRequestCacheControl(value):
+                        try value.encode(to: encoder)
+                    case let .case2(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    }
+                }
+            }
+            /// Input only. Request-level prefix caching controls for this turn. When omitted, the
+            /// project or platform default applies. Not stored or inherited across
+            /// `previous_interaction_id` turns.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCreateModelInteractionParams/cache_control`.
+            public var cacheControl: Components.Schemas.InteractionsCreateModelInteractionParams.CacheControlPayload?
             /// Opaque token to resume a long decode. Output: set when status is
             /// REQUIRES_CONTINUATION and decoding can be resumed. Input: pass the latest
-            /// token back unchanged in CreateInteraction to continue decoding.
+            /// token back unchanged when creating the next interaction to continue
+            /// decoding.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsCreateModelInteractionParams/continuation_token`.
             public var continuationToken: OpenAPIRuntime.Base64EncodedData?
@@ -17720,7 +21021,7 @@ extension Components {
             /// - Remark: Generated from `#/components/schemas/InteractionsCreateModelInteractionParams/id`.
             public var id: Swift.String?
             /// - Remark: Generated from `#/components/schemas/InteractionsCreateModelInteractionParams/input`.
-            public var input: Components.Schemas.InteractionsInput
+            public var input: Components.Schemas.InteractionsInput?
             /// The labels with user-defined metadata for the request.
             ///
             /// Label keys and values can be no longer than 63 characters
@@ -17854,6 +21155,7 @@ extension Components {
             ///
             /// - Parameters:
             ///   - background: Input only. Whether to run the model interaction in the background.
+            ///   - cacheControl: Input only. Request-level prefix caching controls for this turn. When omitted, the
             ///   - continuationToken: Opaque token to resume a long decode. Output: set when status is
             ///   - created: Required. Output only. The time at which the response was created in ISO 8601 format
             ///   - environment: The environment configuration for the interaction. Can be an object
@@ -17876,13 +21178,14 @@ extension Components {
             ///   - webhookConfig:
             public init(
                 background: Swift.Bool? = nil,
+                cacheControl: Components.Schemas.InteractionsCreateModelInteractionParams.CacheControlPayload? = nil,
                 continuationToken: OpenAPIRuntime.Base64EncodedData? = nil,
                 created: Swift.String? = nil,
                 environment: Components.Schemas.InteractionsCreateModelInteractionParams.EnvironmentPayload? = nil,
                 environmentId: Swift.String? = nil,
                 generationConfig: Components.Schemas.InteractionsGenerationConfig? = nil,
                 id: Swift.String? = nil,
-                input: Components.Schemas.InteractionsInput,
+                input: Components.Schemas.InteractionsInput? = nil,
                 labels: Components.Schemas.InteractionsCreateModelInteractionParams.LabelsPayload? = nil,
                 model: Components.Schemas.InteractionsModelOption,
                 previousInteractionId: Swift.String? = nil,
@@ -17898,6 +21201,7 @@ extension Components {
                 webhookConfig: Components.Schemas.InteractionsWebhookConfig? = nil
             ) {
                 self.background = background
+                self.cacheControl = cacheControl
                 self.continuationToken = continuationToken
                 self.created = created
                 self.environment = environment
@@ -17921,6 +21225,7 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case background
+                case cacheControl = "cache_control"
                 case continuationToken = "continuation_token"
                 case created
                 case environment
@@ -17943,17 +21248,17 @@ extension Components {
                 case webhookConfig = "webhook_config"
             }
         }
-        /// Request message for `VoicesService.CreateVoice`.
+        /// Request for creating a voice.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsCreateVoiceRequest`.
         public struct InteractionsCreateVoiceRequest: Codable, Hashable, Sendable {
             /// Optional. Whether the created voice is persisted and managed by Google.
             ///
             /// * When `true`, Google stores the voice and returns `Voice.id` (for example,
-            ///   `voice_abc123def456`), which can be managed via `GetVoice`, `ListVoices`,
-            ///   and `DeleteVoice` and referenced by ID in synthesis requests. Stored
-            ///   voices expire after 1 year of inactivity; using a stored voice in speech
-            ///   synthesis or as a `base_voice` in `CreateVoice` extends its
+            ///   `voice_abc123def456`), which you can get, list, and delete, and
+            ///   reference by ID in synthesis requests. Stored voices expire after 1
+            ///   year of inactivity; using a stored voice in speech synthesis or as a
+            ///   `base_voice` when creating another voice extends its
             ///   `expire_time`. Projects are subject to a maximum active stored voice
             ///   quota; exceeding the quota returns `RESOURCE_EXHAUSTED`.
             /// * When `false` (default), the voice is not stored by Google and `Voice.key`
@@ -17984,7 +21289,7 @@ extension Components {
                 case voice
             }
         }
-        /// Request message for WebhookService.CreateWebhook.
+        /// Request for creating a webhook.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsCreateWebhookRequest`.
         public struct InteractionsCreateWebhookRequest: Codable, Hashable, Sendable {
@@ -18163,6 +21468,102 @@ extension Components {
                 }
             }
         }
+        /// Criteria descriptions for the `true` and `false` outcomes.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsCriteria`.
+        public struct InteractionsCriteria: Codable, Hashable, Sendable {
+            /// Optional. Optional criteria or description for the `false` outcome.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCriteria/false_description`.
+            public var falseDescription: Swift.String?
+            /// Optional. Optional criteria or description for the `true` outcome.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsCriteria/true_description`.
+            public var trueDescription: Swift.String?
+            /// Creates a new `InteractionsCriteria`.
+            ///
+            /// - Parameters:
+            ///   - falseDescription: Optional. Optional criteria or description for the `false` outcome.
+            ///   - trueDescription: Optional. Optional criteria or description for the `true` outcome.
+            public init(
+                falseDescription: Swift.String? = nil,
+                trueDescription: Swift.String? = nil
+            ) {
+                self.falseDescription = falseDescription
+                self.trueDescription = trueDescription
+            }
+            public enum CodingKeys: String, CodingKey {
+                case falseDescription = "false_description"
+                case trueDescription = "true_description"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/InteractionsDecisionInputContent`.
+        @frozen public enum InteractionsDecisionInputContent: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/InteractionsDecisionInputContent/case1`.
+            case InteractionsAudioContent(Components.Schemas.InteractionsAudioContent)
+            /// - Remark: Generated from `#/components/schemas/InteractionsDecisionInputContent/case2`.
+            case InteractionsDocumentContent(Components.Schemas.InteractionsDocumentContent)
+            /// - Remark: Generated from `#/components/schemas/InteractionsDecisionInputContent/case3`.
+            case InteractionsImageContent(Components.Schemas.InteractionsImageContent)
+            /// - Remark: Generated from `#/components/schemas/InteractionsDecisionInputContent/case4`.
+            case InteractionsTextContent(Components.Schemas.InteractionsTextContent)
+            /// - Remark: Generated from `#/components/schemas/InteractionsDecisionInputContent/case5`.
+            case InteractionsVideoContent(Components.Schemas.InteractionsVideoContent)
+            public init(from decoder: any Swift.Decoder) throws {
+                var errors: [any Swift.Error] = []
+                do {
+                    self = .InteractionsAudioContent(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
+                    self = .InteractionsDocumentContent(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
+                    self = .InteractionsImageContent(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
+                    self = .InteractionsTextContent(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
+                    self = .InteractionsVideoContent(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    type: Self.self,
+                    codingPath: decoder.codingPath,
+                    errors: errors
+                )
+            }
+            public func encode(to encoder: any Swift.Encoder) throws {
+                switch self {
+                case let .InteractionsAudioContent(value):
+                    try value.encode(to: encoder)
+                case let .InteractionsDocumentContent(value):
+                    try value.encode(to: encoder)
+                case let .InteractionsImageContent(value):
+                    try value.encode(to: encoder)
+                case let .InteractionsTextContent(value):
+                    try value.encode(to: encoder)
+                case let .InteractionsVideoContent(value):
+                    try value.encode(to: encoder)
+                }
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/InteractionsDecisionInstructionContent`.
+        public typealias InteractionsDecisionInstructionContent = Components.Schemas.InteractionsTextContent
         /// Configuration for the Deep Research agent.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsDeepResearchAgentConfig`.
@@ -18218,7 +21619,7 @@ extension Components {
                 case visualization
             }
         }
-        /// Response message for `VoicesService.DeleteVoice`.
+        /// Response for deleting a voice.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsDeleteVoiceResponse`.
         public typealias InteractionsDeleteVoiceResponse = OpenAPIRuntime.OpenAPIObjectContainer
@@ -18236,11 +21637,68 @@ extension Components {
             @frozen public enum MimeTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case applicationPdf = "application/pdf"
                 case textCsv = "text/csv"
+                case applicationVnd_openxmlformatsOfficedocument_presentationml_presentation = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                case applicationVnd_msPowerpoint = "application/vnd.ms-powerpoint"
+                case applicationVnd_oasis_opendocument_presentation = "application/vnd.oasis.opendocument.presentation"
+                case applicationVnd_openxmlformatsOfficedocument_wordprocessingml_document = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                case applicationMsword = "application/msword"
+                case applicationVnd_openxmlformatsOfficedocument_wordprocessingml_template = "application/vnd.openxmlformats-officedocument.wordprocessingml.template"
+                case applicationVnd_oasis_opendocument_text = "application/vnd.oasis.opendocument.text"
+                case applicationVnd_openxmlformatsOfficedocument_spreadsheetml_sheet = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                case applicationVnd_msExcel = "application/vnd.ms-excel"
+                case applicationVnd_oasis_opendocument_spreadsheet = "application/vnd.oasis.opendocument.spreadsheet"
             }
             /// The mime type of the document.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsDocumentContent/mime_type`.
             public var mimeType: Components.Schemas.InteractionsDocumentContent.MimeTypePayload?
+            /// How the model processes this document for understanding.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsDocumentContent/processing`.
+            @frozen public enum ProcessingPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/InteractionsDocumentContent/processing/case1`.
+                case InteractionsDocumentMediaProcessing(Components.Schemas.InteractionsDocumentMediaProcessing)
+                /// - Remark: Generated from `#/components/schemas/InteractionsDocumentContent/processing/case2`.
+                @frozen public enum Case2Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case _static = "static"
+                }
+                /// - Remark: Generated from `#/components/schemas/InteractionsDocumentContent/processing/case2`.
+                case case2(Components.Schemas.InteractionsDocumentContent.ProcessingPayload.Case2Payload)
+                public init(from decoder: any Swift.Decoder) throws {
+                    var errors: [any Swift.Error] = []
+                    do {
+                        self = .InteractionsDocumentMediaProcessing(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case2(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    switch self {
+                    case let .InteractionsDocumentMediaProcessing(value):
+                        try value.encode(to: encoder)
+                    case let .case2(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    }
+                }
+            }
+            /// How the model processes this document for understanding.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsDocumentContent/processing`.
+            public var processing: Components.Schemas.InteractionsDocumentContent.ProcessingPayload?
+            /// - Remark: Generated from `#/components/schemas/InteractionsDocumentContent/resolution`.
+            public var resolution: Components.Schemas.InteractionsMediaResolution?
             /// - Remark: Generated from `#/components/schemas/InteractionsDocumentContent/type`.
             @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case document = "document"
@@ -18256,22 +21714,30 @@ extension Components {
             /// - Parameters:
             ///   - data: The document content.
             ///   - mimeType: The mime type of the document.
+            ///   - processing: How the model processes this document for understanding.
+            ///   - resolution:
             ///   - _type:
             ///   - uri: The URI of the document.
             public init(
                 data: OpenAPIRuntime.Base64EncodedData? = nil,
                 mimeType: Components.Schemas.InteractionsDocumentContent.MimeTypePayload? = nil,
+                processing: Components.Schemas.InteractionsDocumentContent.ProcessingPayload? = nil,
+                resolution: Components.Schemas.InteractionsMediaResolution? = nil,
                 _type: Components.Schemas.InteractionsDocumentContent._TypePayload,
                 uri: Swift.String? = nil
             ) {
                 self.data = data
                 self.mimeType = mimeType
+                self.processing = processing
+                self.resolution = resolution
                 self._type = _type
                 self.uri = uri
             }
             public enum CodingKeys: String, CodingKey {
                 case data
                 case mimeType = "mime_type"
+                case processing
+                case resolution
                 case _type = "type"
                 case uri
             }
@@ -18284,6 +21750,16 @@ extension Components {
             @frozen public enum MimeTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case applicationPdf = "application/pdf"
                 case textCsv = "text/csv"
+                case applicationVnd_openxmlformatsOfficedocument_presentationml_presentation = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                case applicationVnd_msPowerpoint = "application/vnd.ms-powerpoint"
+                case applicationVnd_oasis_opendocument_presentation = "application/vnd.oasis.opendocument.presentation"
+                case applicationVnd_openxmlformatsOfficedocument_wordprocessingml_document = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                case applicationMsword = "application/msword"
+                case applicationVnd_openxmlformatsOfficedocument_wordprocessingml_template = "application/vnd.openxmlformats-officedocument.wordprocessingml.template"
+                case applicationVnd_oasis_opendocument_text = "application/vnd.oasis.opendocument.text"
+                case applicationVnd_openxmlformatsOfficedocument_spreadsheetml_sheet = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                case applicationVnd_msExcel = "application/vnd.ms-excel"
+                case applicationVnd_oasis_opendocument_spreadsheet = "application/vnd.oasis.opendocument.spreadsheet"
             }
             /// - Remark: Generated from `#/components/schemas/InteractionsDocumentDelta/mime_type`.
             public var mimeType: Components.Schemas.InteractionsDocumentDelta.MimeTypePayload?
@@ -18318,6 +21794,41 @@ extension Components {
                 case mimeType = "mime_type"
                 case _type = "type"
                 case uri
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/InteractionsDocumentMediaProcessing`.
+        public typealias InteractionsDocumentMediaProcessing = Components.Schemas.InteractionsDocumentStaticMediaProcessing
+        /// - Remark: Generated from `#/components/schemas/InteractionsDocumentStaticMediaProcessing`.
+        public struct InteractionsDocumentStaticMediaProcessing: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/InteractionsDocumentStaticMediaProcessing/page_options`.
+            public var pageOptions: Components.Schemas.InteractionsPageProcessingOptions?
+            /// - Remark: Generated from `#/components/schemas/InteractionsDocumentStaticMediaProcessing/spreadsheet_options`.
+            public var spreadsheetOptions: Components.Schemas.InteractionsSpreadsheetProcessingOptions?
+            /// - Remark: Generated from `#/components/schemas/InteractionsDocumentStaticMediaProcessing/type`.
+            @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case _static = "static"
+            }
+            /// - Remark: Generated from `#/components/schemas/InteractionsDocumentStaticMediaProcessing/type`.
+            public var _type: Components.Schemas.InteractionsDocumentStaticMediaProcessing._TypePayload
+            /// Creates a new `InteractionsDocumentStaticMediaProcessing`.
+            ///
+            /// - Parameters:
+            ///   - pageOptions:
+            ///   - spreadsheetOptions:
+            ///   - _type:
+            public init(
+                pageOptions: Components.Schemas.InteractionsPageProcessingOptions? = nil,
+                spreadsheetOptions: Components.Schemas.InteractionsSpreadsheetProcessingOptions? = nil,
+                _type: Components.Schemas.InteractionsDocumentStaticMediaProcessing._TypePayload
+            ) {
+                self.pageOptions = pageOptions
+                self.spreadsheetOptions = spreadsheetOptions
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case pageOptions = "page_options"
+                case spreadsheetOptions = "spreadsheet_options"
+                case _type = "type"
             }
         }
         /// Configuration for dynamic agents.
@@ -18476,6 +21987,41 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsEnvironment/created`.
             public var created: Swift.String?
+            /// Output only. Arbitrary customer-defined JSON configuration passed through to the
+            /// self-hosted environment poller. Only populated for `self_hosted`
+            /// environments when configured.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsEnvironment/custom_config`.
+            public struct CustomConfigPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: OpenAPIRuntime.OpenAPIValueContainer]
+                /// Creates a new `CustomConfigPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: OpenAPIRuntime.OpenAPIValueContainer] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Output only. Arbitrary customer-defined JSON configuration passed through to the
+            /// self-hosted environment poller. Only populated for `self_hosted`
+            /// environments when configured.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsEnvironment/custom_config`.
+            public var customConfig: Components.Schemas.InteractionsEnvironment.CustomConfigPayload?
+            /// Output only. Secret token generated upon environment creation for self_hosted
+            /// environments. Used by the self-hosted sandbox daemon to authenticate
+            /// polling and streaming requests. Only returned when the environment is
+            /// created; omitted when getting or listing environments later.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsEnvironment/environment_key`.
+            public var environmentKey: Swift.String?
             /// Output only. The number of files in the environment, output only.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsEnvironment/file_count`.
@@ -18489,6 +22035,17 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsEnvironment/last_accessed`.
             public var lastAccessed: Swift.String?
+            /// Output only. The compute lifecycle mode for this environment.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsEnvironment/mode`.
+            @frozen public enum ModePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case onDemand = "on_demand"
+                case selfHosted = "self_hosted"
+            }
+            /// Output only. The compute lifecycle mode for this environment.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsEnvironment/mode`.
+            public var mode: Components.Schemas.InteractionsEnvironment.ModePayload?
             /// Network configuration for the environment.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsEnvironment/network`.
@@ -18562,9 +22119,12 @@ extension Components {
             ///
             /// - Parameters:
             ///   - created: Output only. The time at which the environment was created in ISO 8601 format
+            ///   - customConfig: Output only. Arbitrary customer-defined JSON configuration passed through to the
+            ///   - environmentKey: Output only. Secret token generated upon environment creation for self_hosted
             ///   - fileCount: Output only. The number of files in the environment, output only.
             ///   - id: Required. Output only. The ID of the environment.
             ///   - lastAccessed: Output only. The time at which the environment was last accessed in ISO 8601 format
+            ///   - mode: Output only. The compute lifecycle mode for this environment.
             ///   - network: Network configuration for the environment.
             ///   - sizeBytes: Output only. The total size of the environment files in bytes, output only.
             ///   - sources: Sources to be mounted into the environment.
@@ -18572,9 +22132,12 @@ extension Components {
             ///   - updated: Output only. The time at which the environment was last updated in ISO 8601 format
             public init(
                 created: Swift.String? = nil,
+                customConfig: Components.Schemas.InteractionsEnvironment.CustomConfigPayload? = nil,
+                environmentKey: Swift.String? = nil,
                 fileCount: Swift.String? = nil,
                 id: Swift.String,
                 lastAccessed: Swift.String? = nil,
+                mode: Components.Schemas.InteractionsEnvironment.ModePayload? = nil,
                 network: Components.Schemas.InteractionsEnvironment.NetworkPayload? = nil,
                 sizeBytes: Swift.String? = nil,
                 sources: [Components.Schemas.InteractionsSource]? = nil,
@@ -18582,9 +22145,12 @@ extension Components {
                 updated: Swift.String? = nil
             ) {
                 self.created = created
+                self.customConfig = customConfig
+                self.environmentKey = environmentKey
                 self.fileCount = fileCount
                 self.id = id
                 self.lastAccessed = lastAccessed
+                self.mode = mode
                 self.network = network
                 self.sizeBytes = sizeBytes
                 self.sources = sources
@@ -18593,9 +22159,12 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case created
+                case customConfig = "custom_config"
+                case environmentKey = "environment_key"
                 case fileCount = "file_count"
                 case id
                 case lastAccessed = "last_accessed"
+                case mode
                 case network
                 case sizeBytes = "size_bytes"
                 case sources
@@ -18607,6 +22176,34 @@ extension Components {
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsEnvironmentConfig`.
         public struct InteractionsEnvironmentConfig: Codable, Hashable, Sendable {
+            /// Optional. Arbitrary customer-defined JSON configuration passed through
+            /// to the self-hosted environment poller. Only supported when `mode` is
+            /// `SELF_HOSTED`.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsEnvironmentConfig/custom_config`.
+            public struct CustomConfigPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: OpenAPIRuntime.OpenAPIValueContainer]
+                /// Creates a new `CustomConfigPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: OpenAPIRuntime.OpenAPIValueContainer] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Optional. Arbitrary customer-defined JSON configuration passed through
+            /// to the self-hosted environment poller. Only supported when `mode` is
+            /// `SELF_HOSTED`.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsEnvironmentConfig/custom_config`.
+            public var customConfig: Components.Schemas.InteractionsEnvironmentConfig.CustomConfigPayload?
             /// Environment variables to set in the sandbox environment.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsEnvironmentConfig/env`.
@@ -18667,10 +22264,23 @@ extension Components {
             /// - Remark: Generated from `#/components/schemas/InteractionsEnvironmentConfig/env`.
             public var env: Components.Schemas.InteractionsEnvironmentConfig.EnvPayload?
             /// Optional. The environment ID for the interaction. If specified, the request will
-            /// update the existing environment instead of creating a new one.
+            /// update the existing environment instead of creating a new one;
+            /// creation-only fields (`env` and `sources`) cannot be updated when resuming
+            /// an existing environment.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsEnvironmentConfig/environment_id`.
             public var environmentId: Swift.String?
+            /// The compute lifecycle mode for this environment.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsEnvironmentConfig/mode`.
+            @frozen public enum ModePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case onDemand = "on_demand"
+                case selfHosted = "self_hosted"
+            }
+            /// The compute lifecycle mode for this environment.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsEnvironmentConfig/mode`.
+            public var mode: Components.Schemas.InteractionsEnvironmentConfig.ModePayload?
             /// Network configuration for the environment.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsEnvironmentConfig/network`.
@@ -18727,27 +22337,35 @@ extension Components {
             /// Creates a new `InteractionsEnvironmentConfig`.
             ///
             /// - Parameters:
+            ///   - customConfig: Optional. Arbitrary customer-defined JSON configuration passed through
             ///   - env: Environment variables to set in the sandbox environment.
             ///   - environmentId: Optional. The environment ID for the interaction. If specified, the request will
+            ///   - mode: The compute lifecycle mode for this environment.
             ///   - network: Network configuration for the environment.
             ///   - sources:
             ///   - _type:
             public init(
+                customConfig: Components.Schemas.InteractionsEnvironmentConfig.CustomConfigPayload? = nil,
                 env: Components.Schemas.InteractionsEnvironmentConfig.EnvPayload? = nil,
                 environmentId: Swift.String? = nil,
+                mode: Components.Schemas.InteractionsEnvironmentConfig.ModePayload? = nil,
                 network: Components.Schemas.InteractionsEnvironmentConfig.NetworkPayload? = nil,
                 sources: [Components.Schemas.InteractionsSource]? = nil,
                 _type: Components.Schemas.InteractionsEnvironmentConfig._TypePayload
             ) {
+                self.customConfig = customConfig
                 self.env = env
                 self.environmentId = environmentId
+                self.mode = mode
                 self.network = network
                 self.sources = sources
                 self._type = _type
             }
             public enum CodingKeys: String, CodingKey {
+                case customConfig = "custom_config"
                 case env
                 case environmentId = "environment_id"
+                case mode
                 case network
                 case sources
                 case _type = "type"
@@ -19452,6 +23070,10 @@ extension Components {
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsFunction`.
         public struct InteractionsFunction: Codable, Hashable, Sendable {
+            /// If true, the function's loading is deferred.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsFunction/defer_loading`.
+            public var deferLoading: Swift.Bool?
             /// A description of the function.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsFunction/description`.
@@ -19468,6 +23090,11 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsFunction/parameters`.
             public var parameters: OpenAPIRuntime.OpenAPIValueContainer?
+            /// A brief description of the function, shown to the model as a
+            /// short summary of functions with `defer_loading` set to true.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsFunction/short_description`.
+            public var shortDescription: Swift.String?
             /// - Remark: Generated from `#/components/schemas/InteractionsFunction/type`.
             @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case function = "function"
@@ -19477,25 +23104,33 @@ extension Components {
             /// Creates a new `InteractionsFunction`.
             ///
             /// - Parameters:
+            ///   - deferLoading: If true, the function's loading is deferred.
             ///   - description: A description of the function.
             ///   - name: The name of the function.
             ///   - parameters: The JSON Schema for the function's parameters.
+            ///   - shortDescription: A brief description of the function, shown to the model as a
             ///   - _type:
             public init(
+                deferLoading: Swift.Bool? = nil,
                 description: Swift.String? = nil,
                 name: Swift.String? = nil,
                 parameters: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                shortDescription: Swift.String? = nil,
                 _type: Components.Schemas.InteractionsFunction._TypePayload
             ) {
+                self.deferLoading = deferLoading
                 self.description = description
                 self.name = name
                 self.parameters = parameters
+                self.shortDescription = shortDescription
                 self._type = _type
             }
             public enum CodingKeys: String, CodingKey {
+                case deferLoading = "defer_loading"
                 case description
                 case name
                 case parameters
+                case shortDescription = "short_description"
                 case _type = "type"
             }
         }
@@ -19577,11 +23212,37 @@ extension Components {
                 /// - Remark: Generated from `#/components/schemas/InteractionsFunctionResultDelta/result/Case1Payload`.
                 @frozen public enum Case1PayloadPayload: Codable, Hashable, Sendable {
                     /// - Remark: Generated from `#/components/schemas/InteractionsFunctionResultDelta/result/Case1Payload/case1`.
-                    case InteractionsImageContent(Components.Schemas.InteractionsImageContent)
+                    case InteractionsAudioContent(Components.Schemas.InteractionsAudioContent)
                     /// - Remark: Generated from `#/components/schemas/InteractionsFunctionResultDelta/result/Case1Payload/case2`.
+                    case InteractionsDocumentContent(Components.Schemas.InteractionsDocumentContent)
+                    /// - Remark: Generated from `#/components/schemas/InteractionsFunctionResultDelta/result/Case1Payload/case3`.
+                    case InteractionsFunction(Components.Schemas.InteractionsFunction)
+                    /// - Remark: Generated from `#/components/schemas/InteractionsFunctionResultDelta/result/Case1Payload/case4`.
+                    case InteractionsImageContent(Components.Schemas.InteractionsImageContent)
+                    /// - Remark: Generated from `#/components/schemas/InteractionsFunctionResultDelta/result/Case1Payload/case5`.
                     case InteractionsTextContent(Components.Schemas.InteractionsTextContent)
+                    /// - Remark: Generated from `#/components/schemas/InteractionsFunctionResultDelta/result/Case1Payload/case6`.
+                    case InteractionsVideoContent(Components.Schemas.InteractionsVideoContent)
                     public init(from decoder: any Swift.Decoder) throws {
                         var errors: [any Swift.Error] = []
+                        do {
+                            self = .InteractionsAudioContent(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .InteractionsDocumentContent(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .InteractionsFunction(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
                         do {
                             self = .InteractionsImageContent(try .init(from: decoder))
                             return
@@ -19594,6 +23255,12 @@ extension Components {
                         } catch {
                             errors.append(error)
                         }
+                        do {
+                            self = .InteractionsVideoContent(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
                         throw Swift.DecodingError.failedToDecodeOneOfSchema(
                             type: Self.self,
                             codingPath: decoder.codingPath,
@@ -19602,9 +23269,17 @@ extension Components {
                     }
                     public func encode(to encoder: any Swift.Encoder) throws {
                         switch self {
+                        case let .InteractionsAudioContent(value):
+                            try value.encode(to: encoder)
+                        case let .InteractionsDocumentContent(value):
+                            try value.encode(to: encoder)
+                        case let .InteractionsFunction(value):
+                            try value.encode(to: encoder)
                         case let .InteractionsImageContent(value):
                             try value.encode(to: encoder)
                         case let .InteractionsTextContent(value):
+                            try value.encode(to: encoder)
+                        case let .InteractionsVideoContent(value):
                             try value.encode(to: encoder)
                         }
                     }
@@ -19710,11 +23385,37 @@ extension Components {
                 /// - Remark: Generated from `#/components/schemas/InteractionsFunctionResultStep/result/Case1Payload`.
                 @frozen public enum Case1PayloadPayload: Codable, Hashable, Sendable {
                     /// - Remark: Generated from `#/components/schemas/InteractionsFunctionResultStep/result/Case1Payload/case1`.
-                    case InteractionsImageContent(Components.Schemas.InteractionsImageContent)
+                    case InteractionsAudioContent(Components.Schemas.InteractionsAudioContent)
                     /// - Remark: Generated from `#/components/schemas/InteractionsFunctionResultStep/result/Case1Payload/case2`.
+                    case InteractionsDocumentContent(Components.Schemas.InteractionsDocumentContent)
+                    /// - Remark: Generated from `#/components/schemas/InteractionsFunctionResultStep/result/Case1Payload/case3`.
+                    case InteractionsFunction(Components.Schemas.InteractionsFunction)
+                    /// - Remark: Generated from `#/components/schemas/InteractionsFunctionResultStep/result/Case1Payload/case4`.
+                    case InteractionsImageContent(Components.Schemas.InteractionsImageContent)
+                    /// - Remark: Generated from `#/components/schemas/InteractionsFunctionResultStep/result/Case1Payload/case5`.
                     case InteractionsTextContent(Components.Schemas.InteractionsTextContent)
+                    /// - Remark: Generated from `#/components/schemas/InteractionsFunctionResultStep/result/Case1Payload/case6`.
+                    case InteractionsVideoContent(Components.Schemas.InteractionsVideoContent)
                     public init(from decoder: any Swift.Decoder) throws {
                         var errors: [any Swift.Error] = []
+                        do {
+                            self = .InteractionsAudioContent(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .InteractionsDocumentContent(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .InteractionsFunction(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
                         do {
                             self = .InteractionsImageContent(try .init(from: decoder))
                             return
@@ -19727,6 +23428,12 @@ extension Components {
                         } catch {
                             errors.append(error)
                         }
+                        do {
+                            self = .InteractionsVideoContent(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
                         throw Swift.DecodingError.failedToDecodeOneOfSchema(
                             type: Self.self,
                             codingPath: decoder.codingPath,
@@ -19735,9 +23442,17 @@ extension Components {
                     }
                     public func encode(to encoder: any Swift.Encoder) throws {
                         switch self {
+                        case let .InteractionsAudioContent(value):
+                            try value.encode(to: encoder)
+                        case let .InteractionsDocumentContent(value):
+                            try value.encode(to: encoder)
+                        case let .InteractionsFunction(value):
+                            try value.encode(to: encoder)
                         case let .InteractionsImageContent(value):
                             try value.encode(to: encoder)
                         case let .InteractionsTextContent(value):
+                            try value.encode(to: encoder)
+                        case let .InteractionsVideoContent(value):
                             try value.encode(to: encoder)
                         }
                     }
@@ -19842,6 +23557,11 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsGenerationConfig/stop_sequences`.
             public var stopSequences: [Swift.String]?
+            /// When true, the arguments of a single function call stream out in multiple
+            /// `arguments_delta` pieces. Independent of the tool choice mode.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsGenerationConfig/stream_function_call_arguments`.
+            public var streamFunctionCallArguments: Swift.Bool?
             /// Speech and multi-speaker configuration.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsGenerationConfig/structured_speech_config`.
@@ -19945,6 +23665,7 @@ extension Components {
             ///   - maxOutputTokens: The maximum number of tokens to include in the response.
             ///   - seed: Seed used in decoding for reproducibility.
             ///   - stopSequences: A list of character sequences that will stop output interaction.
+            ///   - streamFunctionCallArguments: When true, the arguments of a single function call stream out in multiple
             ///   - structuredSpeechConfig: Speech and multi-speaker configuration.
             ///   - thinkingLevel:
             ///   - thinkingSummaries:
@@ -19955,6 +23676,7 @@ extension Components {
                 maxOutputTokens: Swift.Int32? = nil,
                 seed: Swift.Int32? = nil,
                 stopSequences: [Swift.String]? = nil,
+                streamFunctionCallArguments: Swift.Bool? = nil,
                 structuredSpeechConfig: Components.Schemas.InteractionsGenerationConfig.StructuredSpeechConfigPayload? = nil,
                 thinkingLevel: Components.Schemas.InteractionsThinkingLevel? = nil,
                 thinkingSummaries: Components.Schemas.InteractionsThinkingSummaries? = nil,
@@ -19965,6 +23687,7 @@ extension Components {
                 self.maxOutputTokens = maxOutputTokens
                 self.seed = seed
                 self.stopSequences = stopSequences
+                self.streamFunctionCallArguments = streamFunctionCallArguments
                 self.structuredSpeechConfig = structuredSpeechConfig
                 self.thinkingLevel = thinkingLevel
                 self.thinkingSummaries = thinkingSummaries
@@ -19976,6 +23699,7 @@ extension Components {
                 case maxOutputTokens = "max_output_tokens"
                 case seed
                 case stopSequences = "stop_sequences"
+                case streamFunctionCallArguments = "stream_function_call_arguments"
                 case structuredSpeechConfig = "structured_speech_config"
                 case thinkingLevel = "thinking_level"
                 case thinkingSummaries = "thinking_summaries"
@@ -19984,7 +23708,7 @@ extension Components {
                 case videoConfig = "video_config"
             }
         }
-        /// Response for `GetEnvironmentFiles`.
+        /// Response for getting an environment's files.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsGetEnvironmentFilesResponse`.
         public struct InteractionsGetEnvironmentFilesResponse: Codable, Hashable, Sendable {
@@ -20912,10 +24636,80 @@ extension Components {
                 case extensions
             }
         }
+        /// Metadata and annotations for an image.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsImageAnnotation`.
+        @frozen public enum InteractionsImageAnnotation: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/InteractionsImageAnnotation/case1`.
+            case InteractionsImageMetadata(Components.Schemas.InteractionsImageMetadata)
+            /// - Remark: Generated from `#/components/schemas/InteractionsImageAnnotation/case2`.
+            case InteractionsImageUrlCitation(Components.Schemas.InteractionsImageUrlCitation)
+            public init(from decoder: any Swift.Decoder) throws {
+                var errors: [any Swift.Error] = []
+                do {
+                    self = .InteractionsImageMetadata(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
+                    self = .InteractionsImageUrlCitation(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    type: Self.self,
+                    codingPath: decoder.codingPath,
+                    errors: errors
+                )
+            }
+            public func encode(to encoder: any Swift.Encoder) throws {
+                switch self {
+                case let .InteractionsImageMetadata(value):
+                    try value.encode(to: encoder)
+                case let .InteractionsImageUrlCitation(value):
+                    try value.encode(to: encoder)
+                }
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/InteractionsImageAnnotationDelta`.
+        public struct InteractionsImageAnnotationDelta: Codable, Hashable, Sendable {
+            /// Citation information for model-generated image content.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsImageAnnotationDelta/annotations`.
+            public var annotations: [Components.Schemas.InteractionsImageAnnotation]?
+            /// - Remark: Generated from `#/components/schemas/InteractionsImageAnnotationDelta/type`.
+            @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case imageAnnotationDelta = "image_annotation_delta"
+            }
+            /// - Remark: Generated from `#/components/schemas/InteractionsImageAnnotationDelta/type`.
+            public var _type: Components.Schemas.InteractionsImageAnnotationDelta._TypePayload
+            /// Creates a new `InteractionsImageAnnotationDelta`.
+            ///
+            /// - Parameters:
+            ///   - annotations: Citation information for model-generated image content.
+            ///   - _type:
+            public init(
+                annotations: [Components.Schemas.InteractionsImageAnnotation]? = nil,
+                _type: Components.Schemas.InteractionsImageAnnotationDelta._TypePayload
+            ) {
+                self.annotations = annotations
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case annotations
+                case _type = "type"
+            }
+        }
         /// An image content block.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsImageContent`.
         public struct InteractionsImageContent: Codable, Hashable, Sendable {
+            /// Metadata and annotations for this image.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsImageContent/annotations`.
+            public var annotations: [Components.Schemas.InteractionsImageAnnotation]?
             /// The image content.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsImageContent/data`.
@@ -20952,18 +24746,21 @@ extension Components {
             /// Creates a new `InteractionsImageContent`.
             ///
             /// - Parameters:
+            ///   - annotations: Metadata and annotations for this image.
             ///   - data: The image content.
             ///   - mimeType: The mime type of the image.
             ///   - resolution:
             ///   - _type:
             ///   - uri: The URI of the image.
             public init(
+                annotations: [Components.Schemas.InteractionsImageAnnotation]? = nil,
                 data: OpenAPIRuntime.Base64EncodedData? = nil,
                 mimeType: Components.Schemas.InteractionsImageContent.MimeTypePayload? = nil,
                 resolution: Components.Schemas.InteractionsMediaResolution? = nil,
                 _type: Components.Schemas.InteractionsImageContent._TypePayload,
                 uri: Swift.String? = nil
             ) {
+                self.annotations = annotations
                 self.data = data
                 self.mimeType = mimeType
                 self.resolution = resolution
@@ -20971,6 +24768,7 @@ extension Components {
                 self.uri = uri
             }
             public enum CodingKeys: String, CodingKey {
+                case annotations
                 case data
                 case mimeType = "mime_type"
                 case resolution
@@ -21034,6 +24832,44 @@ extension Components {
                 case uri
             }
         }
+        /// Metadata describing how the model uses an input image.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsImageMetadata`.
+        public struct InteractionsImageMetadata: Codable, Hashable, Sendable {
+            /// How the model uses this image.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsImageMetadata/reference_type`.
+            @frozen public enum ReferenceTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case baseImage = "base_image"
+                case mask = "mask"
+            }
+            /// How the model uses this image.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsImageMetadata/reference_type`.
+            public var referenceType: Components.Schemas.InteractionsImageMetadata.ReferenceTypePayload?
+            /// - Remark: Generated from `#/components/schemas/InteractionsImageMetadata/type`.
+            @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case imageMetadata = "image_metadata"
+            }
+            /// - Remark: Generated from `#/components/schemas/InteractionsImageMetadata/type`.
+            public var _type: Components.Schemas.InteractionsImageMetadata._TypePayload
+            /// Creates a new `InteractionsImageMetadata`.
+            ///
+            /// - Parameters:
+            ///   - referenceType: How the model uses this image.
+            ///   - _type:
+            public init(
+                referenceType: Components.Schemas.InteractionsImageMetadata.ReferenceTypePayload? = nil,
+                _type: Components.Schemas.InteractionsImageMetadata._TypePayload
+            ) {
+                self.referenceType = referenceType
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case referenceType = "reference_type"
+                case _type = "type"
+            }
+        }
         /// Configuration for image output format.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsImageResponseFormat`.
@@ -21061,6 +24897,18 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsImageResponseFormat/aspect_ratio`.
             public var aspectRatio: Components.Schemas.InteractionsImageResponseFormat.AspectRatioPayload?
+            /// Background transparency mode for the image output.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsImageResponseFormat/background`.
+            @frozen public enum BackgroundPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case auto = "auto"
+                case transparent = "transparent"
+                case opaque = "opaque"
+            }
+            /// Background transparency mode for the image output.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsImageResponseFormat/background`.
+            public var background: Components.Schemas.InteractionsImageResponseFormat.BackgroundPayload?
             /// The delivery mode for the image output.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsImageResponseFormat/delivery`.
@@ -21080,6 +24928,7 @@ extension Components {
                 case _1k = "1K"
                 case _2k = "2K"
                 case _4k = "4K"
+                case _8k = "8K"
             }
             /// The size of the image output.
             ///
@@ -21090,6 +24939,7 @@ extension Components {
             /// - Remark: Generated from `#/components/schemas/InteractionsImageResponseFormat/mime_type`.
             @frozen public enum MimeTypePayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case imageJpeg = "image/jpeg"
+                case imagePng = "image/png"
             }
             /// The MIME type of the image output.
             ///
@@ -21105,18 +24955,21 @@ extension Components {
             ///
             /// - Parameters:
             ///   - aspectRatio: The aspect ratio for the image output.
+            ///   - background: Background transparency mode for the image output.
             ///   - delivery: The delivery mode for the image output.
             ///   - imageSize: The size of the image output.
             ///   - mimeType: The MIME type of the image output.
             ///   - _type:
             public init(
                 aspectRatio: Components.Schemas.InteractionsImageResponseFormat.AspectRatioPayload? = nil,
+                background: Components.Schemas.InteractionsImageResponseFormat.BackgroundPayload? = nil,
                 delivery: Components.Schemas.InteractionsImageResponseFormat.DeliveryPayload? = nil,
                 imageSize: Components.Schemas.InteractionsImageResponseFormat.ImageSizePayload? = nil,
                 mimeType: Components.Schemas.InteractionsImageResponseFormat.MimeTypePayload? = nil,
                 _type: Components.Schemas.InteractionsImageResponseFormat._TypePayload
             ) {
                 self.aspectRatio = aspectRatio
+                self.background = background
                 self.delivery = delivery
                 self.imageSize = imageSize
                 self.mimeType = mimeType
@@ -21124,10 +24977,58 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case aspectRatio = "aspect_ratio"
+                case background
                 case delivery
                 case imageSize = "image_size"
                 case mimeType = "mime_type"
                 case _type = "type"
+            }
+        }
+        /// A URL citation annotation.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsImageUrlCitation`.
+        public struct InteractionsImageUrlCitation: Codable, Hashable, Sendable {
+            /// The URL of the image from the source used for grounding.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsImageUrlCitation/image_url`.
+            public var imageUrl: Swift.String?
+            /// The title of the URL.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsImageUrlCitation/title`.
+            public var title: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/InteractionsImageUrlCitation/type`.
+            @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case urlCitation = "url_citation"
+            }
+            /// - Remark: Generated from `#/components/schemas/InteractionsImageUrlCitation/type`.
+            public var _type: Components.Schemas.InteractionsImageUrlCitation._TypePayload
+            /// The URL.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsImageUrlCitation/url`.
+            public var url: Swift.String?
+            /// Creates a new `InteractionsImageUrlCitation`.
+            ///
+            /// - Parameters:
+            ///   - imageUrl: The URL of the image from the source used for grounding.
+            ///   - title: The title of the URL.
+            ///   - _type:
+            ///   - url: The URL.
+            public init(
+                imageUrl: Swift.String? = nil,
+                title: Swift.String? = nil,
+                _type: Components.Schemas.InteractionsImageUrlCitation._TypePayload,
+                url: Swift.String? = nil
+            ) {
+                self.imageUrl = imageUrl
+                self.title = title
+                self._type = _type
+                self.url = url
+            }
+            public enum CodingKeys: String, CodingKey {
+                case imageUrl = "image_url"
+                case title
+                case _type = "type"
+                case url
             }
         }
         /// - Remark: Generated from `#/components/schemas/InteractionsInjectionLocation`.
@@ -21197,9 +25098,59 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsInteraction/background`.
             public var background: Swift.Bool?
+            /// Input only. Request-level prefix caching controls for this turn. When omitted, the
+            /// project or platform default applies. Not stored or inherited across
+            /// `previous_interaction_id` turns.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsInteraction/cache_control`.
+            @frozen public enum CacheControlPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/InteractionsInteraction/cache_control/case1`.
+                case InteractionsRequestCacheControl(Components.Schemas.InteractionsRequestCacheControl)
+                /// - Remark: Generated from `#/components/schemas/InteractionsInteraction/cache_control/case2`.
+                @frozen public enum Case2Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case off = "off"
+                }
+                /// - Remark: Generated from `#/components/schemas/InteractionsInteraction/cache_control/case2`.
+                case case2(Components.Schemas.InteractionsInteraction.CacheControlPayload.Case2Payload)
+                public init(from decoder: any Swift.Decoder) throws {
+                    var errors: [any Swift.Error] = []
+                    do {
+                        self = .InteractionsRequestCacheControl(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case2(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    switch self {
+                    case let .InteractionsRequestCacheControl(value):
+                        try value.encode(to: encoder)
+                    case let .case2(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    }
+                }
+            }
+            /// Input only. Request-level prefix caching controls for this turn. When omitted, the
+            /// project or platform default applies. Not stored or inherited across
+            /// `previous_interaction_id` turns.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsInteraction/cache_control`.
+            public var cacheControl: Components.Schemas.InteractionsInteraction.CacheControlPayload?
             /// Opaque token to resume a long decode. Output: set when status is
             /// REQUIRES_CONTINUATION and decoding can be resumed. Input: pass the latest
-            /// token back unchanged in CreateInteraction to continue decoding.
+            /// token back unchanged when creating the next interaction to continue
+            /// decoding.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsInteraction/continuation_token`.
             public var continuationToken: OpenAPIRuntime.Base64EncodedData?
@@ -21415,6 +25366,7 @@ extension Components {
             ///   - agent:
             ///   - agentConfig: Configuration parameters for the agent interaction.
             ///   - background: Input only. Whether to run the model interaction in the background.
+            ///   - cacheControl: Input only. Request-level prefix caching controls for this turn. When omitted, the
             ///   - continuationToken: Opaque token to resume a long decode. Output: set when status is
             ///   - created: Required. Output only. The time at which the response was created in ISO 8601 format
             ///   - environment: The environment configuration for the interaction. Can be an object
@@ -21443,6 +25395,7 @@ extension Components {
                 agent: Components.Schemas.InteractionsAgentOption? = nil,
                 agentConfig: Components.Schemas.InteractionsInteraction.AgentConfigPayload? = nil,
                 background: Swift.Bool? = nil,
+                cacheControl: Components.Schemas.InteractionsInteraction.CacheControlPayload? = nil,
                 continuationToken: OpenAPIRuntime.Base64EncodedData? = nil,
                 created: Swift.String,
                 environment: Components.Schemas.InteractionsInteraction.EnvironmentPayload? = nil,
@@ -21471,6 +25424,7 @@ extension Components {
                 self.agent = agent
                 self.agentConfig = agentConfig
                 self.background = background
+                self.cacheControl = cacheControl
                 self.continuationToken = continuationToken
                 self.created = created
                 self.environment = environment
@@ -21500,6 +25454,7 @@ extension Components {
                 case agent
                 case agentConfig = "agent_config"
                 case background
+                case cacheControl = "cache_control"
                 case continuationToken = "continuation_token"
                 case created
                 case environment
@@ -21702,8 +25657,8 @@ extension Components {
             public var agent: Swift.String?
             /// Opaque token to resume a long decode.
             /// Output: set when status is INCOMPLETE and decoding can be resumed.
-            /// Input: pass the latest token back unchanged in CreateInteraction to
-            /// continue decoding.
+            /// Input: pass the latest token back unchanged when creating the next
+            /// interaction to continue decoding.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsInteractionSseEventInteraction/continuation_token`.
             public var continuationToken: OpenAPIRuntime.Base64EncodedData?
@@ -21943,6 +25898,33 @@ extension Components {
                 }
             }
         }
+        /// - Remark: Generated from `#/components/schemas/InteractionsListAgentTemplatesResponse`.
+        public struct InteractionsListAgentTemplatesResponse: Codable, Hashable, Sendable {
+            /// The list of agent templates (each populated with its latest version).
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsListAgentTemplatesResponse/agent_templates`.
+            public var agentTemplates: [Components.Schemas.InteractionsAgentTemplate]?
+            /// A token to retrieve the next page of results.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsListAgentTemplatesResponse/next_page_token`.
+            public var nextPageToken: Swift.String?
+            /// Creates a new `InteractionsListAgentTemplatesResponse`.
+            ///
+            /// - Parameters:
+            ///   - agentTemplates: The list of agent templates (each populated with its latest version).
+            ///   - nextPageToken: A token to retrieve the next page of results.
+            public init(
+                agentTemplates: [Components.Schemas.InteractionsAgentTemplate]? = nil,
+                nextPageToken: Swift.String? = nil
+            ) {
+                self.agentTemplates = agentTemplates
+                self.nextPageToken = nextPageToken
+            }
+            public enum CodingKeys: String, CodingKey {
+                case agentTemplates = "agent_templates"
+                case nextPageToken = "next_page_token"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/InteractionsListAgentsResponse`.
         public struct InteractionsListAgentsResponse: Codable, Hashable, Sendable {
             /// The list of agents.
@@ -21993,7 +25975,7 @@ extension Components {
                 case nextPageToken = "next_page_token"
             }
         }
-        /// Response for `ListEnvironments`.
+        /// Response for listing environments.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsListEnvironmentsResponse`.
         public struct InteractionsListEnvironmentsResponse: Codable, Hashable, Sendable {
@@ -22022,12 +26004,12 @@ extension Components {
                 case nextPageToken = "next_page_token"
             }
         }
-        /// Response message for TriggerService.ListTriggerExecutions.
+        /// Response for listing trigger executions.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsListTriggerExecutionsResponse`.
         public struct InteractionsListTriggerExecutionsResponse: Codable, Hashable, Sendable {
-            /// A page token, received from a previous `ListTriggerExecutions` call.
-            /// Provide this to retrieve the subsequent page.
+            /// A token to retrieve the next page of trigger executions. Pass it as
+            /// `page_token` in the next request. If empty, there are no more pages.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsListTriggerExecutionsResponse/next_page_token`.
             public var nextPageToken: Swift.String?
@@ -22038,7 +26020,7 @@ extension Components {
             /// Creates a new `InteractionsListTriggerExecutionsResponse`.
             ///
             /// - Parameters:
-            ///   - nextPageToken: A page token, received from a previous `ListTriggerExecutions` call.
+            ///   - nextPageToken: A token to retrieve the next page of trigger executions. Pass it as
             ///   - triggerExecutions: The list of trigger executions.
             public init(
                 nextPageToken: Swift.String? = nil,
@@ -22052,12 +26034,12 @@ extension Components {
                 case triggerExecutions = "trigger_executions"
             }
         }
-        /// Response message for TriggerService.ListTriggers.
+        /// Response for listing triggers.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsListTriggersResponse`.
         public struct InteractionsListTriggersResponse: Codable, Hashable, Sendable {
-            /// A page token, received from a previous `ListTriggers` call.
-            /// Provide this to retrieve the subsequent page.
+            /// A token to retrieve the next page of triggers. Pass it as `page_token` in
+            /// the next request. If empty, there are no more pages.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsListTriggersResponse/next_page_token`.
             public var nextPageToken: Swift.String?
@@ -22068,7 +26050,7 @@ extension Components {
             /// Creates a new `InteractionsListTriggersResponse`.
             ///
             /// - Parameters:
-            ///   - nextPageToken: A page token, received from a previous `ListTriggers` call.
+            ///   - nextPageToken: A token to retrieve the next page of triggers. Pass it as `page_token` in
             ///   - triggers: The list of triggers.
             public init(
                 nextPageToken: Swift.String? = nil,
@@ -22082,7 +26064,7 @@ extension Components {
                 case triggers
             }
         }
-        /// Response message for `VoicesService.ListVoices`.
+        /// Response for listing voices.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsListVoicesResponse`.
         public struct InteractionsListVoicesResponse: Codable, Hashable, Sendable {
@@ -22112,7 +26094,7 @@ extension Components {
                 case voices
             }
         }
-        /// Response message for WebhookService.ListWebhooks.
+        /// Response for listing webhooks.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsListWebhooksResponse`.
         public struct InteractionsListWebhooksResponse: Codable, Hashable, Sendable {
@@ -22150,6 +26132,14 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsMcpServer/allowed_tools`.
             public var allowedTools: [Components.Schemas.InteractionsAllowedTools]?
+            /// Optional reference to a server-managed Credential resource by ID.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsMcpServer/credential`.
+            public var credential: Swift.String?
+            /// If true, loading of tools on this MCP server is deferred.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsMcpServer/defer_loading`.
+            public var deferLoading: Swift.Bool?
             /// Optional: Fields for authentication headers, timeouts, etc., if needed.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsMcpServer/headers`.
@@ -22193,18 +26183,24 @@ extension Components {
             ///
             /// - Parameters:
             ///   - allowedTools: The allowed tools.
+            ///   - credential: Optional reference to a server-managed Credential resource by ID.
+            ///   - deferLoading: If true, loading of tools on this MCP server is deferred.
             ///   - headers: Optional: Fields for authentication headers, timeouts, etc., if needed.
             ///   - name: The name of the MCPServer.
             ///   - _type:
             ///   - url: The full URL for the MCPServer endpoint.
             public init(
                 allowedTools: [Components.Schemas.InteractionsAllowedTools]? = nil,
+                credential: Swift.String? = nil,
+                deferLoading: Swift.Bool? = nil,
                 headers: Components.Schemas.InteractionsMcpServer.HeadersPayload? = nil,
                 name: Swift.String? = nil,
                 _type: Components.Schemas.InteractionsMcpServer._TypePayload,
                 url: Swift.String? = nil
             ) {
                 self.allowedTools = allowedTools
+                self.credential = credential
+                self.deferLoading = deferLoading
                 self.headers = headers
                 self.name = name
                 self._type = _type
@@ -22212,6 +26208,8 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case allowedTools = "allowed_tools"
+                case credential
+                case deferLoading = "defer_loading"
                 case headers
                 case name
                 case _type = "type"
@@ -22359,11 +26357,37 @@ extension Components {
                 /// - Remark: Generated from `#/components/schemas/InteractionsMcpServerToolResultDelta/result/Case1Payload`.
                 @frozen public enum Case1PayloadPayload: Codable, Hashable, Sendable {
                     /// - Remark: Generated from `#/components/schemas/InteractionsMcpServerToolResultDelta/result/Case1Payload/case1`.
-                    case InteractionsImageContent(Components.Schemas.InteractionsImageContent)
+                    case InteractionsAudioContent(Components.Schemas.InteractionsAudioContent)
                     /// - Remark: Generated from `#/components/schemas/InteractionsMcpServerToolResultDelta/result/Case1Payload/case2`.
+                    case InteractionsDocumentContent(Components.Schemas.InteractionsDocumentContent)
+                    /// - Remark: Generated from `#/components/schemas/InteractionsMcpServerToolResultDelta/result/Case1Payload/case3`.
+                    case InteractionsFunction(Components.Schemas.InteractionsFunction)
+                    /// - Remark: Generated from `#/components/schemas/InteractionsMcpServerToolResultDelta/result/Case1Payload/case4`.
+                    case InteractionsImageContent(Components.Schemas.InteractionsImageContent)
+                    /// - Remark: Generated from `#/components/schemas/InteractionsMcpServerToolResultDelta/result/Case1Payload/case5`.
                     case InteractionsTextContent(Components.Schemas.InteractionsTextContent)
+                    /// - Remark: Generated from `#/components/schemas/InteractionsMcpServerToolResultDelta/result/Case1Payload/case6`.
+                    case InteractionsVideoContent(Components.Schemas.InteractionsVideoContent)
                     public init(from decoder: any Swift.Decoder) throws {
                         var errors: [any Swift.Error] = []
+                        do {
+                            self = .InteractionsAudioContent(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .InteractionsDocumentContent(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .InteractionsFunction(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
                         do {
                             self = .InteractionsImageContent(try .init(from: decoder))
                             return
@@ -22376,6 +26400,12 @@ extension Components {
                         } catch {
                             errors.append(error)
                         }
+                        do {
+                            self = .InteractionsVideoContent(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
                         throw Swift.DecodingError.failedToDecodeOneOfSchema(
                             type: Self.self,
                             codingPath: decoder.codingPath,
@@ -22384,9 +26414,17 @@ extension Components {
                     }
                     public func encode(to encoder: any Swift.Encoder) throws {
                         switch self {
+                        case let .InteractionsAudioContent(value):
+                            try value.encode(to: encoder)
+                        case let .InteractionsDocumentContent(value):
+                            try value.encode(to: encoder)
+                        case let .InteractionsFunction(value):
+                            try value.encode(to: encoder)
                         case let .InteractionsImageContent(value):
                             try value.encode(to: encoder)
                         case let .InteractionsTextContent(value):
+                            try value.encode(to: encoder)
+                        case let .InteractionsVideoContent(value):
                             try value.encode(to: encoder)
                         }
                     }
@@ -22490,11 +26528,37 @@ extension Components {
                 /// - Remark: Generated from `#/components/schemas/InteractionsMcpServerToolResultStep/result/Case1Payload`.
                 @frozen public enum Case1PayloadPayload: Codable, Hashable, Sendable {
                     /// - Remark: Generated from `#/components/schemas/InteractionsMcpServerToolResultStep/result/Case1Payload/case1`.
-                    case InteractionsImageContent(Components.Schemas.InteractionsImageContent)
+                    case InteractionsAudioContent(Components.Schemas.InteractionsAudioContent)
                     /// - Remark: Generated from `#/components/schemas/InteractionsMcpServerToolResultStep/result/Case1Payload/case2`.
+                    case InteractionsDocumentContent(Components.Schemas.InteractionsDocumentContent)
+                    /// - Remark: Generated from `#/components/schemas/InteractionsMcpServerToolResultStep/result/Case1Payload/case3`.
+                    case InteractionsFunction(Components.Schemas.InteractionsFunction)
+                    /// - Remark: Generated from `#/components/schemas/InteractionsMcpServerToolResultStep/result/Case1Payload/case4`.
+                    case InteractionsImageContent(Components.Schemas.InteractionsImageContent)
+                    /// - Remark: Generated from `#/components/schemas/InteractionsMcpServerToolResultStep/result/Case1Payload/case5`.
                     case InteractionsTextContent(Components.Schemas.InteractionsTextContent)
+                    /// - Remark: Generated from `#/components/schemas/InteractionsMcpServerToolResultStep/result/Case1Payload/case6`.
+                    case InteractionsVideoContent(Components.Schemas.InteractionsVideoContent)
                     public init(from decoder: any Swift.Decoder) throws {
                         var errors: [any Swift.Error] = []
+                        do {
+                            self = .InteractionsAudioContent(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .InteractionsDocumentContent(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
+                        do {
+                            self = .InteractionsFunction(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
                         do {
                             self = .InteractionsImageContent(try .init(from: decoder))
                             return
@@ -22507,6 +26571,12 @@ extension Components {
                         } catch {
                             errors.append(error)
                         }
+                        do {
+                            self = .InteractionsVideoContent(try .init(from: decoder))
+                            return
+                        } catch {
+                            errors.append(error)
+                        }
                         throw Swift.DecodingError.failedToDecodeOneOfSchema(
                             type: Self.self,
                             codingPath: decoder.codingPath,
@@ -22515,9 +26585,17 @@ extension Components {
                     }
                     public func encode(to encoder: any Swift.Encoder) throws {
                         switch self {
+                        case let .InteractionsAudioContent(value):
+                            try value.encode(to: encoder)
+                        case let .InteractionsDocumentContent(value):
+                            try value.encode(to: encoder)
+                        case let .InteractionsFunction(value):
+                            try value.encode(to: encoder)
                         case let .InteractionsImageContent(value):
                             try value.encode(to: encoder)
                         case let .InteractionsTextContent(value):
+                            try value.encode(to: encoder)
+                        case let .InteractionsVideoContent(value):
                             try value.encode(to: encoder)
                         }
                     }
@@ -22679,6 +26757,135 @@ extension Components {
                 case _type = "type"
             }
         }
+        /// Calibrated result for a `NoulQuestion`.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsNoulAnswer`.
+        public struct InteractionsNoulAnswer: Codable, Hashable, Sendable {
+            /// Required. Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated
+            /// probability of the winning outcome:
+            /// - `NoulAnswer`: `max(noul, 1 - noul)`
+            /// - `ChoiceAnswer`: `p_max` (the probability of `choice`)
+            /// - `ScoreAnswer`: `p_max` (the highest probability in `probabilities`).
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsNoulAnswer/confidence`.
+            public var confidence: Swift.Double
+            /// Required. Output only. Calibrated probability `P(true)` in `[0.01, 0.99]`.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsNoulAnswer/noul`.
+            public var noul: Swift.Double
+            /// - Remark: Generated from `#/components/schemas/InteractionsNoulAnswer/type`.
+            @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case noul = "noul"
+            }
+            /// - Remark: Generated from `#/components/schemas/InteractionsNoulAnswer/type`.
+            public var _type: Components.Schemas.InteractionsNoulAnswer._TypePayload
+            /// Creates a new `InteractionsNoulAnswer`.
+            ///
+            /// - Parameters:
+            ///   - confidence: Required. Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated
+            ///   - noul: Required. Output only. Calibrated probability `P(true)` in `[0.01, 0.99]`.
+            ///   - _type:
+            public init(
+                confidence: Swift.Double,
+                noul: Swift.Double,
+                _type: Components.Schemas.InteractionsNoulAnswer._TypePayload
+            ) {
+                self.confidence = confidence
+                self.noul = noul
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case confidence
+                case noul
+                case _type = "type"
+            }
+        }
+        /// A binary (true / false) decision question.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsNoulQuestion`.
+        public struct InteractionsNoulQuestion: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/InteractionsNoulQuestion/criteria`.
+            public var criteria: Components.Schemas.InteractionsCriteria?
+            /// Required. Human-readable decision guidelines, rubrics, or criteria evaluated
+            /// against the shared `input`. At least one content block is required.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsNoulQuestion/instructions`.
+            @frozen public enum InstructionsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/InteractionsNoulQuestion/instructions/case1`.
+                case InteractionsDecisionInstructionContent(Components.Schemas.InteractionsDecisionInstructionContent)
+                /// - Remark: Generated from `#/components/schemas/InteractionsNoulQuestion/instructions/case2`.
+                case case2([Components.Schemas.InteractionsDecisionInstructionContent])
+                /// - Remark: Generated from `#/components/schemas/InteractionsNoulQuestion/instructions/case3`.
+                case case3(Swift.String)
+                public init(from decoder: any Swift.Decoder) throws {
+                    var errors: [any Swift.Error] = []
+                    do {
+                        self = .InteractionsDecisionInstructionContent(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case2(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case3(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    switch self {
+                    case let .InteractionsDecisionInstructionContent(value):
+                        try value.encode(to: encoder)
+                    case let .case2(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    case let .case3(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    }
+                }
+            }
+            /// Required. Human-readable decision guidelines, rubrics, or criteria evaluated
+            /// against the shared `input`. At least one content block is required.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsNoulQuestion/instructions`.
+            public var instructions: Components.Schemas.InteractionsNoulQuestion.InstructionsPayload
+            /// - Remark: Generated from `#/components/schemas/InteractionsNoulQuestion/type`.
+            @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case noul = "noul"
+            }
+            /// - Remark: Generated from `#/components/schemas/InteractionsNoulQuestion/type`.
+            public var _type: Components.Schemas.InteractionsNoulQuestion._TypePayload
+            /// Creates a new `InteractionsNoulQuestion`.
+            ///
+            /// - Parameters:
+            ///   - criteria:
+            ///   - instructions: Required. Human-readable decision guidelines, rubrics, or criteria evaluated
+            ///   - _type:
+            public init(
+                criteria: Components.Schemas.InteractionsCriteria? = nil,
+                instructions: Components.Schemas.InteractionsNoulQuestion.InstructionsPayload,
+                _type: Components.Schemas.InteractionsNoulQuestion._TypePayload
+            ) {
+                self.criteria = criteria
+                self.instructions = instructions
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case criteria
+                case instructions
+                case _type = "type"
+            }
+        }
         /// Configuration for OAuth2 credentials with automatic token refresh.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsOAuth2Config`.
@@ -22811,7 +27018,55 @@ extension Components {
                 case _type = "type"
             }
         }
-        /// Request message for WebhookService.PingWebhook.
+        /// Processing options for paginated documents, such as PDFs, Office
+        /// documents, and presentations.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsPageProcessingOptions`.
+        public struct InteractionsPageProcessingOptions: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/InteractionsPageProcessingOptions/ContentLayersPayload`.
+            @frozen public enum ContentLayersPayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case pageImage = "page_image"
+                case pageText = "page_text"
+            }
+            /// Optional. Content layers to extract from a paginated document.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsPageProcessingOptions/content_layers`.
+            public typealias ContentLayersPayload = [Components.Schemas.InteractionsPageProcessingOptions.ContentLayersPayloadPayload]
+            /// Optional. Content layers to extract from a paginated document.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsPageProcessingOptions/content_layers`.
+            public var contentLayers: Components.Schemas.InteractionsPageProcessingOptions.ContentLayersPayload?
+            /// Optional. 1-indexed end page, inclusive. Must be >= `start_page` if
+            /// `start_page` is set.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsPageProcessingOptions/end_page`.
+            public var endPage: Swift.Int32?
+            /// Optional. 1-indexed start page, inclusive.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsPageProcessingOptions/start_page`.
+            public var startPage: Swift.Int32?
+            /// Creates a new `InteractionsPageProcessingOptions`.
+            ///
+            /// - Parameters:
+            ///   - contentLayers: Optional. Content layers to extract from a paginated document.
+            ///   - endPage: Optional. 1-indexed end page, inclusive. Must be >= `start_page` if
+            ///   - startPage: Optional. 1-indexed start page, inclusive.
+            public init(
+                contentLayers: Components.Schemas.InteractionsPageProcessingOptions.ContentLayersPayload? = nil,
+                endPage: Swift.Int32? = nil,
+                startPage: Swift.Int32? = nil
+            ) {
+                self.contentLayers = contentLayers
+                self.endPage = endPage
+                self.startPage = startPage
+            }
+            public enum CodingKeys: String, CodingKey {
+                case contentLayers = "content_layers"
+                case endPage = "end_page"
+                case startPage = "start_page"
+            }
+        }
+        /// Request for pinging a webhook.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsPingWebhookRequest`.
         public struct InteractionsPingWebhookRequest: Codable, Hashable, Sendable {
@@ -22831,7 +27086,7 @@ extension Components {
                 case id
             }
         }
-        /// Response message for WebhookService.PingWebhook.
+        /// Response for pinging a webhook.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsPingWebhookResponse`.
         public typealias InteractionsPingWebhookResponse = OpenAPIRuntime.OpenAPIObjectContainer
@@ -23100,9 +27355,48 @@ extension Components {
                 case _type = "type"
             }
         }
+        /// Feedback from input content filters.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsPromptFeedback`.
+        public struct InteractionsPromptFeedback: Codable, Hashable, Sendable {
+            /// Optional. If set, the input was blocked and no answers are returned.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsPromptFeedback/block_reason`.
+            @frozen public enum BlockReasonPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case safety = "safety"
+                case other = "other"
+                case blocklist = "blocklist"
+                case prohibitedContent = "prohibited_content"
+                case imageSafety = "image_safety"
+            }
+            /// Optional. If set, the input was blocked and no answers are returned.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsPromptFeedback/block_reason`.
+            public var blockReason: Components.Schemas.InteractionsPromptFeedback.BlockReasonPayload?
+            /// Optional. Optional message detailing the reason for blocking.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsPromptFeedback/block_reason_message`.
+            public var blockReasonMessage: Swift.String?
+            /// Creates a new `InteractionsPromptFeedback`.
+            ///
+            /// - Parameters:
+            ///   - blockReason: Optional. If set, the input was blocked and no answers are returned.
+            ///   - blockReasonMessage: Optional. Optional message detailing the reason for blocking.
+            public init(
+                blockReason: Components.Schemas.InteractionsPromptFeedback.BlockReasonPayload? = nil,
+                blockReasonMessage: Swift.String? = nil
+            ) {
+                self.blockReason = blockReason
+                self.blockReasonMessage = blockReasonMessage
+            }
+            public enum CodingKeys: String, CodingKey {
+                case blockReason = "block_reason"
+                case blockReasonMessage = "block_reason_message"
+            }
+        }
         /// Parameters for prompted voice generation.
-        /// Required in `CreateVoice` when `type` is `"prompted"`. Returned in
-        /// `CreateVoice`, `GetVoice`, and `ListVoices` responses for prompted voices.
+        /// Required when creating a voice with `type` `"prompted"`. Returned when
+        /// creating, getting, or listing prompted voices.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsPromptedVoice`.
         public struct InteractionsPromptedVoice: Codable, Hashable, Sendable {
@@ -23137,6 +27431,53 @@ extension Components {
                 case input
             }
         }
+        /// A single decision question.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsQuestion`.
+        @frozen public enum InteractionsQuestion: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/InteractionsQuestion/case1`.
+            case InteractionsChoiceQuestion(Components.Schemas.InteractionsChoiceQuestion)
+            /// - Remark: Generated from `#/components/schemas/InteractionsQuestion/case2`.
+            case InteractionsNoulQuestion(Components.Schemas.InteractionsNoulQuestion)
+            /// - Remark: Generated from `#/components/schemas/InteractionsQuestion/case3`.
+            case InteractionsScoreQuestion(Components.Schemas.InteractionsScoreQuestion)
+            public init(from decoder: any Swift.Decoder) throws {
+                var errors: [any Swift.Error] = []
+                do {
+                    self = .InteractionsChoiceQuestion(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
+                    self = .InteractionsNoulQuestion(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
+                    self = .InteractionsScoreQuestion(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    type: Self.self,
+                    codingPath: decoder.codingPath,
+                    errors: errors
+                )
+            }
+            public func encode(to encoder: any Swift.Encoder) throws {
+                switch self {
+                case let .InteractionsChoiceQuestion(value):
+                    try value.encode(to: encoder)
+                case let .InteractionsNoulQuestion(value):
+                    try value.encode(to: encoder)
+                case let .InteractionsScoreQuestion(value):
+                    try value.encode(to: encoder)
+                }
+            }
+        }
         /// Input only. Parameters for replicated voice generation.
         /// Required on input when `type` is `"replicated"`. Not returned in
         /// responses.
@@ -23162,6 +27503,33 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case consentAudio = "consent_audio"
                 case sourceAudio = "source_audio"
+            }
+        }
+        /// Request-level prefix caching controls.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsRequestCacheControl`.
+        public struct InteractionsRequestCacheControl: Codable, Hashable, Sendable {
+            /// Required. Request-level prefix caching mode. Omitting `cache_control` applies the
+            /// project or platform default.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsRequestCacheControl/mode`.
+            @frozen public enum ModePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case off = "off"
+            }
+            /// Required. Request-level prefix caching mode. Omitting `cache_control` applies the
+            /// project or platform default.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsRequestCacheControl/mode`.
+            public var mode: Components.Schemas.InteractionsRequestCacheControl.ModePayload
+            /// Creates a new `InteractionsRequestCacheControl`.
+            ///
+            /// - Parameters:
+            ///   - mode: Required. Request-level prefix caching mode. Omitting `cache_control` applies the
+            public init(mode: Components.Schemas.InteractionsRequestCacheControl.ModePayload) {
+                self.mode = mode
+            }
+            public enum CodingKeys: String, CodingKey {
+                case mode
             }
         }
         /// - Remark: Generated from `#/components/schemas/InteractionsResponseFormat`.
@@ -23293,7 +27661,7 @@ extension Components {
                 case url
             }
         }
-        /// Request message for WebhookService.RotateSigningSecret.
+        /// Request for rotating a webhook's signing secret.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsRotateSigningSecretRequest`.
         public struct InteractionsRotateSigningSecretRequest: Codable, Hashable, Sendable {
@@ -23330,7 +27698,7 @@ extension Components {
                 case revocationBehavior = "revocation_behavior"
             }
         }
-        /// Response message for WebhookService.RotateSigningSecret.
+        /// Response for rotating a webhook's signing secret.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsRotateSigningSecretResponse`.
         public struct InteractionsRotateSigningSecretResponse: Codable, Hashable, Sendable {
@@ -23349,7 +27717,7 @@ extension Components {
                 case secret
             }
         }
-        /// Request message for TriggerService.RunTrigger.
+        /// Request for running a trigger.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsRunTriggerRequest`.
         public struct InteractionsRunTriggerRequest: Codable, Hashable, Sendable {
@@ -23428,6 +27796,197 @@ extension Components {
                 case _type = "type"
             }
         }
+        /// Calibrated result for a `ScoreQuestion`.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsScoreAnswer`.
+        public struct InteractionsScoreAnswer: Codable, Hashable, Sendable {
+            /// Required. Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated
+            /// probability of the winning outcome:
+            /// - `NoulAnswer`: `max(noul, 1 - noul)`
+            /// - `ChoiceAnswer`: `p_max` (the probability of `choice`)
+            /// - `ScoreAnswer`: `p_max` (the highest probability in `probabilities`).
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsScoreAnswer/confidence`.
+            public var confidence: Swift.Double
+            /// Required. Output only. Rubric description for each non-empty 0-based level index.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsScoreAnswer/legend`.
+            public struct LegendPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.String]
+                /// Creates a new `LegendPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.String] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Required. Output only. Rubric description for each non-empty 0-based level index.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsScoreAnswer/legend`.
+            public var legend: Components.Schemas.InteractionsScoreAnswer.LegendPayload
+            /// Required. Output only. Closed-world normalized probability in `[0, 1]` for each 0-based level
+            /// index.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsScoreAnswer/probabilities`.
+            public struct ProbabilitiesPayload: Codable, Hashable, Sendable {
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Swift.Double]
+                /// Creates a new `ProbabilitiesPayload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Swift.Double] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+            /// Required. Output only. Closed-world normalized probability in `[0, 1]` for each 0-based level
+            /// index.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsScoreAnswer/probabilities`.
+            public var probabilities: Components.Schemas.InteractionsScoreAnswer.ProbabilitiesPayload
+            /// Required. Output only. Probability-weighted expected score (`sum_k k * probability_k`).
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsScoreAnswer/score`.
+            public var score: Swift.Double
+            /// - Remark: Generated from `#/components/schemas/InteractionsScoreAnswer/type`.
+            @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case score = "score"
+            }
+            /// - Remark: Generated from `#/components/schemas/InteractionsScoreAnswer/type`.
+            public var _type: Components.Schemas.InteractionsScoreAnswer._TypePayload
+            /// Creates a new `InteractionsScoreAnswer`.
+            ///
+            /// - Parameters:
+            ///   - confidence: Required. Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated
+            ///   - legend: Required. Output only. Rubric description for each non-empty 0-based level index.
+            ///   - probabilities: Required. Output only. Closed-world normalized probability in `[0, 1]` for each 0-based level
+            ///   - score: Required. Output only. Probability-weighted expected score (`sum_k k * probability_k`).
+            ///   - _type:
+            public init(
+                confidence: Swift.Double,
+                legend: Components.Schemas.InteractionsScoreAnswer.LegendPayload,
+                probabilities: Components.Schemas.InteractionsScoreAnswer.ProbabilitiesPayload,
+                score: Swift.Double,
+                _type: Components.Schemas.InteractionsScoreAnswer._TypePayload
+            ) {
+                self.confidence = confidence
+                self.legend = legend
+                self.probabilities = probabilities
+                self.score = score
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case confidence
+                case legend
+                case probabilities
+                case score
+                case _type = "type"
+            }
+        }
+        /// A quantitative rubric scoring question over discrete numeric levels.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsScoreQuestion`.
+        public struct InteractionsScoreQuestion: Codable, Hashable, Sendable {
+            /// Required. Discrete score levels in the rubric (between 2 and 255 non-empty levels),
+            /// where 0-based index `i` corresponds to numeric level value `i` and rubric
+            /// description `criteria[i]`.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsScoreQuestion/criteria`.
+            public var criteria: [Swift.String]
+            /// Required. Human-readable decision guidelines, rubrics, or criteria evaluated
+            /// against the shared `input`. At least one content block is required.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsScoreQuestion/instructions`.
+            @frozen public enum InstructionsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/InteractionsScoreQuestion/instructions/case1`.
+                case InteractionsDecisionInstructionContent(Components.Schemas.InteractionsDecisionInstructionContent)
+                /// - Remark: Generated from `#/components/schemas/InteractionsScoreQuestion/instructions/case2`.
+                case case2([Components.Schemas.InteractionsDecisionInstructionContent])
+                /// - Remark: Generated from `#/components/schemas/InteractionsScoreQuestion/instructions/case3`.
+                case case3(Swift.String)
+                public init(from decoder: any Swift.Decoder) throws {
+                    var errors: [any Swift.Error] = []
+                    do {
+                        self = .InteractionsDecisionInstructionContent(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case2(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .case3(try decoder.decodeFromSingleValueContainer())
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    switch self {
+                    case let .InteractionsDecisionInstructionContent(value):
+                        try value.encode(to: encoder)
+                    case let .case2(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    case let .case3(value):
+                        try encoder.encodeToSingleValueContainer(value)
+                    }
+                }
+            }
+            /// Required. Human-readable decision guidelines, rubrics, or criteria evaluated
+            /// against the shared `input`. At least one content block is required.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsScoreQuestion/instructions`.
+            public var instructions: Components.Schemas.InteractionsScoreQuestion.InstructionsPayload
+            /// - Remark: Generated from `#/components/schemas/InteractionsScoreQuestion/type`.
+            @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case score = "score"
+            }
+            /// - Remark: Generated from `#/components/schemas/InteractionsScoreQuestion/type`.
+            public var _type: Components.Schemas.InteractionsScoreQuestion._TypePayload
+            /// Creates a new `InteractionsScoreQuestion`.
+            ///
+            /// - Parameters:
+            ///   - criteria: Required. Discrete score levels in the rubric (between 2 and 255 non-empty levels),
+            ///   - instructions: Required. Human-readable decision guidelines, rubrics, or criteria evaluated
+            ///   - _type:
+            public init(
+                criteria: [Swift.String],
+                instructions: Components.Schemas.InteractionsScoreQuestion.InstructionsPayload,
+                _type: Components.Schemas.InteractionsScoreQuestion._TypePayload
+            ) {
+                self.criteria = criteria
+                self.instructions = instructions
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case criteria
+                case instructions
+                case _type = "type"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/InteractionsServiceTier`.
         @frozen public enum InteractionsServiceTier: String, Codable, Hashable, Sendable, CaseIterable {
             case flex = "flex"
@@ -23467,6 +28026,12 @@ extension Components {
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsSmartTranscriptionMode`.
         public struct InteractionsSmartTranscriptionMode: Codable, Hashable, Sendable {
+            /// The source text to be edited or rewritten via voice instructions.
+            /// When provided, the model performs voice-driven editing and outputs the
+            /// finalized replacement text.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsSmartTranscriptionMode/source_text`.
+            public var sourceText: Swift.String?
             /// - Remark: Generated from `#/components/schemas/InteractionsSmartTranscriptionMode/type`.
             @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case smart = "smart"
@@ -23476,11 +28041,17 @@ extension Components {
             /// Creates a new `InteractionsSmartTranscriptionMode`.
             ///
             /// - Parameters:
+            ///   - sourceText: The source text to be edited or rewritten via voice instructions.
             ///   - _type:
-            public init(_type: Components.Schemas.InteractionsSmartTranscriptionMode._TypePayload) {
+            public init(
+                sourceText: Swift.String? = nil,
+                _type: Components.Schemas.InteractionsSmartTranscriptionMode._TypePayload
+            ) {
+                self.sourceText = sourceText
                 self._type = _type
             }
             public enum CodingKeys: String, CodingKey {
+                case sourceText = "source_text"
                 case _type = "type"
             }
         }
@@ -23551,15 +28122,33 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsSpeakerConfig/speakers`.
             public var speakers: [Components.Schemas.InteractionsSpeechConfig]?
+            /// Controls text normalization before speech synthesis.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsSpeakerConfig/text_normalization`.
+            @frozen public enum TextNormalizationPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case auto = "auto"
+                case enabled = "enabled"
+                case disabled = "disabled"
+            }
+            /// Controls text normalization before speech synthesis.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsSpeakerConfig/text_normalization`.
+            public var textNormalization: Components.Schemas.InteractionsSpeakerConfig.TextNormalizationPayload?
             /// Creates a new `InteractionsSpeakerConfig`.
             ///
             /// - Parameters:
             ///   - speakers: Individual speaker configurations.
-            public init(speakers: [Components.Schemas.InteractionsSpeechConfig]? = nil) {
+            ///   - textNormalization: Controls text normalization before speech synthesis.
+            public init(
+                speakers: [Components.Schemas.InteractionsSpeechConfig]? = nil,
+                textNormalization: Components.Schemas.InteractionsSpeakerConfig.TextNormalizationPayload? = nil
+            ) {
                 self.speakers = speakers
+                self.textNormalization = textNormalization
             }
             public enum CodingKeys: String, CodingKey {
                 case speakers
+                case textNormalization = "text_normalization"
             }
         }
         /// Speech annotation for text content.
@@ -23656,8 +28245,71 @@ extension Components {
                 case voice
             }
         }
+        /// Processing options for spreadsheets.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsSpreadsheetProcessingOptions`.
+        public struct InteractionsSpreadsheetProcessingOptions: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/InteractionsSpreadsheetProcessingOptions/ContentLayersPayload`.
+            @frozen public enum ContentLayersPayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case visual = "visual"
+                case data = "data"
+                case formulas = "formulas"
+            }
+            /// Optional. Content layers to extract from a spreadsheet.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsSpreadsheetProcessingOptions/content_layers`.
+            public typealias ContentLayersPayload = [Components.Schemas.InteractionsSpreadsheetProcessingOptions.ContentLayersPayloadPayload]
+            /// Optional. Content layers to extract from a spreadsheet.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsSpreadsheetProcessingOptions/content_layers`.
+            public var contentLayers: Components.Schemas.InteractionsSpreadsheetProcessingOptions.ContentLayersPayload?
+            /// Optional. The 1-indexed index of the sheet to extract, in workbook
+            /// order. If not set, all sheets are extracted.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsSpreadsheetProcessingOptions/sheet_index`.
+            public var sheetIndex: Swift.Int32?
+            /// Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10").
+            /// If not set, the full occupied area of the sheet is used.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsSpreadsheetProcessingOptions/visible_cells`.
+            public var visibleCells: Swift.String?
+            /// Creates a new `InteractionsSpreadsheetProcessingOptions`.
+            ///
+            /// - Parameters:
+            ///   - contentLayers: Optional. Content layers to extract from a spreadsheet.
+            ///   - sheetIndex: Optional. The 1-indexed index of the sheet to extract, in workbook
+            ///   - visibleCells: Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10").
+            public init(
+                contentLayers: Components.Schemas.InteractionsSpreadsheetProcessingOptions.ContentLayersPayload? = nil,
+                sheetIndex: Swift.Int32? = nil,
+                visibleCells: Swift.String? = nil
+            ) {
+                self.contentLayers = contentLayers
+                self.sheetIndex = sheetIndex
+                self.visibleCells = visibleCells
+            }
+            public enum CodingKeys: String, CodingKey {
+                case contentLayers = "content_layers"
+                case sheetIndex = "sheet_index"
+                case visibleCells = "visible_cells"
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/InteractionsStaticMediaProcessing`.
         public struct InteractionsStaticMediaProcessing: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/InteractionsStaticMediaProcessing/ContentLayersPayload`.
+            @frozen public enum ContentLayersPayloadPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case frames = "frames"
+                case audio = "audio"
+                case transcript = "transcript"
+            }
+            /// Optional. Content layers to extract from the video.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsStaticMediaProcessing/content_layers`.
+            public typealias ContentLayersPayload = [Components.Schemas.InteractionsStaticMediaProcessing.ContentLayersPayloadPayload]
+            /// Optional. Content layers to extract from the video.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsStaticMediaProcessing/content_layers`.
+            public var contentLayers: Components.Schemas.InteractionsStaticMediaProcessing.ContentLayersPayload?
             /// Optional. Segment end time. Specified as a decimal number of seconds followed
             /// by an 's' suffix, e.g., "30s". Must be non-negative and greater than
             /// `start_offset` if `start_offset` is set.
@@ -23682,22 +28334,26 @@ extension Components {
             /// Creates a new `InteractionsStaticMediaProcessing`.
             ///
             /// - Parameters:
+            ///   - contentLayers: Optional. Content layers to extract from the video.
             ///   - endOffset: Optional. Segment end time. Specified as a decimal number of seconds followed
             ///   - fps: Optional. Video frame-rate sampling density.
             ///   - startOffset: Optional. Segment start time. Specified as a decimal number of seconds followed
             ///   - _type:
             public init(
+                contentLayers: Components.Schemas.InteractionsStaticMediaProcessing.ContentLayersPayload? = nil,
                 endOffset: Swift.String? = nil,
                 fps: Swift.Double? = nil,
                 startOffset: Swift.String? = nil,
                 _type: Components.Schemas.InteractionsStaticMediaProcessing._TypePayload
             ) {
+                self.contentLayers = contentLayers
                 self.endOffset = endOffset
                 self.fps = fps
                 self.startOffset = startOffset
                 self._type = _type
             }
             public enum CodingKeys: String, CodingKey {
+                case contentLayers = "content_layers"
                 case endOffset = "end_offset"
                 case fps
                 case startOffset = "start_offset"
@@ -23739,12 +28395,18 @@ extension Components {
             /// - Remark: Generated from `#/components/schemas/InteractionsStep/case15`.
             case InteractionsProcessingResultStep(Components.Schemas.InteractionsProcessingResultStep)
             /// - Remark: Generated from `#/components/schemas/InteractionsStep/case16`.
-            case InteractionsThoughtStep(Components.Schemas.InteractionsThoughtStep)
+            case InteractionsSystemInputStep(Components.Schemas.InteractionsSystemInputStep)
             /// - Remark: Generated from `#/components/schemas/InteractionsStep/case17`.
-            case InteractionsUrlContextCallStep(Components.Schemas.InteractionsUrlContextCallStep)
+            case InteractionsThoughtStep(Components.Schemas.InteractionsThoughtStep)
             /// - Remark: Generated from `#/components/schemas/InteractionsStep/case18`.
-            case InteractionsUrlContextResultStep(Components.Schemas.InteractionsUrlContextResultStep)
+            case InteractionsToolSearchCallStep(Components.Schemas.InteractionsToolSearchCallStep)
             /// - Remark: Generated from `#/components/schemas/InteractionsStep/case19`.
+            case InteractionsToolSearchResultStep(Components.Schemas.InteractionsToolSearchResultStep)
+            /// - Remark: Generated from `#/components/schemas/InteractionsStep/case20`.
+            case InteractionsUrlContextCallStep(Components.Schemas.InteractionsUrlContextCallStep)
+            /// - Remark: Generated from `#/components/schemas/InteractionsStep/case21`.
+            case InteractionsUrlContextResultStep(Components.Schemas.InteractionsUrlContextResultStep)
+            /// - Remark: Generated from `#/components/schemas/InteractionsStep/case22`.
             case InteractionsUserInputStep(Components.Schemas.InteractionsUserInputStep)
             public init(from decoder: any Swift.Decoder) throws {
                 var errors: [any Swift.Error] = []
@@ -23839,7 +28501,25 @@ extension Components {
                     errors.append(error)
                 }
                 do {
+                    self = .InteractionsSystemInputStep(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
                     self = .InteractionsThoughtStep(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
+                    self = .InteractionsToolSearchCallStep(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
+                    self = .InteractionsToolSearchResultStep(try .init(from: decoder))
                     return
                 } catch {
                     errors.append(error)
@@ -23900,7 +28580,13 @@ extension Components {
                     try value.encode(to: encoder)
                 case let .InteractionsProcessingResultStep(value):
                     try value.encode(to: encoder)
+                case let .InteractionsSystemInputStep(value):
+                    try value.encode(to: encoder)
                 case let .InteractionsThoughtStep(value):
+                    try value.encode(to: encoder)
+                case let .InteractionsToolSearchCallStep(value):
+                    try value.encode(to: encoder)
+                case let .InteractionsToolSearchResultStep(value):
                     try value.encode(to: encoder)
                 case let .InteractionsUrlContextCallStep(value):
                     try value.encode(to: encoder)
@@ -23926,6 +28612,8 @@ extension Components {
             }
             /// - Remark: Generated from `#/components/schemas/InteractionsStepDelta/event_type`.
             public var eventType: Components.Schemas.InteractionsStepDelta.EventTypePayload
+            /// Required. The 0-based index of the step to which this delta applies.
+            ///
             /// - Remark: Generated from `#/components/schemas/InteractionsStepDelta/index`.
             public var index: Swift.Int32
             /// - Remark: Generated from `#/components/schemas/InteractionsStepDelta/metadata`.
@@ -23936,7 +28624,7 @@ extension Components {
             ///   - delta:
             ///   - eventId: The event_id token to be used to resume the interaction stream, from
             ///   - eventType:
-            ///   - index:
+            ///   - index: Required. The 0-based index of the step to which this delta applies.
             ///   - metadata:
             public init(
                 delta: Components.Schemas.InteractionsStepDeltaData,
@@ -23986,28 +28674,34 @@ extension Components {
             /// - Remark: Generated from `#/components/schemas/InteractionsStepDeltaData/case12`.
             case InteractionsGoogleSearchResultDelta(Components.Schemas.InteractionsGoogleSearchResultDelta)
             /// - Remark: Generated from `#/components/schemas/InteractionsStepDeltaData/case13`.
-            case InteractionsImageDelta(Components.Schemas.InteractionsImageDelta)
+            case InteractionsImageAnnotationDelta(Components.Schemas.InteractionsImageAnnotationDelta)
             /// - Remark: Generated from `#/components/schemas/InteractionsStepDeltaData/case14`.
-            case InteractionsMcpServerToolCallDelta(Components.Schemas.InteractionsMcpServerToolCallDelta)
+            case InteractionsImageDelta(Components.Schemas.InteractionsImageDelta)
             /// - Remark: Generated from `#/components/schemas/InteractionsStepDeltaData/case15`.
-            case InteractionsMcpServerToolResultDelta(Components.Schemas.InteractionsMcpServerToolResultDelta)
+            case InteractionsMcpServerToolCallDelta(Components.Schemas.InteractionsMcpServerToolCallDelta)
             /// - Remark: Generated from `#/components/schemas/InteractionsStepDeltaData/case16`.
-            case InteractionsProcessingCallDelta(Components.Schemas.InteractionsProcessingCallDelta)
+            case InteractionsMcpServerToolResultDelta(Components.Schemas.InteractionsMcpServerToolResultDelta)
             /// - Remark: Generated from `#/components/schemas/InteractionsStepDeltaData/case17`.
-            case InteractionsProcessingResultDelta(Components.Schemas.InteractionsProcessingResultDelta)
+            case InteractionsProcessingCallDelta(Components.Schemas.InteractionsProcessingCallDelta)
             /// - Remark: Generated from `#/components/schemas/InteractionsStepDeltaData/case18`.
-            case InteractionsTextAnnotationDelta(Components.Schemas.InteractionsTextAnnotationDelta)
+            case InteractionsProcessingResultDelta(Components.Schemas.InteractionsProcessingResultDelta)
             /// - Remark: Generated from `#/components/schemas/InteractionsStepDeltaData/case19`.
-            case InteractionsTextDelta(Components.Schemas.InteractionsTextDelta)
+            case InteractionsTextAnnotationDelta(Components.Schemas.InteractionsTextAnnotationDelta)
             /// - Remark: Generated from `#/components/schemas/InteractionsStepDeltaData/case20`.
-            case InteractionsThoughtSignatureDelta(Components.Schemas.InteractionsThoughtSignatureDelta)
+            case InteractionsTextDelta(Components.Schemas.InteractionsTextDelta)
             /// - Remark: Generated from `#/components/schemas/InteractionsStepDeltaData/case21`.
-            case InteractionsThoughtSummaryDelta(Components.Schemas.InteractionsThoughtSummaryDelta)
+            case InteractionsThoughtSignatureDelta(Components.Schemas.InteractionsThoughtSignatureDelta)
             /// - Remark: Generated from `#/components/schemas/InteractionsStepDeltaData/case22`.
-            case InteractionsUrlContextCallDelta(Components.Schemas.InteractionsUrlContextCallDelta)
+            case InteractionsThoughtSummaryDelta(Components.Schemas.InteractionsThoughtSummaryDelta)
             /// - Remark: Generated from `#/components/schemas/InteractionsStepDeltaData/case23`.
-            case InteractionsUrlContextResultDelta(Components.Schemas.InteractionsUrlContextResultDelta)
+            case InteractionsToolSearchCallDelta(Components.Schemas.InteractionsToolSearchCallDelta)
             /// - Remark: Generated from `#/components/schemas/InteractionsStepDeltaData/case24`.
+            case InteractionsToolSearchResultDelta(Components.Schemas.InteractionsToolSearchResultDelta)
+            /// - Remark: Generated from `#/components/schemas/InteractionsStepDeltaData/case25`.
+            case InteractionsUrlContextCallDelta(Components.Schemas.InteractionsUrlContextCallDelta)
+            /// - Remark: Generated from `#/components/schemas/InteractionsStepDeltaData/case26`.
+            case InteractionsUrlContextResultDelta(Components.Schemas.InteractionsUrlContextResultDelta)
+            /// - Remark: Generated from `#/components/schemas/InteractionsStepDeltaData/case27`.
             case InteractionsVideoDelta(Components.Schemas.InteractionsVideoDelta)
             public init(from decoder: any Swift.Decoder) throws {
                 var errors: [any Swift.Error] = []
@@ -24084,6 +28778,12 @@ extension Components {
                     errors.append(error)
                 }
                 do {
+                    self = .InteractionsImageAnnotationDelta(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
                     self = .InteractionsImageDelta(try .init(from: decoder))
                     return
                 } catch {
@@ -24138,6 +28838,18 @@ extension Components {
                     errors.append(error)
                 }
                 do {
+                    self = .InteractionsToolSearchCallDelta(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
+                    self = .InteractionsToolSearchResultDelta(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
                     self = .InteractionsUrlContextCallDelta(try .init(from: decoder))
                     return
                 } catch {
@@ -24187,6 +28899,8 @@ extension Components {
                     try value.encode(to: encoder)
                 case let .InteractionsGoogleSearchResultDelta(value):
                     try value.encode(to: encoder)
+                case let .InteractionsImageAnnotationDelta(value):
+                    try value.encode(to: encoder)
                 case let .InteractionsImageDelta(value):
                     try value.encode(to: encoder)
                 case let .InteractionsMcpServerToolCallDelta(value):
@@ -24204,6 +28918,10 @@ extension Components {
                 case let .InteractionsThoughtSignatureDelta(value):
                     try value.encode(to: encoder)
                 case let .InteractionsThoughtSummaryDelta(value):
+                    try value.encode(to: encoder)
+                case let .InteractionsToolSearchCallDelta(value):
+                    try value.encode(to: encoder)
+                case let .InteractionsToolSearchResultDelta(value):
                     try value.encode(to: encoder)
                 case let .InteractionsUrlContextCallDelta(value):
                     try value.encode(to: encoder)
@@ -24244,6 +28962,8 @@ extension Components {
             }
             /// - Remark: Generated from `#/components/schemas/InteractionsStepStart/event_type`.
             public var eventType: Components.Schemas.InteractionsStepStart.EventTypePayload
+            /// Required. The 0-based index of the step.
+            ///
             /// - Remark: Generated from `#/components/schemas/InteractionsStepStart/index`.
             public var index: Swift.Int32
             /// - Remark: Generated from `#/components/schemas/InteractionsStepStart/step`.
@@ -24253,7 +28973,7 @@ extension Components {
             /// - Parameters:
             ///   - eventId: The event_id token to be used to resume the interaction stream, from
             ///   - eventType:
-            ///   - index:
+            ///   - index: Required. The 0-based index of the step.
             ///   - step:
             public init(
                 eventId: Swift.String? = nil,
@@ -24286,6 +29006,8 @@ extension Components {
             }
             /// - Remark: Generated from `#/components/schemas/InteractionsStepStop/event_type`.
             public var eventType: Components.Schemas.InteractionsStepStop.EventTypePayload
+            /// Required. The 0-based index of the step that stopped.
+            ///
             /// - Remark: Generated from `#/components/schemas/InteractionsStepStop/index`.
             public var index: Swift.Int32
             /// - Remark: Generated from `#/components/schemas/InteractionsStepStop/step_usage`.
@@ -24297,7 +29019,7 @@ extension Components {
             /// - Parameters:
             ///   - eventId: The event_id token to be used to resume the interaction stream, from
             ///   - eventType:
-            ///   - index:
+            ///   - index: Required. The 0-based index of the step that stopped.
             ///   - stepUsage:
             ///   - usage:
             public init(
@@ -24319,6 +29041,53 @@ extension Components {
                 case index
                 case stepUsage = "step_usage"
                 case usage
+            }
+        }
+        /// A step representing mid-conversation developer instructions.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsSystemInputStep`.
+        public struct InteractionsSystemInputStep: Codable, Hashable, Sendable {
+            /// Optional. Tools dynamically added at this point in the conversation.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsSystemInputStep/added_tools`.
+            public var addedTools: [Components.Schemas.InteractionsTool]?
+            /// The content of the system input step.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsSystemInputStep/content`.
+            public var content: [Components.Schemas.InteractionsContent]?
+            /// Optional. Tools dynamically removed at this point in the conversation.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsSystemInputStep/removed_tools`.
+            public var removedTools: [Components.Schemas.InteractionsTool]?
+            /// - Remark: Generated from `#/components/schemas/InteractionsSystemInputStep/type`.
+            @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case systemInput = "system_input"
+            }
+            /// - Remark: Generated from `#/components/schemas/InteractionsSystemInputStep/type`.
+            public var _type: Components.Schemas.InteractionsSystemInputStep._TypePayload
+            /// Creates a new `InteractionsSystemInputStep`.
+            ///
+            /// - Parameters:
+            ///   - addedTools: Optional. Tools dynamically added at this point in the conversation.
+            ///   - content: The content of the system input step.
+            ///   - removedTools: Optional. Tools dynamically removed at this point in the conversation.
+            ///   - _type:
+            public init(
+                addedTools: [Components.Schemas.InteractionsTool]? = nil,
+                content: [Components.Schemas.InteractionsContent]? = nil,
+                removedTools: [Components.Schemas.InteractionsTool]? = nil,
+                _type: Components.Schemas.InteractionsSystemInputStep._TypePayload
+            ) {
+                self.addedTools = addedTools
+                self.content = content
+                self.removedTools = removedTools
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case addedTools = "added_tools"
+                case content
+                case removedTools = "removed_tools"
+                case _type = "type"
             }
         }
         /// - Remark: Generated from `#/components/schemas/InteractionsTextAnnotationDelta`.
@@ -24504,6 +29273,7 @@ extension Components {
             case low = "low"
             case medium = "medium"
             case high = "high"
+            case xhigh = "xhigh"
         }
         /// - Remark: Generated from `#/components/schemas/InteractionsThinkingSummaries`.
         @frozen public enum InteractionsThinkingSummaries: String, Codable, Hashable, Sendable, CaseIterable {
@@ -24659,6 +29429,8 @@ extension Components {
             /// - Remark: Generated from `#/components/schemas/InteractionsTool/case7`.
             case InteractionsMcpServer(Components.Schemas.InteractionsMcpServer)
             /// - Remark: Generated from `#/components/schemas/InteractionsTool/case8`.
+            case InteractionsToolSearch(Components.Schemas.InteractionsToolSearch)
+            /// - Remark: Generated from `#/components/schemas/InteractionsTool/case9`.
             case InteractionsUrlContext(Components.Schemas.InteractionsUrlContext)
             public init(from decoder: any Swift.Decoder) throws {
                 var errors: [any Swift.Error] = []
@@ -24705,6 +29477,12 @@ extension Components {
                     errors.append(error)
                 }
                 do {
+                    self = .InteractionsToolSearch(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
                     self = .InteractionsUrlContext(try .init(from: decoder))
                     return
                 } catch {
@@ -24732,6 +29510,8 @@ extension Components {
                     try value.encode(to: encoder)
                 case let .InteractionsMcpServer(value):
                     try value.encode(to: encoder)
+                case let .InteractionsToolSearch(value):
+                    try value.encode(to: encoder)
                 case let .InteractionsUrlContext(value):
                     try value.encode(to: encoder)
                 }
@@ -24752,6 +29532,250 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case allowedTools = "allowed_tools"
+            }
+        }
+        /// A tool that allows the model to dynamically search for and load tools into
+        /// the model’s context on demand. This allows clients to avoid loading all tool
+        /// definitions up front and may help reduce overall token usage and cost.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsToolSearch`.
+        public struct InteractionsToolSearch: Codable, Hashable, Sendable {
+            /// A description of the function. To be set only for client-side execution.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearch/description`.
+            public var description: Swift.String?
+            /// The execution mode of the tool search.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearch/execution`.
+            @frozen public enum ExecutionPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case server = "server"
+                case client = "client"
+            }
+            /// The execution mode of the tool search.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearch/execution`.
+            public var execution: Components.Schemas.InteractionsToolSearch.ExecutionPayload?
+            /// The name of the function. To be set only for client-side execution.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearch/name`.
+            public var name: Swift.String?
+            /// The JSON Schema for the function's parameters. To be set only for
+            /// client-side execution.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearch/parameters`.
+            public var parameters: OpenAPIRuntime.OpenAPIValueContainer?
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearch/type`.
+            @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case toolSearch = "tool_search"
+            }
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearch/type`.
+            public var _type: Components.Schemas.InteractionsToolSearch._TypePayload
+            /// Creates a new `InteractionsToolSearch`.
+            ///
+            /// - Parameters:
+            ///   - description: A description of the function. To be set only for client-side execution.
+            ///   - execution: The execution mode of the tool search.
+            ///   - name: The name of the function. To be set only for client-side execution.
+            ///   - parameters: The JSON Schema for the function's parameters. To be set only for
+            ///   - _type:
+            public init(
+                description: Swift.String? = nil,
+                execution: Components.Schemas.InteractionsToolSearch.ExecutionPayload? = nil,
+                name: Swift.String? = nil,
+                parameters: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                _type: Components.Schemas.InteractionsToolSearch._TypePayload
+            ) {
+                self.description = description
+                self.execution = execution
+                self.name = name
+                self.parameters = parameters
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case description
+                case execution
+                case name
+                case parameters
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchCallDelta`.
+        public struct InteractionsToolSearchCallDelta: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchCallDelta/arguments`.
+            public var arguments: Components.Schemas.InteractionsToolSearchCallStepArguments?
+            /// A signature hash for backend validation.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchCallDelta/signature`.
+            public var signature: OpenAPIRuntime.Base64EncodedData?
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchCallDelta/type`.
+            @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case toolSearchCall = "tool_search_call"
+            }
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchCallDelta/type`.
+            public var _type: Components.Schemas.InteractionsToolSearchCallDelta._TypePayload
+            /// Creates a new `InteractionsToolSearchCallDelta`.
+            ///
+            /// - Parameters:
+            ///   - arguments:
+            ///   - signature: A signature hash for backend validation.
+            ///   - _type:
+            public init(
+                arguments: Components.Schemas.InteractionsToolSearchCallStepArguments? = nil,
+                signature: OpenAPIRuntime.Base64EncodedData? = nil,
+                _type: Components.Schemas.InteractionsToolSearchCallDelta._TypePayload
+            ) {
+                self.arguments = arguments
+                self.signature = signature
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case arguments
+                case signature
+                case _type = "type"
+            }
+        }
+        /// Tool search call step.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchCallStep`.
+        public struct InteractionsToolSearchCallStep: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchCallStep/arguments`.
+            public var arguments: Components.Schemas.InteractionsToolSearchCallStepArguments
+            /// Required. A unique ID for this specific tool call.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchCallStep/id`.
+            public var id: Swift.String
+            /// A signature hash for backend validation.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchCallStep/signature`.
+            public var signature: OpenAPIRuntime.Base64EncodedData?
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchCallStep/type`.
+            @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case toolSearchCall = "tool_search_call"
+            }
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchCallStep/type`.
+            public var _type: Components.Schemas.InteractionsToolSearchCallStep._TypePayload
+            /// Creates a new `InteractionsToolSearchCallStep`.
+            ///
+            /// - Parameters:
+            ///   - arguments:
+            ///   - id: Required. A unique ID for this specific tool call.
+            ///   - signature: A signature hash for backend validation.
+            ///   - _type:
+            public init(
+                arguments: Components.Schemas.InteractionsToolSearchCallStepArguments,
+                id: Swift.String,
+                signature: OpenAPIRuntime.Base64EncodedData? = nil,
+                _type: Components.Schemas.InteractionsToolSearchCallStep._TypePayload
+            ) {
+                self.arguments = arguments
+                self.id = id
+                self.signature = signature
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case arguments
+                case id
+                case signature
+                case _type = "type"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchCallStepArguments`.
+        public struct InteractionsToolSearchCallStepArguments: Codable, Hashable, Sendable {
+            /// List of function names to load explicitly.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchCallStepArguments/function_names`.
+            public var functionNames: [Swift.String]?
+            /// Creates a new `InteractionsToolSearchCallStepArguments`.
+            ///
+            /// - Parameters:
+            ///   - functionNames: List of function names to load explicitly.
+            public init(functionNames: [Swift.String]? = nil) {
+                self.functionNames = functionNames
+            }
+            public enum CodingKeys: String, CodingKey {
+                case functionNames = "function_names"
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchResultDelta`.
+        public struct InteractionsToolSearchResultDelta: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchResultDelta/result`.
+            public var result: [Components.Schemas.InteractionsFunction]?
+            /// A signature hash for backend validation.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchResultDelta/signature`.
+            public var signature: OpenAPIRuntime.Base64EncodedData?
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchResultDelta/type`.
+            @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case toolSearchResult = "tool_search_result"
+            }
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchResultDelta/type`.
+            public var _type: Components.Schemas.InteractionsToolSearchResultDelta._TypePayload
+            /// Creates a new `InteractionsToolSearchResultDelta`.
+            ///
+            /// - Parameters:
+            ///   - result:
+            ///   - signature: A signature hash for backend validation.
+            ///   - _type:
+            public init(
+                result: [Components.Schemas.InteractionsFunction]? = nil,
+                signature: OpenAPIRuntime.Base64EncodedData? = nil,
+                _type: Components.Schemas.InteractionsToolSearchResultDelta._TypePayload
+            ) {
+                self.result = result
+                self.signature = signature
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case result
+                case signature
+                case _type = "type"
+            }
+        }
+        /// Tool search result step.
+        ///
+        /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchResultStep`.
+        public struct InteractionsToolSearchResultStep: Codable, Hashable, Sendable {
+            /// Required. ID to match the ID from the function call block.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchResultStep/call_id`.
+            public var callId: Swift.String
+            /// The retrieved function definitions.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchResultStep/result`.
+            public var result: [Components.Schemas.InteractionsFunction]?
+            /// A signature hash for backend validation.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchResultStep/signature`.
+            public var signature: OpenAPIRuntime.Base64EncodedData?
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchResultStep/type`.
+            @frozen public enum _TypePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case toolSearchResult = "tool_search_result"
+            }
+            /// - Remark: Generated from `#/components/schemas/InteractionsToolSearchResultStep/type`.
+            public var _type: Components.Schemas.InteractionsToolSearchResultStep._TypePayload
+            /// Creates a new `InteractionsToolSearchResultStep`.
+            ///
+            /// - Parameters:
+            ///   - callId: Required. ID to match the ID from the function call block.
+            ///   - result: The retrieved function definitions.
+            ///   - signature: A signature hash for backend validation.
+            ///   - _type:
+            public init(
+                callId: Swift.String,
+                result: [Components.Schemas.InteractionsFunction]? = nil,
+                signature: OpenAPIRuntime.Base64EncodedData? = nil,
+                _type: Components.Schemas.InteractionsToolSearchResultStep._TypePayload
+            ) {
+                self.callId = callId
+                self.result = result
+                self.signature = signature
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case callId = "call_id"
+                case result
+                case signature
+                case _type = "type"
             }
         }
         /// Configuration for speech recognition (transcription).
@@ -25162,7 +30186,7 @@ extension Components {
                 case status
             }
         }
-        /// Request message for TriggerService.UpdateTrigger.
+        /// Request for updating a trigger.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsUpdateTriggerRequest`.
         public struct InteractionsUpdateTriggerRequest: Codable, Hashable, Sendable {
@@ -25197,7 +30221,7 @@ extension Components {
                 case updateMask = "update_mask"
             }
         }
-        /// Request message for WebhookService.UpdateWebhook.
+        /// Request for updating a webhook.
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsUpdateWebhookRequest`.
         public struct InteractionsUpdateWebhookRequest: Codable, Hashable, Sendable {
@@ -25289,6 +30313,10 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsUrlCitation/end_index`.
             public var endIndex: Swift.Int32?
+            /// The URL of the image from the source used for grounding.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsUrlCitation/image_url`.
+            public var imageUrl: Swift.String?
             /// Start of segment of the response that is attributed to this source.
             ///
             /// Index indicates the start of the segment, measured in bytes.
@@ -25313,18 +30341,21 @@ extension Components {
             ///
             /// - Parameters:
             ///   - endIndex: End of the attributed segment, exclusive.
+            ///   - imageUrl: The URL of the image from the source used for grounding.
             ///   - startIndex: Start of segment of the response that is attributed to this source.
             ///   - title: The title of the URL.
             ///   - _type:
             ///   - url: The URL.
             public init(
                 endIndex: Swift.Int32? = nil,
+                imageUrl: Swift.String? = nil,
                 startIndex: Swift.Int32? = nil,
                 title: Swift.String? = nil,
                 _type: Components.Schemas.InteractionsUrlCitation._TypePayload,
                 url: Swift.String? = nil
             ) {
                 self.endIndex = endIndex
+                self.imageUrl = imageUrl
                 self.startIndex = startIndex
                 self.title = title
                 self._type = _type
@@ -25332,6 +30363,7 @@ extension Components {
             }
             public enum CodingKeys: String, CodingKey {
                 case endIndex = "end_index"
+                case imageUrl = "image_url"
                 case startIndex = "start_index"
                 case title
                 case _type = "type"
@@ -26066,8 +31098,8 @@ extension Components {
                 case _type = "type"
             }
         }
-        /// A voice resource representing either a custom voice (created via
-        /// `CreateVoice`) or a prebuilt system voice (returned by `ListVoices`).
+        /// A voice resource representing either a custom voice that you create or a
+        /// prebuilt system voice (returned when listing voices).
         ///
         /// - Remark: Generated from `#/components/schemas/InteractionsVoice`.
         public struct InteractionsVoice: Codable, Hashable, Sendable {
@@ -26092,8 +31124,8 @@ extension Components {
             /// Output only. The timestamp at which a custom stored voice (`store = true`)
             /// or replicated voice key (`store = false`) expires. For custom stored voices
             /// (`store = true`), this expiration time is extended when the voice is used
-            /// for speech synthesis or as a `base_voice` in `CreateVoice`. Unset for
-            /// prebuilt catalog voices (`"prebuilt"`), which do not expire.
+            /// for speech synthesis or as a `base_voice` when creating another voice.
+            /// Unset for prebuilt catalog voices (`"prebuilt"`), which do not expire.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsVoice/expire_time`.
             public var expireTime: Foundation.Date?
@@ -26106,19 +31138,20 @@ extension Components {
             ///
             /// * For Google-managed custom voices (`store = true`), this is a generated ID
             ///   with prefix `voice_` (for example, `voice_abc123def456`). Pass
-            ///   `voices/{id}` as the `name` in `GetVoice` and `DeleteVoice`, and pass
+            ///   `voices/{id}` as the `name` when getting or deleting the voice, and pass
             ///   `{id}` directly to `SpeechConfig.voice_config.voice` (or
             ///   `SpeechConfig.voice`) during speech synthesis.
-            /// * For prebuilt catalog voices (`"prebuilt"` returned by `ListVoices`), this
-            ///   is the speaker name (for example, `Puck` or `Charon`).
-            /// * Unset when `CreateVoice` is called with `store = false`.
+            /// * For prebuilt catalog voices (`"prebuilt"` returned when listing voices),
+            ///   this is the speaker name (for example, `Puck` or `Charon`).
+            /// * Unset when the voice is created with `store = false`.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsVoice/id`.
             public var id: Swift.String?
             /// Output only. The client-managed voice replication key (with prefix
-            /// `voicekey_`). Returned only by `CreateVoice` when `type` is `"replicated"`
-            /// and `store` is `false`. Pass this key to `SpeechConfig.voice_config.voice`
-            /// (or `SpeechConfig.voice`) during speech synthesis.
+            /// `voicekey_`). Returned only when creating a voice with `type`
+            /// `"replicated"` and `store` `false`. Pass this key to
+            /// `SpeechConfig.voice_config.voice` (or `SpeechConfig.voice`) during speech
+            /// synthesis.
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsVoice/key`.
             public var key: Swift.String?
@@ -26127,9 +31160,9 @@ extension Components {
             /// - Remark: Generated from `#/components/schemas/InteractionsVoice/language_code`.
             public var languageCode: Swift.String?
             /// Optional. The model used to design or replicate the voice.
-            /// If omitted in `CreateVoice`, defaults to the latest supported voice design
-            /// model. Returned in `CreateVoice`, `GetVoice`, and `ListVoices` responses
-            /// for custom voices (`"prompted"` and `"replicated"`); unset for `"prebuilt"`
+            /// If omitted when creating a voice, defaults to the latest supported voice
+            /// design model. Returned when creating, getting, or listing custom voices
+            /// (`"prompted"` and `"replicated"`); unset for `"prebuilt"`
             /// voices. Created voices can be synthesized across any supported TTS
             /// synthesis model.
             ///
@@ -26470,6 +31503,13 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/InteractionsWordInfo/end_offset`.
             public var endOffset: Swift.String?
+            /// Optional. Represents the
+            /// [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language
+            /// code of the detected language for this word or segment (e.g. "en", "es").
+            /// Populated automatically in `verbatim` transcription mode.
+            ///
+            /// - Remark: Generated from `#/components/schemas/InteractionsWordInfo/language_code`.
+            public var languageCode: Swift.String?
             /// Optional. Speaker label for this word (e.g. "spk_1", "spk_2").
             /// Present when diarization_mode is set in TranscriptionConfig.
             ///
@@ -26501,6 +31541,7 @@ extension Components {
             /// - Parameters:
             ///   - endIndex: End of the attributed segment, exclusive.
             ///   - endOffset: End offset in time of the word relative to the start of the audio.
+            ///   - languageCode: Optional. Represents the
             ///   - speaker: Optional. Speaker label for this word (e.g. "spk_1", "spk_2").
             ///   - startIndex: Start of segment of the response that is attributed to this source.
             ///   - startOffset: Start offset in time of the word relative to the start of the audio.
@@ -26509,6 +31550,7 @@ extension Components {
             public init(
                 endIndex: Swift.Int32? = nil,
                 endOffset: Swift.String? = nil,
+                languageCode: Swift.String? = nil,
                 speaker: Swift.String? = nil,
                 startIndex: Swift.Int32? = nil,
                 startOffset: Swift.String? = nil,
@@ -26517,6 +31559,7 @@ extension Components {
             ) {
                 self.endIndex = endIndex
                 self.endOffset = endOffset
+                self.languageCode = languageCode
                 self.speaker = speaker
                 self.startIndex = startIndex
                 self.startOffset = startOffset
@@ -26526,6 +31569,7 @@ extension Components {
             public enum CodingKeys: String, CodingKey {
                 case endIndex = "end_index"
                 case endOffset = "end_offset"
+                case languageCode = "language_code"
                 case speaker
                 case startIndex = "start_index"
                 case startOffset = "start_offset"

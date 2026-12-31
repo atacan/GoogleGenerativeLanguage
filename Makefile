@@ -5,13 +5,13 @@ SHELL := /bin/bash -eu -o pipefail
 
 # Override with a local checkout, for example:
 # make regenerate BOOTSTRAPPER='uv run --directory ../swift-package-generator-based-on-openapi swift-bootstrapper'
-# Includes deprecated property removal, const inference, and metadata cleanup.
-BOOTSTRAPPER_SOURCE := git+https://github.com/atacan/swift-package-generator-based-on-openapi.git@d503170685af59c63a44129e15e97174595b5343
+# Includes package-traits support, deprecated property removal, const inference, and metadata cleanup.
+BOOTSTRAPPER_SOURCE := git+https://github.com/atacan/swift-package-generator-based-on-openapi.git@0aa005fbc4417195787003bbf3f16195cc710094
 BOOTSTRAPPER ?= uvx --refresh --from $(BOOTSTRAPPER_SOURCE) swift-bootstrapper
 INTERACTIONS_OPENAPI_URL := https://ai.google.dev/static/api/interactions.openapi.json
 OPENAPI_URL := https://generativelanguage.googleapis.com/$$discovery/OPENAPI3_0?version=v1beta
 
-.PHONY: help download-discovery-openapi download-interactions-openapi test-generation download-openapi regenerate prepare-openapi generate generate-openapi overlay-openapi build test test-offline format clean_spm_cache
+.PHONY: help download-discovery-openapi download-interactions-openapi test-generation download-openapi regenerate prepare-openapi generate generate-openapi overlay-openapi build test test-all-traits test-offline format clean_spm_cache
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z_-]+:.*## / {printf "  %-22s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -50,14 +50,17 @@ generate generate-openapi overlay-openapi: regenerate
 build: ## Build all products
 	swift build
 
-test: ## Run tests; live tests require RUN_LIVE_TESTS=1 and GEMINI_API_KEY
+test: ## Run tests (default traits); live tests require RUN_LIVE_TESTS=1 and GEMINI_API_KEY
 	swift test
+
+test-all-traits: ## Run tests with all package traits enabled
+	swift test --enable-all-traits
 
 test-generation: ## Verify schema composition and generation inputs
 	python3 -m unittest discover -s scripts/tests -v
 
-test-offline: test-generation ## Run offline tests with live API tests disabled
-	RUN_LIVE_TESTS=0 swift test
+test-offline: test-generation ## Run offline tests across all traits with live API tests disabled
+	RUN_LIVE_TESTS=0 swift test --enable-all-traits
 
 format: ## Format handwritten Swift
 	find Sources Tests -name '*.swift' -not -path '*/GeneratedSources/*' -print0 | xargs -0 swift-format -i --configuration .swift-format
