@@ -4466,6 +4466,16 @@ public enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/v1beta/environments/GET/query/pageToken`.
                 public var pageToken: Swift.String?
+                /// - Remark: Generated from `#/paths/v1beta/environments/GET/query/mode`.
+                @frozen public enum ModePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case environmentModeUnspecified = "ENVIRONMENT_MODE_UNSPECIFIED"
+                    case onDemand = "ON_DEMAND"
+                    case selfHosted = "SELF_HOSTED"
+                }
+                /// Optional. Filter environments by compute lifecycle mode.
+                ///
+                /// - Remark: Generated from `#/paths/v1beta/environments/GET/query/mode`.
+                public var mode: Operations.ListEnvironmentsHttp.Input.Query.ModePayload?
                 /// Creates a new `Query`.
                 ///
                 /// - Parameters:
@@ -4475,13 +4485,15 @@ public enum Operations {
                 ///   - _dollar__xgafv: V1 error format.
                 ///   - pageSize: Optional. Maximum number of environments to return.
                 ///   - pageToken: Optional. Pagination token.
+                ///   - mode: Optional. Filter environments by compute lifecycle mode.
                 public init(
                     _dollar_alt: Components.Parameters.Alt? = nil,
                     _dollar_callback: Components.Parameters.Callback? = nil,
                     _dollar_prettyPrint: Components.Parameters.PrettyPrint? = nil,
                     _dollar__xgafv: Components.Parameters.__period_xgafv? = nil,
                     pageSize: Swift.Int32? = nil,
-                    pageToken: Swift.String? = nil
+                    pageToken: Swift.String? = nil,
+                    mode: Operations.ListEnvironmentsHttp.Input.Query.ModePayload? = nil
                 ) {
                     self._dollar_alt = _dollar_alt
                     self._dollar_callback = _dollar_callback
@@ -4489,6 +4501,7 @@ public enum Operations {
                     self._dollar__xgafv = _dollar__xgafv
                     self.pageSize = pageSize
                     self.pageToken = pageToken
+                    self.mode = mode
                 }
             }
             public var query: Operations.ListEnvironmentsHttp.Input.Query
@@ -6279,6 +6292,16 @@ public enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/v1beta/environments:list/GET/query/pageToken`.
                 public var pageToken: Swift.String?
+                /// - Remark: Generated from `#/paths/v1beta/environments:list/GET/query/mode`.
+                @frozen public enum ModePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case environmentModeUnspecified = "ENVIRONMENT_MODE_UNSPECIFIED"
+                    case onDemand = "ON_DEMAND"
+                    case selfHosted = "SELF_HOSTED"
+                }
+                /// Optional. Filter environments by compute lifecycle mode.
+                ///
+                /// - Remark: Generated from `#/paths/v1beta/environments:list/GET/query/mode`.
+                public var mode: Operations.ListEnvironments.Input.Query.ModePayload?
                 /// Creates a new `Query`.
                 ///
                 /// - Parameters:
@@ -6288,13 +6311,15 @@ public enum Operations {
                 ///   - _dollar__xgafv: V1 error format.
                 ///   - pageSize: Optional. Maximum number of environments to return.
                 ///   - pageToken: Optional. Pagination token.
+                ///   - mode: Optional. Filter environments by compute lifecycle mode.
                 public init(
                     _dollar_alt: Components.Parameters.Alt? = nil,
                     _dollar_callback: Components.Parameters.Callback? = nil,
                     _dollar_prettyPrint: Components.Parameters.PrettyPrint? = nil,
                     _dollar__xgafv: Components.Parameters.__period_xgafv? = nil,
                     pageSize: Swift.Int32? = nil,
-                    pageToken: Swift.String? = nil
+                    pageToken: Swift.String? = nil,
+                    mode: Operations.ListEnvironments.Input.Query.ModePayload? = nil
                 ) {
                     self._dollar_alt = _dollar_alt
                     self._dollar_callback = _dollar_callback
@@ -6302,6 +6327,7 @@ public enum Operations {
                     self._dollar__xgafv = _dollar__xgafv
                     self.pageSize = pageSize
                     self.pageToken = pageToken
+                    self.mode = mode
                 }
             }
             public var query: Operations.ListEnvironments.Input.Query
@@ -10163,6 +10189,375 @@ public enum Operations {
             }
         }
     }
+    /// Creates a short-lived auth token for client-side authentication (HTTP).
+    ///
+    /// - Remark: HTTP `POST /v1beta/interactions/{interactionsId}/auth_tokens`.
+    /// - Remark: Generated from `#/paths//v1beta/interactions/{interactionsId}/auth_tokens/post(CreateInteractionAuthTokenHttp)`.
+    public enum CreateInteractionAuthTokenHttp {
+        public static let id: Swift.String = "CreateInteractionAuthTokenHttp"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/POST/path`.
+            public struct Path: Sendable, Hashable {
+                /// Part of `name`. Required. interaction_id
+                ///
+                /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/POST/path/interactionsId`.
+                public var interactionsId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - interactionsId: Part of `name`. Required. interaction_id
+                public init(interactionsId: Swift.String) {
+                    self.interactionsId = interactionsId
+                }
+            }
+            public var path: Operations.CreateInteractionAuthTokenHttp.Input.Path
+            /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/POST/query`.
+            public struct Query: Sendable, Hashable {
+                /// - Remark: Generated from `#/components/parameters/alt`.
+                @frozen public enum Alt: String, Codable, Hashable, Sendable, CaseIterable {
+                    case json = "json"
+                    case media = "media"
+                    case proto = "proto"
+                    case sse = "sse"
+                }
+                /// Data format for response.
+                ///
+                /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/POST/query/$alt`.
+                public var _dollar_alt: Components.Parameters.Alt?
+                /// JSONP
+                ///
+                /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/POST/query/$callback`.
+                public var _dollar_callback: Components.Parameters.Callback?
+                /// Returns response with indentations and line breaks.
+                ///
+                /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/POST/query/$prettyPrint`.
+                public var _dollar_prettyPrint: Components.Parameters.PrettyPrint?
+                /// - Remark: Generated from `#/components/parameters/_.xgafv`.
+                @frozen public enum __period_xgafv: String, Codable, Hashable, Sendable, CaseIterable {
+                    case _1 = "1"
+                    case _2 = "2"
+                }
+                /// V1 error format.
+                ///
+                /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/POST/query/$.xgafv`.
+                public var _dollar__xgafv: Components.Parameters.__period_xgafv?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - _dollar_alt: Data format for response.
+                ///   - _dollar_callback: JSONP
+                ///   - _dollar_prettyPrint: Returns response with indentations and line breaks.
+                ///   - _dollar__xgafv: V1 error format.
+                public init(
+                    _dollar_alt: Components.Parameters.Alt? = nil,
+                    _dollar_callback: Components.Parameters.Callback? = nil,
+                    _dollar_prettyPrint: Components.Parameters.PrettyPrint? = nil,
+                    _dollar__xgafv: Components.Parameters.__period_xgafv? = nil
+                ) {
+                    self._dollar_alt = _dollar_alt
+                    self._dollar_callback = _dollar_callback
+                    self._dollar_prettyPrint = _dollar_prettyPrint
+                    self._dollar__xgafv = _dollar__xgafv
+                }
+            }
+            public var query: Operations.CreateInteractionAuthTokenHttp.Input.Query
+            /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateInteractionAuthTokenHttp.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateInteractionAuthTokenHttp.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.CreateInteractionAuthTokenHttp.Input.Headers
+            /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/POST/requestBody/content/application\/json`.
+                case json(Components.Schemas.HttpBody)
+            }
+            public var body: Operations.CreateInteractionAuthTokenHttp.Input.Body?
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            ///   - body:
+            public init(
+                path: Operations.CreateInteractionAuthTokenHttp.Input.Path,
+                query: Operations.CreateInteractionAuthTokenHttp.Input.Query = .init(),
+                headers: Operations.CreateInteractionAuthTokenHttp.Input.Headers = .init(),
+                body: Operations.CreateInteractionAuthTokenHttp.Input.Body? = nil
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/POST/responses/default/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/POST/responses/default/content/application\/json`.
+                    case json(Components.Schemas.HttpBody)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.HttpBody {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateInteractionAuthTokenHttp.Output.Default.Body
+                /// Creates a new `Default`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateInteractionAuthTokenHttp.Output.Default.Body) {
+                    self.body = body
+                }
+            }
+            /// Successful operation
+            ///
+            /// - Remark: Generated from `#/paths//v1beta/interactions/{interactionsId}/auth_tokens/post(CreateInteractionAuthTokenHttp)/responses/default`.
+            ///
+            /// HTTP response code: `default`.
+            case `default`(statusCode: Swift.Int, Operations.CreateInteractionAuthTokenHttp.Output.Default)
+            /// The associated value of the enum case if `self` is `.`default``.
+            ///
+            /// - Throws: An error if `self` is not `.`default``.
+            /// - SeeAlso: `.`default``.
+            public var `default`: Operations.CreateInteractionAuthTokenHttp.Output.Default {
+                get throws {
+                    switch self {
+                    case let .`default`(_, response):
+                        return response
+                    }
+                }
+            }
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Deletes (revokes) an interaction auth token (HTTP).
+    ///
+    /// - Remark: HTTP `DELETE /v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}`.
+    /// - Remark: Generated from `#/paths//v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}/delete(DeleteInteractionAuthTokenHttp)`.
+    public enum DeleteInteractionAuthTokenHttp {
+        public static let id: Swift.String = "DeleteInteractionAuthTokenHttp"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}/DELETE/path`.
+            public struct Path: Sendable, Hashable {
+                /// Part of `name`. Required. Resource name of the token to revoke, in the form
+                /// `interactions/{interaction_id}/auth_tokens/{token}`, where `{token}` is the
+                /// hex token string returned by `CreateInteractionAuthToken` (the `auth_token`
+                /// value without its `auth_tokens/` prefix).
+                ///
+                /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}/DELETE/path/interactionsId`.
+                public var interactionsId: Swift.String
+                /// Part of `name`. See documentation of `interactionsId`.
+                ///
+                /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}/DELETE/path/auth_tokensId`.
+                public var authTokensId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - interactionsId: Part of `name`. Required. Resource name of the token to revoke, in the form
+                ///   - authTokensId: Part of `name`. See documentation of `interactionsId`.
+                public init(
+                    interactionsId: Swift.String,
+                    authTokensId: Swift.String
+                ) {
+                    self.interactionsId = interactionsId
+                    self.authTokensId = authTokensId
+                }
+            }
+            public var path: Operations.DeleteInteractionAuthTokenHttp.Input.Path
+            /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}/DELETE/query`.
+            public struct Query: Sendable, Hashable {
+                /// - Remark: Generated from `#/components/parameters/alt`.
+                @frozen public enum Alt: String, Codable, Hashable, Sendable, CaseIterable {
+                    case json = "json"
+                    case media = "media"
+                    case proto = "proto"
+                    case sse = "sse"
+                }
+                /// Data format for response.
+                ///
+                /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}/DELETE/query/$alt`.
+                public var _dollar_alt: Components.Parameters.Alt?
+                /// JSONP
+                ///
+                /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}/DELETE/query/$callback`.
+                public var _dollar_callback: Components.Parameters.Callback?
+                /// Returns response with indentations and line breaks.
+                ///
+                /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}/DELETE/query/$prettyPrint`.
+                public var _dollar_prettyPrint: Components.Parameters.PrettyPrint?
+                /// - Remark: Generated from `#/components/parameters/_.xgafv`.
+                @frozen public enum __period_xgafv: String, Codable, Hashable, Sendable, CaseIterable {
+                    case _1 = "1"
+                    case _2 = "2"
+                }
+                /// V1 error format.
+                ///
+                /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}/DELETE/query/$.xgafv`.
+                public var _dollar__xgafv: Components.Parameters.__period_xgafv?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - _dollar_alt: Data format for response.
+                ///   - _dollar_callback: JSONP
+                ///   - _dollar_prettyPrint: Returns response with indentations and line breaks.
+                ///   - _dollar__xgafv: V1 error format.
+                public init(
+                    _dollar_alt: Components.Parameters.Alt? = nil,
+                    _dollar_callback: Components.Parameters.Callback? = nil,
+                    _dollar_prettyPrint: Components.Parameters.PrettyPrint? = nil,
+                    _dollar__xgafv: Components.Parameters.__period_xgafv? = nil
+                ) {
+                    self._dollar_alt = _dollar_alt
+                    self._dollar_callback = _dollar_callback
+                    self._dollar_prettyPrint = _dollar_prettyPrint
+                    self._dollar__xgafv = _dollar__xgafv
+                }
+            }
+            public var query: Operations.DeleteInteractionAuthTokenHttp.Input.Query
+            /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}/DELETE/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteInteractionAuthTokenHttp.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteInteractionAuthTokenHttp.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.DeleteInteractionAuthTokenHttp.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            public init(
+                path: Operations.DeleteInteractionAuthTokenHttp.Input.Path,
+                query: Operations.DeleteInteractionAuthTokenHttp.Input.Query = .init(),
+                headers: Operations.DeleteInteractionAuthTokenHttp.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}/DELETE/responses/default/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}/DELETE/responses/default/content/application\/json`.
+                    case json(Components.Schemas.HttpBody)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.HttpBody {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteInteractionAuthTokenHttp.Output.Default.Body
+                /// Creates a new `Default`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteInteractionAuthTokenHttp.Output.Default.Body) {
+                    self.body = body
+                }
+            }
+            /// Successful operation
+            ///
+            /// - Remark: Generated from `#/paths//v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}/delete(DeleteInteractionAuthTokenHttp)/responses/default`.
+            ///
+            /// HTTP response code: `default`.
+            case `default`(statusCode: Swift.Int, Operations.DeleteInteractionAuthTokenHttp.Output.Default)
+            /// The associated value of the enum case if `self` is `.`default``.
+            ///
+            /// - Throws: An error if `self` is not `.`default``.
+            /// - SeeAlso: `.`default``.
+            public var `default`: Operations.DeleteInteractionAuthTokenHttp.Output.Default {
+                get throws {
+                    switch self {
+                    case let .`default`(_, response):
+                        return response
+                    }
+                }
+            }
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
     /// Lists the [`Model`s](https://aistudio.google.com/docs/models)
     /// available through the Gemini API.
     ///
@@ -11658,189 +12053,6 @@ public enum Operations {
             }
         }
     }
-    /// Runs a model's tokenizer on a string and returns the token count.
-    ///
-    /// - Remark: HTTP `POST /v1beta/models/{model}:countMessageTokens`.
-    /// - Remark: Generated from `#/paths//v1beta/models/{model}:countMessageTokens/post(CountMessageTokens)`.
-    public enum CountMessageTokens {
-        public static let id: Swift.String = "CountMessageTokens"
-        public struct Input: Sendable, Hashable {
-            /// - Remark: Generated from `#/paths/v1beta/models/{model}:countMessageTokens/POST/path`.
-            public struct Path: Sendable, Hashable {
-                /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
-                ///
-                /// - Remark: Generated from `#/paths/v1beta/models/{model}:countMessageTokens/POST/path/model`.
-                public var model: Swift.String
-                /// Creates a new `Path`.
-                ///
-                /// - Parameters:
-                ///   - model: Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
-                public init(model: Swift.String) {
-                    self.model = model
-                }
-            }
-            public var path: Operations.CountMessageTokens.Input.Path
-            /// - Remark: Generated from `#/paths/v1beta/models/{model}:countMessageTokens/POST/query`.
-            public struct Query: Sendable, Hashable {
-                /// - Remark: Generated from `#/components/parameters/alt`.
-                @frozen public enum Alt: String, Codable, Hashable, Sendable, CaseIterable {
-                    case json = "json"
-                    case media = "media"
-                    case proto = "proto"
-                    case sse = "sse"
-                }
-                /// Data format for response.
-                ///
-                /// - Remark: Generated from `#/paths/v1beta/models/{model}:countMessageTokens/POST/query/$alt`.
-                public var _dollar_alt: Components.Parameters.Alt?
-                /// JSONP
-                ///
-                /// - Remark: Generated from `#/paths/v1beta/models/{model}:countMessageTokens/POST/query/$callback`.
-                public var _dollar_callback: Components.Parameters.Callback?
-                /// Returns response with indentations and line breaks.
-                ///
-                /// - Remark: Generated from `#/paths/v1beta/models/{model}:countMessageTokens/POST/query/$prettyPrint`.
-                public var _dollar_prettyPrint: Components.Parameters.PrettyPrint?
-                /// - Remark: Generated from `#/components/parameters/_.xgafv`.
-                @frozen public enum __period_xgafv: String, Codable, Hashable, Sendable, CaseIterable {
-                    case _1 = "1"
-                    case _2 = "2"
-                }
-                /// V1 error format.
-                ///
-                /// - Remark: Generated from `#/paths/v1beta/models/{model}:countMessageTokens/POST/query/$.xgafv`.
-                public var _dollar__xgafv: Components.Parameters.__period_xgafv?
-                /// Creates a new `Query`.
-                ///
-                /// - Parameters:
-                ///   - _dollar_alt: Data format for response.
-                ///   - _dollar_callback: JSONP
-                ///   - _dollar_prettyPrint: Returns response with indentations and line breaks.
-                ///   - _dollar__xgafv: V1 error format.
-                public init(
-                    _dollar_alt: Components.Parameters.Alt? = nil,
-                    _dollar_callback: Components.Parameters.Callback? = nil,
-                    _dollar_prettyPrint: Components.Parameters.PrettyPrint? = nil,
-                    _dollar__xgafv: Components.Parameters.__period_xgafv? = nil
-                ) {
-                    self._dollar_alt = _dollar_alt
-                    self._dollar_callback = _dollar_callback
-                    self._dollar_prettyPrint = _dollar_prettyPrint
-                    self._dollar__xgafv = _dollar__xgafv
-                }
-            }
-            public var query: Operations.CountMessageTokens.Input.Query
-            /// - Remark: Generated from `#/paths/v1beta/models/{model}:countMessageTokens/POST/header`.
-            public struct Headers: Sendable, Hashable {
-                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CountMessageTokens.AcceptableContentType>]
-                /// Creates a new `Headers`.
-                ///
-                /// - Parameters:
-                ///   - accept:
-                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CountMessageTokens.AcceptableContentType>] = .defaultValues()) {
-                    self.accept = accept
-                }
-            }
-            public var headers: Operations.CountMessageTokens.Input.Headers
-            /// - Remark: Generated from `#/paths/v1beta/models/{model}:countMessageTokens/POST/requestBody`.
-            @frozen public enum Body: Sendable, Hashable {
-                /// - Remark: Generated from `#/paths/v1beta/models/{model}:countMessageTokens/POST/requestBody/content/application\/json`.
-                case json(Components.Schemas.CountMessageTokensRequest)
-            }
-            public var body: Operations.CountMessageTokens.Input.Body?
-            /// Creates a new `Input`.
-            ///
-            /// - Parameters:
-            ///   - path:
-            ///   - query:
-            ///   - headers:
-            ///   - body:
-            public init(
-                path: Operations.CountMessageTokens.Input.Path,
-                query: Operations.CountMessageTokens.Input.Query = .init(),
-                headers: Operations.CountMessageTokens.Input.Headers = .init(),
-                body: Operations.CountMessageTokens.Input.Body? = nil
-            ) {
-                self.path = path
-                self.query = query
-                self.headers = headers
-                self.body = body
-            }
-        }
-        @frozen public enum Output: Sendable, Hashable {
-            public struct Default: Sendable, Hashable {
-                /// - Remark: Generated from `#/paths/v1beta/models/{model}:countMessageTokens/POST/responses/default/content`.
-                @frozen public enum Body: Sendable, Hashable {
-                    /// - Remark: Generated from `#/paths/v1beta/models/{model}:countMessageTokens/POST/responses/default/content/application\/json`.
-                    case json(Components.Schemas.CountMessageTokensResponse)
-                    /// The associated value of the enum case if `self` is `.json`.
-                    ///
-                    /// - Throws: An error if `self` is not `.json`.
-                    /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.CountMessageTokensResponse {
-                        get throws {
-                            switch self {
-                            case let .json(body):
-                                return body
-                            }
-                        }
-                    }
-                }
-                /// Received HTTP response body
-                public var body: Operations.CountMessageTokens.Output.Default.Body
-                /// Creates a new `Default`.
-                ///
-                /// - Parameters:
-                ///   - body: Received HTTP response body
-                public init(body: Operations.CountMessageTokens.Output.Default.Body) {
-                    self.body = body
-                }
-            }
-            /// Successful operation
-            ///
-            /// - Remark: Generated from `#/paths//v1beta/models/{model}:countMessageTokens/post(CountMessageTokens)/responses/default`.
-            ///
-            /// HTTP response code: `default`.
-            case `default`(statusCode: Swift.Int, Operations.CountMessageTokens.Output.Default)
-            /// The associated value of the enum case if `self` is `.`default``.
-            ///
-            /// - Throws: An error if `self` is not `.`default``.
-            /// - SeeAlso: `.`default``.
-            public var `default`: Operations.CountMessageTokens.Output.Default {
-                get throws {
-                    switch self {
-                    case let .`default`(_, response):
-                        return response
-                    }
-                }
-            }
-        }
-        @frozen public enum AcceptableContentType: AcceptableProtocol {
-            case json
-            case other(Swift.String)
-            public init?(rawValue: Swift.String) {
-                switch rawValue.lowercased() {
-                case "application/json":
-                    self = .json
-                default:
-                    self = .other(rawValue)
-                }
-            }
-            public var rawValue: Swift.String {
-                switch self {
-                case let .other(string):
-                    return string
-                case .json:
-                    return "application/json"
-                }
-            }
-            public static var allCases: [Self] {
-                [
-                    .json
-                ]
-            }
-        }
-    }
     /// Runs a model's tokenizer on a text and returns the token count.
     ///
     /// - Remark: HTTP `POST /v1beta/models/{model}:countTextTokens`.
@@ -12950,189 +13162,6 @@ public enum Operations {
             }
         }
     }
-    /// Generates a response from the model given an input `MessagePrompt`.
-    ///
-    /// - Remark: HTTP `POST /v1beta/models/{model}:generateMessage`.
-    /// - Remark: Generated from `#/paths//v1beta/models/{model}:generateMessage/post(GenerateMessage)`.
-    public enum GenerateMessage {
-        public static let id: Swift.String = "GenerateMessage"
-        public struct Input: Sendable, Hashable {
-            /// - Remark: Generated from `#/paths/v1beta/models/{model}:generateMessage/POST/path`.
-            public struct Path: Sendable, Hashable {
-                /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
-                ///
-                /// - Remark: Generated from `#/paths/v1beta/models/{model}:generateMessage/POST/path/model`.
-                public var model: Swift.String
-                /// Creates a new `Path`.
-                ///
-                /// - Parameters:
-                ///   - model: Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
-                public init(model: Swift.String) {
-                    self.model = model
-                }
-            }
-            public var path: Operations.GenerateMessage.Input.Path
-            /// - Remark: Generated from `#/paths/v1beta/models/{model}:generateMessage/POST/query`.
-            public struct Query: Sendable, Hashable {
-                /// - Remark: Generated from `#/components/parameters/alt`.
-                @frozen public enum Alt: String, Codable, Hashable, Sendable, CaseIterable {
-                    case json = "json"
-                    case media = "media"
-                    case proto = "proto"
-                    case sse = "sse"
-                }
-                /// Data format for response.
-                ///
-                /// - Remark: Generated from `#/paths/v1beta/models/{model}:generateMessage/POST/query/$alt`.
-                public var _dollar_alt: Components.Parameters.Alt?
-                /// JSONP
-                ///
-                /// - Remark: Generated from `#/paths/v1beta/models/{model}:generateMessage/POST/query/$callback`.
-                public var _dollar_callback: Components.Parameters.Callback?
-                /// Returns response with indentations and line breaks.
-                ///
-                /// - Remark: Generated from `#/paths/v1beta/models/{model}:generateMessage/POST/query/$prettyPrint`.
-                public var _dollar_prettyPrint: Components.Parameters.PrettyPrint?
-                /// - Remark: Generated from `#/components/parameters/_.xgafv`.
-                @frozen public enum __period_xgafv: String, Codable, Hashable, Sendable, CaseIterable {
-                    case _1 = "1"
-                    case _2 = "2"
-                }
-                /// V1 error format.
-                ///
-                /// - Remark: Generated from `#/paths/v1beta/models/{model}:generateMessage/POST/query/$.xgafv`.
-                public var _dollar__xgafv: Components.Parameters.__period_xgafv?
-                /// Creates a new `Query`.
-                ///
-                /// - Parameters:
-                ///   - _dollar_alt: Data format for response.
-                ///   - _dollar_callback: JSONP
-                ///   - _dollar_prettyPrint: Returns response with indentations and line breaks.
-                ///   - _dollar__xgafv: V1 error format.
-                public init(
-                    _dollar_alt: Components.Parameters.Alt? = nil,
-                    _dollar_callback: Components.Parameters.Callback? = nil,
-                    _dollar_prettyPrint: Components.Parameters.PrettyPrint? = nil,
-                    _dollar__xgafv: Components.Parameters.__period_xgafv? = nil
-                ) {
-                    self._dollar_alt = _dollar_alt
-                    self._dollar_callback = _dollar_callback
-                    self._dollar_prettyPrint = _dollar_prettyPrint
-                    self._dollar__xgafv = _dollar__xgafv
-                }
-            }
-            public var query: Operations.GenerateMessage.Input.Query
-            /// - Remark: Generated from `#/paths/v1beta/models/{model}:generateMessage/POST/header`.
-            public struct Headers: Sendable, Hashable {
-                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GenerateMessage.AcceptableContentType>]
-                /// Creates a new `Headers`.
-                ///
-                /// - Parameters:
-                ///   - accept:
-                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GenerateMessage.AcceptableContentType>] = .defaultValues()) {
-                    self.accept = accept
-                }
-            }
-            public var headers: Operations.GenerateMessage.Input.Headers
-            /// - Remark: Generated from `#/paths/v1beta/models/{model}:generateMessage/POST/requestBody`.
-            @frozen public enum Body: Sendable, Hashable {
-                /// - Remark: Generated from `#/paths/v1beta/models/{model}:generateMessage/POST/requestBody/content/application\/json`.
-                case json(Components.Schemas.GenerateMessageRequest)
-            }
-            public var body: Operations.GenerateMessage.Input.Body?
-            /// Creates a new `Input`.
-            ///
-            /// - Parameters:
-            ///   - path:
-            ///   - query:
-            ///   - headers:
-            ///   - body:
-            public init(
-                path: Operations.GenerateMessage.Input.Path,
-                query: Operations.GenerateMessage.Input.Query = .init(),
-                headers: Operations.GenerateMessage.Input.Headers = .init(),
-                body: Operations.GenerateMessage.Input.Body? = nil
-            ) {
-                self.path = path
-                self.query = query
-                self.headers = headers
-                self.body = body
-            }
-        }
-        @frozen public enum Output: Sendable, Hashable {
-            public struct Default: Sendable, Hashable {
-                /// - Remark: Generated from `#/paths/v1beta/models/{model}:generateMessage/POST/responses/default/content`.
-                @frozen public enum Body: Sendable, Hashable {
-                    /// - Remark: Generated from `#/paths/v1beta/models/{model}:generateMessage/POST/responses/default/content/application\/json`.
-                    case json(Components.Schemas.GenerateMessageResponse)
-                    /// The associated value of the enum case if `self` is `.json`.
-                    ///
-                    /// - Throws: An error if `self` is not `.json`.
-                    /// - SeeAlso: `.json`.
-                    public var json: Components.Schemas.GenerateMessageResponse {
-                        get throws {
-                            switch self {
-                            case let .json(body):
-                                return body
-                            }
-                        }
-                    }
-                }
-                /// Received HTTP response body
-                public var body: Operations.GenerateMessage.Output.Default.Body
-                /// Creates a new `Default`.
-                ///
-                /// - Parameters:
-                ///   - body: Received HTTP response body
-                public init(body: Operations.GenerateMessage.Output.Default.Body) {
-                    self.body = body
-                }
-            }
-            /// Successful operation
-            ///
-            /// - Remark: Generated from `#/paths//v1beta/models/{model}:generateMessage/post(GenerateMessage)/responses/default`.
-            ///
-            /// HTTP response code: `default`.
-            case `default`(statusCode: Swift.Int, Operations.GenerateMessage.Output.Default)
-            /// The associated value of the enum case if `self` is `.`default``.
-            ///
-            /// - Throws: An error if `self` is not `.`default``.
-            /// - SeeAlso: `.`default``.
-            public var `default`: Operations.GenerateMessage.Output.Default {
-                get throws {
-                    switch self {
-                    case let .`default`(_, response):
-                        return response
-                    }
-                }
-            }
-        }
-        @frozen public enum AcceptableContentType: AcceptableProtocol {
-            case json
-            case other(Swift.String)
-            public init?(rawValue: Swift.String) {
-                switch rawValue.lowercased() {
-                case "application/json":
-                    self = .json
-                default:
-                    self = .other(rawValue)
-                }
-            }
-            public var rawValue: Swift.String {
-                switch self {
-                case let .other(string):
-                    return string
-                case .json:
-                    return "application/json"
-                }
-            }
-            public static var allCases: [Self] {
-                [
-                    .json
-                ]
-            }
-        }
-    }
     /// Generates a response from the model given an input message.
     ///
     /// - Remark: HTTP `POST /v1beta/models/{model}:generateText`.
@@ -13316,7 +13345,8 @@ public enum Operations {
             }
         }
     }
-    /// Performs a prediction request.
+    /// Deprecated: Performs a prediction request. Use
+    /// `GenerativeService.GenerateContent` instead.
     ///
     /// - Remark: HTTP `POST /v1beta/models/{model}:predict`.
     /// - Remark: Generated from `#/paths//v1beta/models/{model}:predict/post(Predict)`.
@@ -13499,7 +13529,8 @@ public enum Operations {
             }
         }
     }
-    /// Same as Predict but returns an LRO.
+    /// Deprecated: Same as Predict but returns an LRO. Use the Interactions API
+    /// instead.
     ///
     /// - Remark: HTTP `POST /v1beta/models/{model}:predictLongRunning`.
     /// - Remark: Generated from `#/paths//v1beta/models/{model}:predictLongRunning/post(PredictLongRunning)`.
@@ -17904,20 +17935,29 @@ public enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/{api_version}/agents/GET/query/parent`.
                 public var parent: Swift.String
+                /// Optional. Restricts results to agents instantiated from this template.
+                /// "{id}" matches any version, "{id}@v{version}" matches agents pinned to a
+                /// version, and "{id}@latest" matches agents that follow the latest version.
+                ///
+                /// - Remark: Generated from `#/paths/{api_version}/agents/GET/query/template`.
+                public var template: Swift.String?
                 /// Creates a new `Query`.
                 ///
                 /// - Parameters:
                 ///   - pageSize:
                 ///   - pageToken:
                 ///   - parent: Required. The parent resource to list agents from.
+                ///   - template: Optional. Restricts results to agents instantiated from this template.
                 public init(
                     pageSize: Swift.Int32? = nil,
                     pageToken: Swift.String? = nil,
-                    parent: Swift.String
+                    parent: Swift.String,
+                    template: Swift.String? = nil
                 ) {
                     self.pageSize = pageSize
                     self.pageToken = pageToken
                     self.parent = parent
+                    self.template = template
                 }
             }
             public var query: Operations.ListAgents.Input.Query
@@ -18172,6 +18212,697 @@ public enum Operations {
             }
         }
     }
+    /// Lists all AgentTemplates.
+    ///
+    /// - Remark: HTTP `GET /{api_version}/agents/templates`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/get(ListAgentTemplates)`.
+    public enum ListAgentTemplates {
+        public static let id: Swift.String = "ListAgentTemplates"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/{api_version}/agents/templates/GET/path`.
+            public struct Path: Sendable, Hashable {
+                /// API version for request routing.
+                ///
+                /// - Remark: Generated from `#/paths/{api_version}/agents/templates/GET/path/api_version`.
+                public var apiVersion: Components.Parameters.InteractionsapiVersion
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - apiVersion: API version for request routing.
+                public init(apiVersion: Components.Parameters.InteractionsapiVersion) {
+                    self.apiVersion = apiVersion
+                }
+            }
+            public var path: Operations.ListAgentTemplates.Input.Path
+            /// - Remark: Generated from `#/paths/{api_version}/agents/templates/GET/query`.
+            public struct Query: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/{api_version}/agents/templates/GET/query/page_size`.
+                public var pageSize: Swift.Int32?
+                /// - Remark: Generated from `#/paths/{api_version}/agents/templates/GET/query/page_token`.
+                public var pageToken: Swift.String?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - pageSize:
+                ///   - pageToken:
+                public init(
+                    pageSize: Swift.Int32? = nil,
+                    pageToken: Swift.String? = nil
+                ) {
+                    self.pageSize = pageSize
+                    self.pageToken = pageToken
+                }
+            }
+            public var query: Operations.ListAgentTemplates.Input.Query
+            /// - Remark: Generated from `#/paths/{api_version}/agents/templates/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListAgentTemplates.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.ListAgentTemplates.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.ListAgentTemplates.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            public init(
+                path: Operations.ListAgentTemplates.Input.Path,
+                query: Operations.ListAgentTemplates.Input.Query = .init(),
+                headers: Operations.ListAgentTemplates.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/{api_version}/agents/templates/GET/responses/default/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/{api_version}/agents/templates/GET/responses/default/content/application\/json`.
+                    case json(Components.Schemas.InteractionsListAgentTemplatesResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.InteractionsListAgentTemplatesResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.ListAgentTemplates.Output.Default.Body
+                /// Creates a new `Default`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.ListAgentTemplates.Output.Default.Body) {
+                    self.body = body
+                }
+            }
+            /// Successful operation
+            ///
+            /// - Remark: Generated from `#/paths//{api_version}/agents/templates/get(ListAgentTemplates)/responses/default`.
+            ///
+            /// HTTP response code: `default`.
+            case `default`(statusCode: Swift.Int, Operations.ListAgentTemplates.Output.Default)
+            /// The associated value of the enum case if `self` is `.`default``.
+            ///
+            /// - Throws: An error if `self` is not `.`default``.
+            /// - SeeAlso: `.`default``.
+            public var `default`: Operations.ListAgentTemplates.Output.Default {
+                get throws {
+                    switch self {
+                    case let .`default`(_, response):
+                        return response
+                    }
+                }
+            }
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Creates a new AgentTemplate.
+    ///
+    /// - Remark: HTTP `POST /{api_version}/agents/templates`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/post(CreateAgentTemplate)`.
+    public enum CreateAgentTemplate {
+        public static let id: Swift.String = "CreateAgentTemplate"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/{api_version}/agents/templates/POST/path`.
+            public struct Path: Sendable, Hashable {
+                /// API version for request routing.
+                ///
+                /// - Remark: Generated from `#/paths/{api_version}/agents/templates/POST/path/api_version`.
+                public var apiVersion: Components.Parameters.InteractionsapiVersion
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - apiVersion: API version for request routing.
+                public init(apiVersion: Components.Parameters.InteractionsapiVersion) {
+                    self.apiVersion = apiVersion
+                }
+            }
+            public var path: Operations.CreateAgentTemplate.Input.Path
+            /// - Remark: Generated from `#/paths/{api_version}/agents/templates/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateAgentTemplate.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateAgentTemplate.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.CreateAgentTemplate.Input.Headers
+            /// - Remark: Generated from `#/paths/{api_version}/agents/templates/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/{api_version}/agents/templates/POST/requestBody/content/application\/json`.
+                case json(Components.Schemas.InteractionsAgentTemplate)
+            }
+            public var body: Operations.CreateAgentTemplate.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            ///   - body:
+            public init(
+                path: Operations.CreateAgentTemplate.Input.Path,
+                headers: Operations.CreateAgentTemplate.Input.Headers = .init(),
+                body: Operations.CreateAgentTemplate.Input.Body
+            ) {
+                self.path = path
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/{api_version}/agents/templates/POST/responses/default/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/{api_version}/agents/templates/POST/responses/default/content/application\/json`.
+                    case json(Components.Schemas.InteractionsAgentTemplate)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.InteractionsAgentTemplate {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateAgentTemplate.Output.Default.Body
+                /// Creates a new `Default`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateAgentTemplate.Output.Default.Body) {
+                    self.body = body
+                }
+            }
+            /// Successful operation
+            ///
+            /// - Remark: Generated from `#/paths//{api_version}/agents/templates/post(CreateAgentTemplate)/responses/default`.
+            ///
+            /// HTTP response code: `default`.
+            case `default`(statusCode: Swift.Int, Operations.CreateAgentTemplate.Output.Default)
+            /// The associated value of the enum case if `self` is `.`default``.
+            ///
+            /// - Throws: An error if `self` is not `.`default``.
+            /// - SeeAlso: `.`default``.
+            public var `default`: Operations.CreateAgentTemplate.Output.Default {
+                get throws {
+                    switch self {
+                    case let .`default`(_, response):
+                        return response
+                    }
+                }
+            }
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Gets a specific AgentTemplate.
+    ///
+    /// - Remark: HTTP `GET /{api_version}/agents/templates/{templatesId}`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/{templatesId}/get(GetAgentTemplate)`.
+    public enum GetAgentTemplate {
+        public static let id: Swift.String = "GetAgentTemplate"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/GET/path`.
+            public struct Path: Sendable, Hashable {
+                /// API version for request routing.
+                ///
+                /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/GET/path/api_version`.
+                public var apiVersion: Components.Parameters.InteractionsapiVersion
+                /// Required. The name of the agent template to retrieve.
+                ///
+                /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/GET/path/templatesId`.
+                public var templatesId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - apiVersion: API version for request routing.
+                ///   - templatesId: Required. The name of the agent template to retrieve.
+                public init(
+                    apiVersion: Components.Parameters.InteractionsapiVersion,
+                    templatesId: Swift.String
+                ) {
+                    self.apiVersion = apiVersion
+                    self.templatesId = templatesId
+                }
+            }
+            public var path: Operations.GetAgentTemplate.Input.Path
+            /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/GET/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetAgentTemplate.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.GetAgentTemplate.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.GetAgentTemplate.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            public init(
+                path: Operations.GetAgentTemplate.Input.Path,
+                headers: Operations.GetAgentTemplate.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/GET/responses/default/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/GET/responses/default/content/application\/json`.
+                    case json(Components.Schemas.InteractionsAgentTemplate)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.InteractionsAgentTemplate {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.GetAgentTemplate.Output.Default.Body
+                /// Creates a new `Default`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.GetAgentTemplate.Output.Default.Body) {
+                    self.body = body
+                }
+            }
+            /// Successful operation
+            ///
+            /// - Remark: Generated from `#/paths//{api_version}/agents/templates/{templatesId}/get(GetAgentTemplate)/responses/default`.
+            ///
+            /// HTTP response code: `default`.
+            case `default`(statusCode: Swift.Int, Operations.GetAgentTemplate.Output.Default)
+            /// The associated value of the enum case if `self` is `.`default``.
+            ///
+            /// - Throws: An error if `self` is not `.`default``.
+            /// - SeeAlso: `.`default``.
+            public var `default`: Operations.GetAgentTemplate.Output.Default {
+                get throws {
+                    switch self {
+                    case let .`default`(_, response):
+                        return response
+                    }
+                }
+            }
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Updates an existing AgentTemplate by creating a new immutable version.
+    ///
+    /// - Remark: HTTP `PATCH /{api_version}/agents/templates/{templatesId}`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/{templatesId}/patch(UpdateAgentTemplate)`.
+    public enum UpdateAgentTemplate {
+        public static let id: Swift.String = "UpdateAgentTemplate"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/PATCH/path`.
+            public struct Path: Sendable, Hashable {
+                /// API version for request routing.
+                ///
+                /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/PATCH/path/api_version`.
+                public var apiVersion: Components.Parameters.InteractionsapiVersion
+                /// Required. The name of the agent template to update.
+                ///
+                /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/PATCH/path/templatesId`.
+                public var templatesId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - apiVersion: API version for request routing.
+                ///   - templatesId: Required. The name of the agent template to update.
+                public init(
+                    apiVersion: Components.Parameters.InteractionsapiVersion,
+                    templatesId: Swift.String
+                ) {
+                    self.apiVersion = apiVersion
+                    self.templatesId = templatesId
+                }
+            }
+            public var path: Operations.UpdateAgentTemplate.Input.Path
+            /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/PATCH/query`.
+            public struct Query: Sendable, Hashable {
+                /// Optional. The list of fields to update.
+                ///
+                /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/PATCH/query/update_mask`.
+                public var updateMask: Swift.String?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - updateMask: Optional. The list of fields to update.
+                public init(updateMask: Swift.String? = nil) {
+                    self.updateMask = updateMask
+                }
+            }
+            public var query: Operations.UpdateAgentTemplate.Input.Query
+            /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/PATCH/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.UpdateAgentTemplate.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.UpdateAgentTemplate.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.UpdateAgentTemplate.Input.Headers
+            /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/PATCH/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/PATCH/requestBody/content/application\/json`.
+                case json(Components.Schemas.InteractionsAgentTemplate)
+            }
+            public var body: Operations.UpdateAgentTemplate.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            ///   - body:
+            public init(
+                path: Operations.UpdateAgentTemplate.Input.Path,
+                query: Operations.UpdateAgentTemplate.Input.Query = .init(),
+                headers: Operations.UpdateAgentTemplate.Input.Headers = .init(),
+                body: Operations.UpdateAgentTemplate.Input.Body
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/PATCH/responses/default/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/PATCH/responses/default/content/application\/json`.
+                    case json(Components.Schemas.InteractionsAgentTemplate)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.InteractionsAgentTemplate {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.UpdateAgentTemplate.Output.Default.Body
+                /// Creates a new `Default`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.UpdateAgentTemplate.Output.Default.Body) {
+                    self.body = body
+                }
+            }
+            /// Successful operation
+            ///
+            /// - Remark: Generated from `#/paths//{api_version}/agents/templates/{templatesId}/patch(UpdateAgentTemplate)/responses/default`.
+            ///
+            /// HTTP response code: `default`.
+            case `default`(statusCode: Swift.Int, Operations.UpdateAgentTemplate.Output.Default)
+            /// The associated value of the enum case if `self` is `.`default``.
+            ///
+            /// - Throws: An error if `self` is not `.`default``.
+            /// - SeeAlso: `.`default``.
+            public var `default`: Operations.UpdateAgentTemplate.Output.Default {
+                get throws {
+                    switch self {
+                    case let .`default`(_, response):
+                        return response
+                    }
+                }
+            }
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Deletes an AgentTemplate and all its versions.
+    ///
+    /// - Remark: HTTP `DELETE /{api_version}/agents/templates/{templatesId}`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/{templatesId}/delete(DeleteAgentTemplate)`.
+    public enum DeleteAgentTemplate {
+        public static let id: Swift.String = "DeleteAgentTemplate"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/DELETE/path`.
+            public struct Path: Sendable, Hashable {
+                /// API version for request routing.
+                ///
+                /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/DELETE/path/api_version`.
+                public var apiVersion: Components.Parameters.InteractionsapiVersion
+                /// Required. The name of the agent template to delete.
+                ///
+                /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/DELETE/path/templatesId`.
+                public var templatesId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - apiVersion: API version for request routing.
+                ///   - templatesId: Required. The name of the agent template to delete.
+                public init(
+                    apiVersion: Components.Parameters.InteractionsapiVersion,
+                    templatesId: Swift.String
+                ) {
+                    self.apiVersion = apiVersion
+                    self.templatesId = templatesId
+                }
+            }
+            public var path: Operations.DeleteAgentTemplate.Input.Path
+            /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/DELETE/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteAgentTemplate.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.DeleteAgentTemplate.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.DeleteAgentTemplate.Input.Headers
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            public init(
+                path: Operations.DeleteAgentTemplate.Input.Path,
+                headers: Operations.DeleteAgentTemplate.Input.Headers = .init()
+            ) {
+                self.path = path
+                self.headers = headers
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/DELETE/responses/default/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/{api_version}/agents/templates/{templatesId}/DELETE/responses/default/content/application\/json`.
+                    case json(Components.Schemas.InteractionsEmpty)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.InteractionsEmpty {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.DeleteAgentTemplate.Output.Default.Body
+                /// Creates a new `Default`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.DeleteAgentTemplate.Output.Default.Body) {
+                    self.body = body
+                }
+            }
+            /// Successful operation
+            ///
+            /// - Remark: Generated from `#/paths//{api_version}/agents/templates/{templatesId}/delete(DeleteAgentTemplate)/responses/default`.
+            ///
+            /// HTTP response code: `default`.
+            case `default`(statusCode: Swift.Int, Operations.DeleteAgentTemplate.Output.Default)
+            /// The associated value of the enum case if `self` is `.`default``.
+            ///
+            /// - Throws: An error if `self` is not `.`default``.
+            /// - SeeAlso: `.`default``.
+            public var `default`: Operations.DeleteAgentTemplate.Output.Default {
+                get throws {
+                    switch self {
+                    case let .`default`(_, response):
+                        return response
+                    }
+                }
+            }
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
     /// Gets a specific Agent.
     ///
     /// - Remark: HTTP `GET /{api_version}/agents/{agentsId}`.
@@ -18268,6 +18999,163 @@ public enum Operations {
             /// - Throws: An error if `self` is not `.`default``.
             /// - SeeAlso: `.`default``.
             public var `default`: Operations.GetAgent.Output.Default {
+                get throws {
+                    switch self {
+                    case let .`default`(_, response):
+                        return response
+                    }
+                }
+            }
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
+    /// Updates an existing Agent.
+    ///
+    /// - Remark: HTTP `PATCH /{api_version}/agents/{agentsId}`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/{agentsId}/patch(UpdateAgent)`.
+    public enum UpdateAgent {
+        public static let id: Swift.String = "UpdateAgent"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/{api_version}/agents/{agentsId}/PATCH/path`.
+            public struct Path: Sendable, Hashable {
+                /// API version for request routing.
+                ///
+                /// - Remark: Generated from `#/paths/{api_version}/agents/{agentsId}/PATCH/path/api_version`.
+                public var apiVersion: Components.Parameters.InteractionsapiVersion
+                /// Required. The name of the agent to update.
+                ///
+                /// - Remark: Generated from `#/paths/{api_version}/agents/{agentsId}/PATCH/path/agentsId`.
+                public var agentsId: Swift.String
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - apiVersion: API version for request routing.
+                ///   - agentsId: Required. The name of the agent to update.
+                public init(
+                    apiVersion: Components.Parameters.InteractionsapiVersion,
+                    agentsId: Swift.String
+                ) {
+                    self.apiVersion = apiVersion
+                    self.agentsId = agentsId
+                }
+            }
+            public var path: Operations.UpdateAgent.Input.Path
+            /// - Remark: Generated from `#/paths/{api_version}/agents/{agentsId}/PATCH/query`.
+            public struct Query: Sendable, Hashable {
+                /// Optional. The list of fields to update.
+                ///
+                /// - Remark: Generated from `#/paths/{api_version}/agents/{agentsId}/PATCH/query/update_mask`.
+                public var updateMask: Swift.String?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - updateMask: Optional. The list of fields to update.
+                public init(updateMask: Swift.String? = nil) {
+                    self.updateMask = updateMask
+                }
+            }
+            public var query: Operations.UpdateAgent.Input.Query
+            /// - Remark: Generated from `#/paths/{api_version}/agents/{agentsId}/PATCH/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.UpdateAgent.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.UpdateAgent.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.UpdateAgent.Input.Headers
+            /// - Remark: Generated from `#/paths/{api_version}/agents/{agentsId}/PATCH/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/{api_version}/agents/{agentsId}/PATCH/requestBody/content/application\/json`.
+                case json(Components.Schemas.InteractionsAgent)
+            }
+            public var body: Operations.UpdateAgent.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - query:
+            ///   - headers:
+            ///   - body:
+            public init(
+                path: Operations.UpdateAgent.Input.Path,
+                query: Operations.UpdateAgent.Input.Query = .init(),
+                headers: Operations.UpdateAgent.Input.Headers = .init(),
+                body: Operations.UpdateAgent.Input.Body
+            ) {
+                self.path = path
+                self.query = query
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/{api_version}/agents/{agentsId}/PATCH/responses/default/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/{api_version}/agents/{agentsId}/PATCH/responses/default/content/application\/json`.
+                    case json(Components.Schemas.InteractionsAgent)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.InteractionsAgent {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.UpdateAgent.Output.Default.Body
+                /// Creates a new `Default`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.UpdateAgent.Output.Default.Body) {
+                    self.body = body
+                }
+            }
+            /// Successful operation
+            ///
+            /// - Remark: Generated from `#/paths//{api_version}/agents/{agentsId}/patch(UpdateAgent)/responses/default`.
+            ///
+            /// HTTP response code: `default`.
+            case `default`(statusCode: Swift.Int, Operations.UpdateAgent.Output.Default)
+            /// The associated value of the enum case if `self` is `.`default``.
+            ///
+            /// - Throws: An error if `self` is not `.`default``.
+            /// - SeeAlso: `.`default``.
+            public var `default`: Operations.UpdateAgent.Output.Default {
                 get throws {
                     switch self {
                     case let .`default`(_, response):
@@ -19130,6 +20018,138 @@ public enum Operations {
             }
         }
     }
+    /// Evaluates a batch of structured decision questions against a shared input.
+    ///
+    /// Each question is answered independently, and the response contains one calibrated answer per question, keyed by the question IDs from the request.
+    ///
+    /// - Remark: HTTP `POST /{api_version}/decisions`.
+    /// - Remark: Generated from `#/paths//{api_version}/decisions/post(CreateDecision)`.
+    public enum CreateDecision {
+        public static let id: Swift.String = "CreateDecision"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/{api_version}/decisions/POST/path`.
+            public struct Path: Sendable, Hashable {
+                /// API version for request routing.
+                ///
+                /// - Remark: Generated from `#/paths/{api_version}/decisions/POST/path/api_version`.
+                public var apiVersion: Components.Parameters.InteractionsapiVersion
+                /// Creates a new `Path`.
+                ///
+                /// - Parameters:
+                ///   - apiVersion: API version for request routing.
+                public init(apiVersion: Components.Parameters.InteractionsapiVersion) {
+                    self.apiVersion = apiVersion
+                }
+            }
+            public var path: Operations.CreateDecision.Input.Path
+            /// - Remark: Generated from `#/paths/{api_version}/decisions/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateDecision.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.CreateDecision.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+            public var headers: Operations.CreateDecision.Input.Headers
+            /// - Remark: Generated from `#/paths/{api_version}/decisions/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/{api_version}/decisions/POST/requestBody/content/application\/json`.
+                case json(Components.Schemas.InteractionsCreateDecisionRequest)
+            }
+            public var body: Operations.CreateDecision.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - path:
+            ///   - headers:
+            ///   - body:
+            public init(
+                path: Operations.CreateDecision.Input.Path,
+                headers: Operations.CreateDecision.Input.Headers = .init(),
+                body: Operations.CreateDecision.Input.Body
+            ) {
+                self.path = path
+                self.headers = headers
+                self.body = body
+            }
+        }
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/{api_version}/decisions/POST/responses/default/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/{api_version}/decisions/POST/responses/default/content/application\/json`.
+                    case json(Components.Schemas.InteractionsCreateDecisionResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.InteractionsCreateDecisionResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                return body
+                            }
+                        }
+                    }
+                }
+                /// Received HTTP response body
+                public var body: Operations.CreateDecision.Output.Default.Body
+                /// Creates a new `Default`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.CreateDecision.Output.Default.Body) {
+                    self.body = body
+                }
+            }
+            /// Successful operation
+            ///
+            /// - Remark: Generated from `#/paths//{api_version}/decisions/post(CreateDecision)/responses/default`.
+            ///
+            /// HTTP response code: `default`.
+            case `default`(statusCode: Swift.Int, Operations.CreateDecision.Output.Default)
+            /// The associated value of the enum case if `self` is `.`default``.
+            ///
+            /// - Throws: An error if `self` is not `.`default``.
+            /// - SeeAlso: `.`default``.
+            public var `default`: Operations.CreateDecision.Output.Default {
+                get throws {
+                    switch self {
+                    case let .`default`(_, response):
+                        return response
+                    }
+                }
+            }
+        }
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    return string
+                case .json:
+                    return "application/json"
+                }
+            }
+            public static var allCases: [Self] {
+                [
+                    .json
+                ]
+            }
+        }
+    }
     /// Lists environments.
     ///
     /// - Remark: HTTP `GET /{api_version}/environments`.
@@ -19154,6 +20174,15 @@ public enum Operations {
             public var path: Operations.InteractionsListEnvironments.Input.Path
             /// - Remark: Generated from `#/paths/{api_version}/environments/GET/query`.
             public struct Query: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/{api_version}/environments/GET/query/mode`.
+                @frozen public enum ModePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case onDemand = "on_demand"
+                    case selfHosted = "self_hosted"
+                }
+                /// Optional. Filter environments by compute lifecycle mode.
+                ///
+                /// - Remark: Generated from `#/paths/{api_version}/environments/GET/query/mode`.
+                public var mode: Operations.InteractionsListEnvironments.Input.Query.ModePayload?
                 /// Optional. Maximum number of environments to return.
                 /// If unspecified, defaults to 50. Maximum is 1000.
                 ///
@@ -19166,12 +20195,15 @@ public enum Operations {
                 /// Creates a new `Query`.
                 ///
                 /// - Parameters:
+                ///   - mode: Optional. Filter environments by compute lifecycle mode.
                 ///   - pageSize: Optional. Maximum number of environments to return.
                 ///   - pageToken: Optional. Pagination token.
                 public init(
+                    mode: Operations.InteractionsListEnvironments.Input.Query.ModePayload? = nil,
                     pageSize: Swift.Int32? = nil,
                     pageToken: Swift.String? = nil
                 ) {
+                    self.mode = mode
                     self.pageSize = pageSize
                     self.pageToken = pageToken
                 }
@@ -21088,7 +22120,7 @@ public enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/{api_version}/triggers/GET/query/page_size`.
                 public var pageSize: Swift.Int32?
-                /// Optional. A page token from a previous ListTriggers call.
+                /// Optional. A page token from a previous call to list triggers.
                 ///
                 /// - Remark: Generated from `#/paths/{api_version}/triggers/GET/query/page_token`.
                 public var pageToken: Swift.String?
@@ -21097,7 +22129,7 @@ public enum Operations {
                 /// - Parameters:
                 ///   - filter: Optional. Filter expression (e.g., by state).
                 ///   - pageSize: Optional. The maximum number of triggers to return per page.
-                ///   - pageToken: Optional. A page token from a previous ListTriggers call.
+                ///   - pageToken: Optional. A page token from a previous call to list triggers.
                 public init(
                     filter: Swift.String? = nil,
                     pageSize: Swift.Int32? = nil,
@@ -21782,7 +22814,7 @@ public enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/{api_version}/triggers/{triggerId}/executions/GET/query/page_size`.
                 public var pageSize: Swift.Int32?
-                /// A page token from a previous ListTriggerExecutions call.
+                /// A page token from a previous call to list trigger executions.
                 ///
                 /// - Remark: Generated from `#/paths/{api_version}/triggers/{triggerId}/executions/GET/query/page_token`.
                 public var pageToken: Swift.String?
@@ -21791,7 +22823,7 @@ public enum Operations {
                 /// - Parameters:
                 ///   - filter: Optional. Filter expression.
                 ///   - pageSize: The maximum number of executions to return per page.
-                ///   - pageToken: A page token from a previous ListTriggerExecutions call.
+                ///   - pageToken: A page token from a previous call to list trigger executions.
                 public init(
                     filter: Swift.String? = nil,
                     pageSize: Swift.Int32? = nil,
@@ -22091,8 +23123,8 @@ public enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/{api_version}/voices/GET/query/page_size`.
                 public var pageSize: Swift.Int32?
-                /// Optional. A page token received from a previous `ListVoices` call. Provide
-                /// this to retrieve the subsequent page.
+                /// Optional. A page token received from a previous call to list voices.
+                /// Provide this to retrieve the subsequent page.
                 ///
                 /// When paginating, all filter query parameters (`language_code`,
                 /// `region_code`, `accent`, `persona`, `context`, `gender`, `pitch`, `type`,
@@ -22140,7 +23172,7 @@ public enum Operations {
                 ///   - gender: Optional. Filter by gender presentation (e.g. "female", "male", "neutral").
                 ///   - languageCode: Optional. Filter by BCP-47 language code (e.g. "en-US").
                 ///   - pageSize: Optional. The maximum number of voices to return per page. The service may
-                ///   - pageToken: Optional. A page token received from a previous `ListVoices` call. Provide
+                ///   - pageToken: Optional. A page token received from a previous call to list voices.
                 ///   - persona: Optional. Filter by vocal persona (e.g. "Warm, Friendly").
                 ///   - pitch: Optional. Filter by vocal pitch. Accepts `"low"`, `"medium"`, `"high"`
                 ///   - regionCode: Optional. Filter by ISO 3166-1 alpha-2 or UN M.49 region code (e.g. "US",
@@ -22408,8 +23440,8 @@ public enum Operations {
         }
     }
     /// Gets a custom stored voice (`store = true`) by resource name.
-    /// Prebuilt catalog voices (`VOICE_TYPE_PREBUILT`) cannot be retrieved via
-    /// `GetVoice`; use `ListVoices` instead.
+    /// Prebuilt catalog voices (`VOICE_TYPE_PREBUILT`) can't be retrieved this
+    /// way; list voices instead.
     ///
     /// - Remark: HTTP `GET /{api_version}/voices/{voicesId}`.
     /// - Remark: Generated from `#/paths//{api_version}/voices/{voicesId}/get(GetVoice)`.
@@ -22702,7 +23734,7 @@ public enum Operations {
                 ///
                 /// - Remark: Generated from `#/paths/{api_version}/webhooks/GET/query/page_size`.
                 public var pageSize: Swift.Int32?
-                /// Optional. A page token, received from a previous `ListWebhooks` call.
+                /// Optional. A page token, received from a previous call to list webhooks.
                 /// Provide this to retrieve the subsequent page.
                 ///
                 /// - Remark: Generated from `#/paths/{api_version}/webhooks/GET/query/page_token`.
@@ -22711,7 +23743,7 @@ public enum Operations {
                 ///
                 /// - Parameters:
                 ///   - pageSize: Optional. The maximum number of webhooks to return. The service may return
-                ///   - pageToken: Optional. A page token, received from a previous `ListWebhooks` call.
+                ///   - pageToken: Optional. A page token, received from a previous call to list webhooks.
                 public init(
                     pageSize: Swift.Int32? = nil,
                     pageToken: Swift.String? = nil

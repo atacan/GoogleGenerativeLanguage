@@ -1,4 +1,4 @@
-import GoogleGenerativeLanguage
+#if AsyncHTTPClient
 import GoogleGenerativeLanguageTypes
 import NIOCore
 import OpenAPIAsyncHTTPClient
@@ -12,3 +12,4 @@ public func createClient(apiKey: String, timeout: TimeAmount = .minutes(20)) thr
         transportConfiguration: .init(timeout: timeout)
     )
 }
+#endif

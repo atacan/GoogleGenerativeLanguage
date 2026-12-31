@@ -2392,6 +2392,13 @@ public struct Client: APIProtocol {
                     name: "pageToken",
                     value: input.query.pageToken
                 )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "mode",
+                    value: input.query.mode
+                )
                 converter.setAcceptHeader(
                     in: &request.headerFields,
                     contentTypes: input.headers.accept
@@ -3335,6 +3342,13 @@ public struct Client: APIProtocol {
                     explode: true,
                     name: "pageToken",
                     value: input.query.pageToken
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "mode",
+                    value: input.query.mode
                 )
                 converter.setAcceptHeader(
                     in: &request.headerFields,
@@ -5290,6 +5304,188 @@ public struct Client: APIProtocol {
             }
         )
     }
+    /// Creates a short-lived auth token for client-side authentication (HTTP).
+    ///
+    /// - Remark: HTTP `POST /v1beta/interactions/{interactionsId}/auth_tokens`.
+    /// - Remark: Generated from `#/paths//v1beta/interactions/{interactionsId}/auth_tokens/post(CreateInteractionAuthTokenHttp)`.
+    public func createInteractionAuthTokenHttp(_ input: Operations.CreateInteractionAuthTokenHttp.Input) async throws -> Operations.CreateInteractionAuthTokenHttp.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.CreateInteractionAuthTokenHttp.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/v1beta/interactions/{}/auth_tokens",
+                    parameters: [
+                        input.path.interactionsId
+                    ]
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post
+                )
+                suppressMutabilityWarning(&request)
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "$alt",
+                    value: input.query._dollar_alt
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "$callback",
+                    value: input.query._dollar_callback
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "$prettyPrint",
+                    value: input.query._dollar_prettyPrint
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "$.xgafv",
+                    value: input.query._dollar__xgafv
+                )
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept
+                )
+                let body: OpenAPIRuntime.HTTPBody?
+                switch input.body {
+                case .none:
+                    body = nil
+                case let .json(value):
+                    body = try converter.setOptionalRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8"
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                default:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.CreateInteractionAuthTokenHttp.Output.Default.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.HttpBody.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .`default`(
+                        statusCode: response.status.code,
+                        .init(body: body)
+                    )
+                }
+            }
+        )
+    }
+    /// Deletes (revokes) an interaction auth token (HTTP).
+    ///
+    /// - Remark: HTTP `DELETE /v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}`.
+    /// - Remark: Generated from `#/paths//v1beta/interactions/{interactionsId}/auth_tokens/{auth_tokensId}/delete(DeleteInteractionAuthTokenHttp)`.
+    public func deleteInteractionAuthTokenHttp(_ input: Operations.DeleteInteractionAuthTokenHttp.Input) async throws -> Operations.DeleteInteractionAuthTokenHttp.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.DeleteInteractionAuthTokenHttp.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/v1beta/interactions/{}/auth_tokens/{}",
+                    parameters: [
+                        input.path.interactionsId,
+                        input.path.authTokensId
+                    ]
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .delete
+                )
+                suppressMutabilityWarning(&request)
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "$alt",
+                    value: input.query._dollar_alt
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "$callback",
+                    value: input.query._dollar_callback
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "$prettyPrint",
+                    value: input.query._dollar_prettyPrint
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "$.xgafv",
+                    value: input.query._dollar__xgafv
+                )
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept
+                )
+                return (request, nil)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                default:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.DeleteInteractionAuthTokenHttp.Output.Default.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.HttpBody.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .`default`(
+                        statusCode: response.status.code,
+                        .init(body: body)
+                    )
+                }
+            }
+        )
+    }
     /// Lists the [`Model`s](https://aistudio.google.com/docs/models)
     /// available through the Gemini API.
     ///
@@ -6069,102 +6265,6 @@ public struct Client: APIProtocol {
             }
         )
     }
-    /// Runs a model's tokenizer on a string and returns the token count.
-    ///
-    /// - Remark: HTTP `POST /v1beta/models/{model}:countMessageTokens`.
-    /// - Remark: Generated from `#/paths//v1beta/models/{model}:countMessageTokens/post(CountMessageTokens)`.
-    public func countMessageTokens(_ input: Operations.CountMessageTokens.Input) async throws -> Operations.CountMessageTokens.Output {
-        try await client.send(
-            input: input,
-            forOperation: Operations.CountMessageTokens.id,
-            serializer: { input in
-                let path = try converter.renderedPath(
-                    template: "/v1beta/models/{}:countMessageTokens",
-                    parameters: [
-                        input.path.model
-                    ]
-                )
-                var request: HTTPTypes.HTTPRequest = .init(
-                    soar_path: path,
-                    method: .post
-                )
-                suppressMutabilityWarning(&request)
-                try converter.setQueryItemAsURI(
-                    in: &request,
-                    style: .form,
-                    explode: true,
-                    name: "$alt",
-                    value: input.query._dollar_alt
-                )
-                try converter.setQueryItemAsURI(
-                    in: &request,
-                    style: .form,
-                    explode: true,
-                    name: "$callback",
-                    value: input.query._dollar_callback
-                )
-                try converter.setQueryItemAsURI(
-                    in: &request,
-                    style: .form,
-                    explode: true,
-                    name: "$prettyPrint",
-                    value: input.query._dollar_prettyPrint
-                )
-                try converter.setQueryItemAsURI(
-                    in: &request,
-                    style: .form,
-                    explode: true,
-                    name: "$.xgafv",
-                    value: input.query._dollar__xgafv
-                )
-                converter.setAcceptHeader(
-                    in: &request.headerFields,
-                    contentTypes: input.headers.accept
-                )
-                let body: OpenAPIRuntime.HTTPBody?
-                switch input.body {
-                case .none:
-                    body = nil
-                case let .json(value):
-                    body = try converter.setOptionalRequestBodyAsJSON(
-                        value,
-                        headerFields: &request.headerFields,
-                        contentType: "application/json; charset=utf-8"
-                    )
-                }
-                return (request, body)
-            },
-            deserializer: { response, responseBody in
-                switch response.status.code {
-                default:
-                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.CountMessageTokens.Output.Default.Body
-                    let chosenContentType = try converter.bestContentType(
-                        received: contentType,
-                        options: [
-                            "application/json"
-                        ]
-                    )
-                    switch chosenContentType {
-                    case "application/json":
-                        body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.CountMessageTokensResponse.self,
-                            from: responseBody,
-                            transforming: { value in
-                                .json(value)
-                            }
-                        )
-                    default:
-                        preconditionFailure("bestContentType chose an invalid content type.")
-                    }
-                    return .`default`(
-                        statusCode: response.status.code,
-                        .init(body: body)
-                    )
-                }
-            }
-        )
-    }
     /// Runs a model's tokenizer on a text and returns the token count.
     ///
     /// - Remark: HTTP `POST /v1beta/models/{model}:countTextTokens`.
@@ -6752,102 +6852,6 @@ public struct Client: APIProtocol {
             }
         )
     }
-    /// Generates a response from the model given an input `MessagePrompt`.
-    ///
-    /// - Remark: HTTP `POST /v1beta/models/{model}:generateMessage`.
-    /// - Remark: Generated from `#/paths//v1beta/models/{model}:generateMessage/post(GenerateMessage)`.
-    public func generateMessage(_ input: Operations.GenerateMessage.Input) async throws -> Operations.GenerateMessage.Output {
-        try await client.send(
-            input: input,
-            forOperation: Operations.GenerateMessage.id,
-            serializer: { input in
-                let path = try converter.renderedPath(
-                    template: "/v1beta/models/{}:generateMessage",
-                    parameters: [
-                        input.path.model
-                    ]
-                )
-                var request: HTTPTypes.HTTPRequest = .init(
-                    soar_path: path,
-                    method: .post
-                )
-                suppressMutabilityWarning(&request)
-                try converter.setQueryItemAsURI(
-                    in: &request,
-                    style: .form,
-                    explode: true,
-                    name: "$alt",
-                    value: input.query._dollar_alt
-                )
-                try converter.setQueryItemAsURI(
-                    in: &request,
-                    style: .form,
-                    explode: true,
-                    name: "$callback",
-                    value: input.query._dollar_callback
-                )
-                try converter.setQueryItemAsURI(
-                    in: &request,
-                    style: .form,
-                    explode: true,
-                    name: "$prettyPrint",
-                    value: input.query._dollar_prettyPrint
-                )
-                try converter.setQueryItemAsURI(
-                    in: &request,
-                    style: .form,
-                    explode: true,
-                    name: "$.xgafv",
-                    value: input.query._dollar__xgafv
-                )
-                converter.setAcceptHeader(
-                    in: &request.headerFields,
-                    contentTypes: input.headers.accept
-                )
-                let body: OpenAPIRuntime.HTTPBody?
-                switch input.body {
-                case .none:
-                    body = nil
-                case let .json(value):
-                    body = try converter.setOptionalRequestBodyAsJSON(
-                        value,
-                        headerFields: &request.headerFields,
-                        contentType: "application/json; charset=utf-8"
-                    )
-                }
-                return (request, body)
-            },
-            deserializer: { response, responseBody in
-                switch response.status.code {
-                default:
-                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
-                    let body: Operations.GenerateMessage.Output.Default.Body
-                    let chosenContentType = try converter.bestContentType(
-                        received: contentType,
-                        options: [
-                            "application/json"
-                        ]
-                    )
-                    switch chosenContentType {
-                    case "application/json":
-                        body = try await converter.getResponseBodyAsJSON(
-                            Components.Schemas.GenerateMessageResponse.self,
-                            from: responseBody,
-                            transforming: { value in
-                                .json(value)
-                            }
-                        )
-                    default:
-                        preconditionFailure("bestContentType chose an invalid content type.")
-                    }
-                    return .`default`(
-                        statusCode: response.status.code,
-                        .init(body: body)
-                    )
-                }
-            }
-        )
-    }
     /// Generates a response from the model given an input message.
     ///
     /// - Remark: HTTP `POST /v1beta/models/{model}:generateText`.
@@ -6944,7 +6948,8 @@ public struct Client: APIProtocol {
             }
         )
     }
-    /// Performs a prediction request.
+    /// Deprecated: Performs a prediction request. Use
+    /// `GenerativeService.GenerateContent` instead.
     ///
     /// - Remark: HTTP `POST /v1beta/models/{model}:predict`.
     /// - Remark: Generated from `#/paths//v1beta/models/{model}:predict/post(Predict)`.
@@ -7040,7 +7045,8 @@ public struct Client: APIProtocol {
             }
         )
     }
-    /// Same as Predict but returns an LRO.
+    /// Deprecated: Same as Predict but returns an LRO. Use the Interactions API
+    /// instead.
     ///
     /// - Remark: HTTP `POST /v1beta/models/{model}:predictLongRunning`.
     /// - Remark: Generated from `#/paths//v1beta/models/{model}:predictLongRunning/post(PredictLongRunning)`.
@@ -9320,6 +9326,13 @@ public struct Client: APIProtocol {
                     name: "parent",
                     value: input.query.parent
                 )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "template",
+                    value: input.query.template
+                )
                 converter.setAcceptHeader(
                     in: &request.headerFields,
                     contentTypes: input.headers.accept
@@ -9430,6 +9443,333 @@ public struct Client: APIProtocol {
             }
         )
     }
+    /// Lists all AgentTemplates.
+    ///
+    /// - Remark: HTTP `GET /{api_version}/agents/templates`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/get(ListAgentTemplates)`.
+    public func listAgentTemplates(_ input: Operations.ListAgentTemplates.Input) async throws -> Operations.ListAgentTemplates.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.ListAgentTemplates.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/{}/agents/templates",
+                    parameters: [
+                        input.path.apiVersion
+                    ]
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .get
+                )
+                suppressMutabilityWarning(&request)
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "page_size",
+                    value: input.query.pageSize
+                )
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "page_token",
+                    value: input.query.pageToken
+                )
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept
+                )
+                return (request, nil)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                default:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.ListAgentTemplates.Output.Default.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.InteractionsListAgentTemplatesResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .`default`(
+                        statusCode: response.status.code,
+                        .init(body: body)
+                    )
+                }
+            }
+        )
+    }
+    /// Creates a new AgentTemplate.
+    ///
+    /// - Remark: HTTP `POST /{api_version}/agents/templates`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/post(CreateAgentTemplate)`.
+    public func createAgentTemplate(_ input: Operations.CreateAgentTemplate.Input) async throws -> Operations.CreateAgentTemplate.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.CreateAgentTemplate.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/{}/agents/templates",
+                    parameters: [
+                        input.path.apiVersion
+                    ]
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept
+                )
+                let body: OpenAPIRuntime.HTTPBody?
+                switch input.body {
+                case let .json(value):
+                    body = try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8"
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                default:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.CreateAgentTemplate.Output.Default.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.InteractionsAgentTemplate.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .`default`(
+                        statusCode: response.status.code,
+                        .init(body: body)
+                    )
+                }
+            }
+        )
+    }
+    /// Gets a specific AgentTemplate.
+    ///
+    /// - Remark: HTTP `GET /{api_version}/agents/templates/{templatesId}`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/{templatesId}/get(GetAgentTemplate)`.
+    public func getAgentTemplate(_ input: Operations.GetAgentTemplate.Input) async throws -> Operations.GetAgentTemplate.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.GetAgentTemplate.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/{}/agents/templates/{}",
+                    parameters: [
+                        input.path.apiVersion,
+                        input.path.templatesId
+                    ]
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .get
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept
+                )
+                return (request, nil)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                default:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.GetAgentTemplate.Output.Default.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.InteractionsAgentTemplate.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .`default`(
+                        statusCode: response.status.code,
+                        .init(body: body)
+                    )
+                }
+            }
+        )
+    }
+    /// Updates an existing AgentTemplate by creating a new immutable version.
+    ///
+    /// - Remark: HTTP `PATCH /{api_version}/agents/templates/{templatesId}`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/{templatesId}/patch(UpdateAgentTemplate)`.
+    public func updateAgentTemplate(_ input: Operations.UpdateAgentTemplate.Input) async throws -> Operations.UpdateAgentTemplate.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.UpdateAgentTemplate.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/{}/agents/templates/{}",
+                    parameters: [
+                        input.path.apiVersion,
+                        input.path.templatesId
+                    ]
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .patch
+                )
+                suppressMutabilityWarning(&request)
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "update_mask",
+                    value: input.query.updateMask
+                )
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept
+                )
+                let body: OpenAPIRuntime.HTTPBody?
+                switch input.body {
+                case let .json(value):
+                    body = try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8"
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                default:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.UpdateAgentTemplate.Output.Default.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.InteractionsAgentTemplate.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .`default`(
+                        statusCode: response.status.code,
+                        .init(body: body)
+                    )
+                }
+            }
+        )
+    }
+    /// Deletes an AgentTemplate and all its versions.
+    ///
+    /// - Remark: HTTP `DELETE /{api_version}/agents/templates/{templatesId}`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/templates/{templatesId}/delete(DeleteAgentTemplate)`.
+    public func deleteAgentTemplate(_ input: Operations.DeleteAgentTemplate.Input) async throws -> Operations.DeleteAgentTemplate.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.DeleteAgentTemplate.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/{}/agents/templates/{}",
+                    parameters: [
+                        input.path.apiVersion,
+                        input.path.templatesId
+                    ]
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .delete
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept
+                )
+                return (request, nil)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                default:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.DeleteAgentTemplate.Output.Default.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.InteractionsEmpty.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .`default`(
+                        statusCode: response.status.code,
+                        .init(body: body)
+                    )
+                }
+            }
+        )
+    }
     /// Gets a specific Agent.
     ///
     /// - Remark: HTTP `GET /{api_version}/agents/{agentsId}`.
@@ -9462,6 +9802,80 @@ public struct Client: APIProtocol {
                 default:
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.GetAgent.Output.Default.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.InteractionsAgent.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .`default`(
+                        statusCode: response.status.code,
+                        .init(body: body)
+                    )
+                }
+            }
+        )
+    }
+    /// Updates an existing Agent.
+    ///
+    /// - Remark: HTTP `PATCH /{api_version}/agents/{agentsId}`.
+    /// - Remark: Generated from `#/paths//{api_version}/agents/{agentsId}/patch(UpdateAgent)`.
+    public func updateAgent(_ input: Operations.UpdateAgent.Input) async throws -> Operations.UpdateAgent.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.UpdateAgent.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/{}/agents/{}",
+                    parameters: [
+                        input.path.apiVersion,
+                        input.path.agentsId
+                    ]
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .patch
+                )
+                suppressMutabilityWarning(&request)
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "update_mask",
+                    value: input.query.updateMask
+                )
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept
+                )
+                let body: OpenAPIRuntime.HTTPBody?
+                switch input.body {
+                case let .json(value):
+                    body = try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8"
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                default:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.UpdateAgent.Output.Default.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
@@ -9873,6 +10287,74 @@ public struct Client: APIProtocol {
             }
         )
     }
+    /// Evaluates a batch of structured decision questions against a shared input.
+    ///
+    /// Each question is answered independently, and the response contains one calibrated answer per question, keyed by the question IDs from the request.
+    ///
+    /// - Remark: HTTP `POST /{api_version}/decisions`.
+    /// - Remark: Generated from `#/paths//{api_version}/decisions/post(CreateDecision)`.
+    public func createDecision(_ input: Operations.CreateDecision.Input) async throws -> Operations.CreateDecision.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.CreateDecision.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/{}/decisions",
+                    parameters: [
+                        input.path.apiVersion
+                    ]
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept
+                )
+                let body: OpenAPIRuntime.HTTPBody?
+                switch input.body {
+                case let .json(value):
+                    body = try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8"
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                default:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.CreateDecision.Output.Default.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json"
+                        ]
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.InteractionsCreateDecisionResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            }
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .`default`(
+                        statusCode: response.status.code,
+                        .init(body: body)
+                    )
+                }
+            }
+        )
+    }
     /// Lists environments.
     ///
     /// - Remark: HTTP `GET /{api_version}/environments`.
@@ -9893,6 +10375,13 @@ public struct Client: APIProtocol {
                     method: .get
                 )
                 suppressMutabilityWarning(&request)
+                try converter.setQueryItemAsURI(
+                    in: &request,
+                    style: .form,
+                    explode: true,
+                    name: "mode",
+                    value: input.query.mode
+                )
                 try converter.setQueryItemAsURI(
                     in: &request,
                     style: .form,
@@ -11360,8 +11849,8 @@ public struct Client: APIProtocol {
         )
     }
     /// Gets a custom stored voice (`store = true`) by resource name.
-    /// Prebuilt catalog voices (`VOICE_TYPE_PREBUILT`) cannot be retrieved via
-    /// `GetVoice`; use `ListVoices` instead.
+    /// Prebuilt catalog voices (`VOICE_TYPE_PREBUILT`) can't be retrieved this
+    /// way; list voices instead.
     ///
     /// - Remark: HTTP `GET /{api_version}/voices/{voicesId}`.
     /// - Remark: Generated from `#/paths//{api_version}/voices/{voicesId}/get(GetVoice)`.

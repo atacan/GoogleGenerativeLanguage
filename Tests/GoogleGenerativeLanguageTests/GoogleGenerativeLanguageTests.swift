@@ -1,7 +1,7 @@
+#if AsyncHTTPClient
 import CustomDump
 import Foundation
 import GoogleGenerativeLanguage
-import GoogleGenerativeLanguageAsyncHTTPClient
 import GoogleGenerativeLanguageTypes
 import OpenAPIAsyncHTTPClient
 import OpenAPIRuntime
@@ -330,3 +330,4 @@ let f4 = Components.Schemas.FunctionDeclaration(
         )
     )
 )
+#endif

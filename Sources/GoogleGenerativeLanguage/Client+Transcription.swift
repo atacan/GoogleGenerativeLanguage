@@ -4,12 +4,16 @@ extension Client {
     /// Transcribes an uploaded audio file using the beta Interactions API.
     ///
     /// Configure the client with Google's global endpoint. The returned resource
-    /// retains word timestamps, speaker labels, usage, and all generated steps.
+    /// retains word timestamps, speaker labels, detected language codes, usage,
+    /// and all generated steps. Pass `background: true` for long recordings and
+    /// poll completion with `getInteraction`.
     public func transcribeAudio(
         fileURI: String,
         mimeType: Components.Schemas.InteractionsAudioContent.MimeTypePayload = .audioMpeg,
         configuration: Components.Schemas.InteractionsTranscriptionConfig? = nil,
-        model: String = "gemini-3.5-transcribe"
+        model: String = "gemini-transcribe-1",
+        background: Bool? = nil,
+        store: Bool? = nil
     ) async throws -> Components.Schemas.InteractionsInteraction {
         let response = try await createInteraction(
             path: .init(apiVersion: "v1beta"),
@@ -17,9 +21,11 @@ extension Client {
             body: .json(
                 .InteractionsCreateModelInteractionParams(
                     .init(
+                        background: background,
                         generationConfig: configuration.map { .init(transcriptionConfig: $0) },
                         input: .case3([.InteractionsAudioContent(.init(mimeType: mimeType, _type: .audio, uri: fileURI))]),
                         model: model,
+                        store: store,
                         stream: false
                     )
                 )

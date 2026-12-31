@@ -1,3 +1,12 @@
+# December 2026 package traits migration & spec refresh
+
+- Migrated transport conveniences from separate library products (`GoogleGenerativeLanguageURLSession`, `GoogleGenerativeLanguageAsyncHTTPClient`) to Swift package traits on `GoogleGenerativeLanguage`: `URLSession` (default) and `AsyncHTTPClient` (opt-in). Default Apple-platform consumers no longer resolve or compile SwiftNIO unless they opt into `AsyncHTTPClient`.
+- Moved `Client+URLSession.swift` (`#if URLSession`), `Client+AsyncHTTPClient.swift` (`#if AsyncHTTPClient`), and `createClient.swift` (`#if AsyncHTTPClient`) into `Sources/GoogleGenerativeLanguage/`. Consumers now import `GoogleGenerativeLanguage` (and `GoogleGenerativeLanguageTypes`) instead of the removed transport wrapper modules, enabling the `AsyncHTTPClient` trait when using `Client.asyncHTTPClient` or `createClient`.
+- Refreshed both checked-in upstream OpenAPI specifications (`specifications/discovery/original_openapi.json` and `specifications/interactions/original_openapi.json`) on December 12, 2026, and updated `Makefile` to bootstrapper commit `0aa005fbc4417195787003bbf3f16195cc710094` (generator PR #6 package-traits support + PR #5 transforms).
+- Added `make test-all-traits` and updated `make test-offline` to run offline Swift tests with `--enable-all-traits`. Verified all four trait configurations (`default`, `--disable-default-traits`, `--traits AsyncHTTPClient`, and `--enable-all-traits`).
+
+---
+
 # October 2026 generation migration
 
 - Removed the `Prepare` executable and its `OrderedCollections` dependency. Make now downloads the public Discovery OpenAPI document without credentials, validates and sorts JSON in temporary files, and replaces the source spec only after success.

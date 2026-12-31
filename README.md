@@ -3,13 +3,25 @@
 [![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fatacan%2FGoogleGenerativeLanguage%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/atacan/GoogleGenerativeLanguage)
 [![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fatacan%2FGoogleGenerativeLanguage%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/atacan/GoogleGenerativeLanguage)
 
-A community Swift client generated from Google's [Gemini API](https://ai.google.dev/api) v1beta OpenAPI specification. The checked-in spec was refreshed on October 31, 2026; generation uses Swift OpenAPI Generator 1.14.3.
+A community Swift client generated from Google's [Gemini API](https://ai.google.dev/api) v1beta OpenAPI specification. The checked-in specs were refreshed on December 12, 2026; generation uses Swift OpenAPI Generator 1.14.3.
 
-Requires Swift 6.2+ and iOS 16, macOS 13, watchOS 9, tvOS 16, or visionOS 1. Linux is also supported by the package dependencies; this migration was verified on macOS.
+Requires Swift 6.2+ and iOS 16, macOS 13, watchOS 9, tvOS 16, or visionOS 1. Linux is also supported by the package dependencies; this regeneration was verified on macOS.
+
+## Products & Package Traits
+
+| Product | Contents |
+| --- | --- |
+| `GoogleGenerativeLanguageTypes` | Generated models, operation inputs/outputs, `Servers`, and API protocol |
+| `GoogleGenerativeLanguage` | Generated client, shared authentication, helpers, and trait-gated transport factories |
+
+| Trait | Default | Contents |
+| --- | --- | --- |
+| `URLSession` | Yes | `Client.urlSession(...)` via `swift-openapi-urlsession` (no SwiftNIO dependency) |
+| `AsyncHTTPClient` | No | `Client.asyncHTTPClient(...)` and `createClient(...)` via `swift-openapi-async-http-client` (SwiftNIO) |
 
 ## Installation
 
-Add the package dependency, then the core, types, and your chosen transport products:
+Add the package dependency, then the client and types products. By default, only the `URLSession` trait is enabled so Apple platform apps do not fetch or compile SwiftNIO and its transitive dependencies:
 
 ```swift
 .package(url: "https://github.com/atacan/GoogleGenerativeLanguage", from: "0.1.0")
@@ -18,10 +30,20 @@ Add the package dependency, then the core, types, and your chosen transport prod
 ```swift
 .product(name: "GoogleGenerativeLanguage", package: "GoogleGenerativeLanguage"),
 .product(name: "GoogleGenerativeLanguageTypes", package: "GoogleGenerativeLanguage"),
-.product(name: "GoogleGenerativeLanguageURLSession", package: "GoogleGenerativeLanguage"),
 ```
 
-Use `GoogleGenerativeLanguageAsyncHTTPClient` instead of the URLSession product for the other transport. The core client accepts any OpenAPI `ClientTransport`.
+To use `AsyncHTTPClient` (for example on Linux or for server-side streaming), enable the `AsyncHTTPClient` trait in your `Package.swift`:
+
+```swift
+// AsyncHTTPClient only (skips swift-openapi-urlsession):
+.package(url: "https://github.com/atacan/GoogleGenerativeLanguage", from: "0.1.0", traits: ["AsyncHTTPClient"])
+
+// Both URLSession and AsyncHTTPClient:
+.package(url: "https://github.com/atacan/GoogleGenerativeLanguage", from: "0.1.0", traits: [.defaults, "AsyncHTTPClient"])
+
+// Custom ClientTransport only (zero transport dependencies):
+.package(url: "https://github.com/atacan/GoogleGenerativeLanguage", from: "0.1.0", traits: [])
+```
 
 ## Create a client
 
@@ -29,7 +51,6 @@ Use `GoogleGenerativeLanguageAsyncHTTPClient` instead of the URLSession product 
 import Foundation
 import GoogleGenerativeLanguage
 import GoogleGenerativeLanguageTypes
-import GoogleGenerativeLanguageURLSession
 
 let client = Client.urlSession(
     serverURL: try Servers.Server1.url(),
@@ -37,16 +58,18 @@ let client = Client.urlSession(
 )
 ```
 
-The AsyncHTTPClient factory returns the same `Client`:
+With the `AsyncHTTPClient` trait enabled, import `GoogleGenerativeLanguage` and use `Client.asyncHTTPClient` or `createClient`:
 
 ```swift
-import GoogleGenerativeLanguageAsyncHTTPClient
+import Foundation
+import GoogleGenerativeLanguage
+import GoogleGenerativeLanguageTypes
 
 let client = Client.asyncHTTPClient(
     serverURL: try Servers.Server1.url(),
     authentication: .apiKey("YOUR_API_KEY")
 )
-// The existing convenience function now lives in this transport module:
+// Convenience helper available under the AsyncHTTPClient trait:
 let legacyClient = try createClient(apiKey: "YOUR_API_KEY")
 ```
 
@@ -140,9 +163,11 @@ for word in interaction.wordAnnotations {
 }
 ```
 
-The helper defaults to `gemini-3.5-transcribe` and returns the full generated interaction. Omit `configuration` for default transcription. Smart transcription uses `configuration: .init(mode: .case2(.smart))`; language hints and custom vocabulary are also available in the typed configuration. Follow Google's documented constraints when combining features.
+The helper defaults to `gemini-transcribe-1` (and also accepts `gemini-3.5-transcribe` or future model IDs) and returns the full generated interaction. Omit `configuration` for default transcription. Smart transcription uses `configuration: .init(mode: .case2(.smart))` or `InteractionsSmartTranscriptionMode(sourceText: ..., _type: .smart)` for voice-driven text editing; language hints (`languageCodes`) and custom vocabulary (`customVocabulary`, up to 1,000 terms) are also available. For long recordings (up to 8 hours), pass `background: true` and poll completion with `client.getInteraction(path: .init(apiVersion: "v1beta", id: id))`. Follow Google's documented constraints when combining features.
 
-For direct access, `client.createInteraction(path: .init(apiVersion: "v1beta"), body: ...)` supports inline audio, other interaction inputs, typed error responses, and SSE with `stream: true`. Decode `response.ok.body.textEventStream` using `asDecodedServerSentEventsWithJSONData(of: Components.Schemas.InteractionsInteractionSseEvent.self)`. The transcription helper requests a JSON response; use the generated operation when you need streaming or direct status/error handling.
+For direct access, `client.createInteraction(path: .init(apiVersion: "v1beta"), body: ...)` supports inline audio, audio segment offsets (`processing`), other interaction inputs, typed error responses, and SSE with `stream: true`. Decode `response.ok.body.textEventStream` using `asDecodedServerSentEventsWithJSONData(of: Components.Schemas.InteractionsInteractionSseEvent.self)`. `gemini-transcribe-1` also works with `client.generateContent(...)` via `GenerationConfig(audioTranscriptionConfig: .init(...))` and `Part.audioTranscription`.
+
+For real-time streaming (`gemini-transcribe-live-1`), Google serves the Gemini Live API (`BidiGenerateContent`) over WebSockets rather than HTTP REST. `GoogleGenerativeLanguageTypes` includes the generated `Codable` Live API wire models (`BidiGenerateContentClientMessage`, `BidiGenerateContentSetup`, `BidiGenerateContentRealtimeInput`, `BidiGenerateContentServerMessage`, `BidiGenerateContentTranscription`) for use with your own WebSocket client, while this package's generated `Client` covers HTTP REST/SSE endpoints.
 
 Interactions components carry an `Interactions` prefix, such as `Components.Schemas.InteractionsTranscriptionConfig`, to avoid collisions with Discovery types. Existing client products and transport factories serve both APIs. API-key or bearer credentials can authenticate Interactions operations; model strings accept the documented transcription model and future IDs.
 
@@ -158,7 +183,7 @@ make build
 make test-offline
 ```
 
-`make regenerate` uses bootstrapper commit `d503170685af59c63a44129e15e97174595b5343`, which includes deprecated property removal, automatic const-only tag inference, and recursive `x-codeSamples` cleanup from [generator PR #5](https://github.com/atacan/swift-package-generator-based-on-openapi/pull/5). The pinned commit keeps regeneration reproducible while that PR is open. To use the sibling development checkout, including its local changes:
+`make regenerate` uses bootstrapper commit `0aa005fbc4417195787003bbf3f16195cc710094`, which includes Swift package traits support ([generator PR #6](https://github.com/atacan/swift-package-generator-based-on-openapi/pull/6)) as well as deprecated property removal, automatic const-only tag inference, and recursive `x-codeSamples` cleanup ([generator PR #5](https://github.com/atacan/swift-package-generator-based-on-openapi/pull/5)). To use the sibling development checkout, including its local changes:
 
 ```sh
 make regenerate BOOTSTRAPPER='uv run --directory ../swift-package-generator-based-on-openapi swift-bootstrapper'
@@ -172,10 +197,10 @@ The Discovery overlay retains API-key/OAuth/bearer alternatives, streaming respo
 
 Offline tests use stub responses and do not load API keys. The existing live tests require explicit opt-in with exported `RUN_LIVE_TESTS=1` and `GEMINI_API_KEY`; audio tests also need their local fixture paths updated. The migration did not run live API requests.
 
-To run only the live `gemini-3.5-transcribe` test, export `GEMINI_API_KEY` and place `60s_speech.wav` in the package root, then run:
+To run only the live transcription test (defaults to `gemini-transcribe-1`; override with `GEMINI_TRANSCRIPTION_MODEL`), export `GEMINI_API_KEY` and place `60s_speech.wav` in the package root, then run:
 
 ```sh
-RUN_LIVE_TESTS=1 swift test --filter 'TranscriptionLiveTests/transcribesWAVWithGemini35Transcribe'
+RUN_LIVE_TESTS=1 swift test --enable-all-traits --filter 'TranscriptionLiveTests/transcribesWAVWithGeminiTranscribe'
 ```
 
 This sends inline WAV audio to `/v1beta/interactions`, with response storage disabled, and checks completed transcription, word timestamps, and speaker annotations. Google can omit the interaction `id` when `store: false`, so that response property is optional in the SDK. Set `GEMINI_TRANSCRIPTION_AUDIO_PATH` to use a different local WAV. Audio fixtures are ignored by Git. The test is skipped unless live tests are explicitly enabled and the API key is exported. Failures report HTTP status and decoding paths without authenticated request headers or the audio body.

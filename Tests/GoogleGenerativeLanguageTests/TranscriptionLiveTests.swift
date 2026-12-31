@@ -1,16 +1,17 @@
 import Foundation
 import GoogleGenerativeLanguage
-import GoogleGenerativeLanguageAsyncHTTPClient
 import GoogleGenerativeLanguageTypes
 import OpenAPIRuntime
 import Testing
 
+#if AsyncHTTPClient
 @Suite(.enabled(if: ProcessInfo.processInfo.environment["RUN_LIVE_TESTS"] == "1" && !(ProcessInfo.processInfo.environment["GEMINI_API_KEY"] ?? "").isEmpty))
 struct TranscriptionLiveTests {
     @Test(.timeLimit(.minutes(5)))
-    func transcribesWAVWithGemini35Transcribe() async throws {
+    func transcribesWAVWithGeminiTranscribe() async throws {
         let environment = ProcessInfo.processInfo.environment
         let apiKey = try #require(environment["GEMINI_API_KEY"])
+        let model = environment["GEMINI_TRANSCRIPTION_MODEL"] ?? "gemini-transcribe-1"
         let packageRoot = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
             .deletingLastPathComponent()
@@ -45,7 +46,7 @@ struct TranscriptionLiveTests {
                             input: .case3([
                                 .InteractionsAudioContent(.init(data: Base64EncodedData(audio), mimeType: .audioWav, _type: .audio))
                             ]),
-                            model: "gemini-3.5-transcribe",
+                            model: model,
                             store: false,
                             stream: false
                         )
@@ -67,7 +68,7 @@ struct TranscriptionLiveTests {
         }
 
         #expect(interaction.status == .completed)
-        #expect(interaction.model == "gemini-3.5-transcribe")
+        #expect(interaction.model == model)
         #expect(!interaction.outputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
 
         let words = interaction.wordAnnotations
@@ -86,6 +87,7 @@ struct TranscriptionLiveTests {
         }
     }
 }
+#endif
 
 // ClientError descriptions include authenticated headers and the audio input.
 // Report only status, error category, and coding path instead of dumping the error.

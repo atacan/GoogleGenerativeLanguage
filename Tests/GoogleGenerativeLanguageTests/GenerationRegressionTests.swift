@@ -1,8 +1,6 @@
 import Foundation
 import GoogleGenerativeLanguage
-import GoogleGenerativeLanguageAsyncHTTPClient
 import GoogleGenerativeLanguageTypes
-import GoogleGenerativeLanguageURLSession
 import HTTPTypes
 import OpenAPIRuntime
 import Testing
@@ -91,11 +89,16 @@ struct GenerationRegressionTests {
         _ = try await client.getFile(path: .init(file: "example"))
     }
 
+    #if URLSession || AsyncHTTPClient
     @Test func bothFactoriesDecodeFractionalDates() async throws {
-        let clients = [
-            Client.urlSession(serverURL: serverURL, authentication: .apiKey("test"), middlewares: [StubResponse()]),
-            Client.asyncHTTPClient(serverURL: serverURL, authentication: .apiKey("test"), middlewares: [StubResponse()]),
-        ]
+        var clients: [Client] = []
+        #if URLSession
+        clients.append(Client.urlSession(serverURL: serverURL, authentication: .apiKey("test"), middlewares: [StubResponse()]))
+        #endif
+        #if AsyncHTTPClient
+        clients.append(Client.asyncHTTPClient(serverURL: serverURL, authentication: .apiKey("test"), middlewares: [StubResponse()]))
+        #endif
+        #expect(!clients.isEmpty)
         for client in clients {
             let response = try await client.getFile(path: .init(file: "example"))
             let file = try response.default.body.json
@@ -105,10 +108,14 @@ struct GenerationRegressionTests {
 
     @Test func factoriesRespectExplicitDateConfiguration() async throws {
         let configuration = Configuration(dateTranscoder: .iso8601)
-        let clients = [
-            Client.urlSession(serverURL: serverURL, configuration: configuration, middlewares: [StubResponse()]),
-            Client.asyncHTTPClient(serverURL: serverURL, configuration: configuration, middlewares: [StubResponse()]),
-        ]
+        var clients: [Client] = []
+        #if URLSession
+        clients.append(Client.urlSession(serverURL: serverURL, configuration: configuration, middlewares: [StubResponse()]))
+        #endif
+        #if AsyncHTTPClient
+        clients.append(Client.asyncHTTPClient(serverURL: serverURL, configuration: configuration, middlewares: [StubResponse()]))
+        #endif
+        #expect(!clients.isEmpty)
         for client in clients {
             do {
                 _ = try await client.getFile(path: .init(file: "example"))
@@ -118,6 +125,7 @@ struct GenerationRegressionTests {
             }
         }
     }
+    #endif
 }
 
 private actor UploadTransport: ClientTransport {
